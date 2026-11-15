@@ -10,6 +10,10 @@
     --color-bronze: #9B7560;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   html, body {
     margin: 0;
     padding: 0;

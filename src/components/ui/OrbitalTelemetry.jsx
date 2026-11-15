@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { featuredProjects, skills, personalInfo, experience } from '../../data/portfolioData';
-import { Layers, Cpu, Orbit, X, ArrowUpRight, ShieldCheck, Sparkles, BookOpen } from 'lucide-react';
+import { featuredProjects, skillsData, personalInfo, experienceData } from '../../data/portfolioData';
+import { Layers, Cpu, Orbit, X, ArrowUpRight, Github, Linkedin, BookOpen, ExternalLink } from 'lucide-react';
 
 export default function OrbitalTelemetry({ onClose }) {
   const [activeTab, setActiveTab] = useState('projects');
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center p-4 sm:p-6 md:p-10 pointer-events-auto bg-black/40 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-4xl max-h-[88vh] overflow-y-auto editorial-card rounded-2xl border border-gold/30 p-6 md:p-8 text-ivory shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 pointer-events-auto bg-black/60 backdrop-blur-md animate-fadeIn">
+      <div className="relative w-full max-w-4xl max-h-[88vh] overflow-y-auto editorial-card rounded-2xl border border-gold/40 p-6 md:p-8 text-ivory shadow-2xl">
         {/* Top Header */}
         <div className="flex items-center justify-between border-b border-gold/15 pb-5 mb-6">
           <div className="flex items-center space-x-3">
@@ -16,7 +16,7 @@ export default function OrbitalTelemetry({ onClose }) {
             </div>
             <div>
               <div className="text-[10px] font-mono uppercase tracking-mega text-gold">
-                CELESTIAL EXPLORATION ACTIVE
+                CELESTIAL TELEMETRY ACTIVE
               </div>
               <h2 className="text-xl md:text-2xl font-serif font-normal tracking-wide text-ivory-light">
                 {personalInfo.name} <span className="text-bronze/70 text-base font-sans">— System Architecture</span>
@@ -31,6 +31,34 @@ export default function OrbitalTelemetry({ onClose }) {
           >
             <X className="w-5 h-5" />
           </button>
+        </div>
+
+        {/* Verified Social Channels in Telemetry */}
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl border border-gold/15 bg-espresso-dark/40 mb-6 text-xs font-mono">
+          <span className="text-ivory-muted">VERIFIED PROFILES:</span>
+          <div className="flex items-center space-x-3">
+            <a
+              href={personalInfo.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center space-x-1.5 text-gold hover:text-gold-light"
+            >
+              <Linkedin className="w-3.5 h-3.5" />
+              <span>LinkedIn</span>
+              <ExternalLink className="w-2.5 h-2.5" />
+            </a>
+            <span className="text-bronze/40">•</span>
+            <a
+              href={personalInfo.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center space-x-1.5 text-gold hover:text-gold-light"
+            >
+              <Github className="w-3.5 h-3.5" />
+              <span>GitHub</span>
+              <ExternalLink className="w-2.5 h-2.5" />
+            </a>
+          </div>
         </div>
 
         {/* Navigation Tabs */}
@@ -68,7 +96,7 @@ export default function OrbitalTelemetry({ onClose }) {
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
-            <span>BACKGROUND & EXPERIENCE</span>
+            <span>BACKGROUND & PRACTICUM</span>
           </button>
         </div>
 
@@ -76,7 +104,7 @@ export default function OrbitalTelemetry({ onClose }) {
         {activeTab === 'projects' && (
           <div className="space-y-4">
             <p className="text-xs text-ivory-muted font-sans leading-relaxed">
-              Real-world systems engineered across full-stack and AI domains, built with deliberate architectural decisions:
+              Real-world software systems engineered across full-stack and AI domains:
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {featuredProjects.map((project, idx) => (
@@ -100,7 +128,7 @@ export default function OrbitalTelemetry({ onClose }) {
                     </p>
                   </div>
                   <div>
-                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-gold/10">
+                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-gold/10 mb-3">
                       {project.tech.map((t) => (
                         <span
                           key={t}
@@ -110,6 +138,15 @@ export default function OrbitalTelemetry({ onClose }) {
                         </span>
                       ))}
                     </div>
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center space-x-1.5 text-[11px] font-mono text-gold hover:text-gold-light"
+                    >
+                      <span>Repository</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
                   </div>
                 </div>
               ))}
@@ -121,74 +158,30 @@ export default function OrbitalTelemetry({ onClose }) {
         {activeTab === 'skills' && (
           <div className="space-y-6">
             <p className="text-xs text-ivory-muted leading-relaxed font-sans">
-              Verified core technical capabilities spanning frontend architectures, backend services, database design, and machine learning concepts:
+              Verified core capabilities across frontend architectures, backend systems, databases, and AI concepts:
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Frontend */}
-              <div className="p-4 rounded-xl border border-gold/15 bg-espresso-dark/40">
-                <div className="text-xs font-mono uppercase tracking-wider text-gold mb-2 flex items-center space-x-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-                  <span>Frontend Engineering</span>
+              {Object.entries(skillsData).slice(0, 4).map(([key, section]) => (
+                <div key={key} className="p-4 rounded-xl border border-gold/15 bg-espresso-dark/40">
+                  <div className="text-xs font-mono uppercase tracking-wider text-gold mb-2 flex items-center space-x-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+                    <span>{section.title}</span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {section.items.map((item) => (
+                      <span key={item.name} className="text-xs px-2.5 py-1 rounded-md border border-gold/20 bg-espresso/80 text-ivory">
+                        {item.name}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {skills.frontend.map((item) => (
-                    <span key={item} className="text-xs px-2.5 py-1 rounded-md border border-gold/20 bg-espresso/80 text-ivory">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Backend */}
-              <div className="p-4 rounded-xl border border-gold/15 bg-espresso-dark/40">
-                <div className="text-xs font-mono uppercase tracking-wider text-gold mb-2 flex items-center space-x-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-                  <span>Backend & Systems</span>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {skills.backend.map((item) => (
-                    <span key={item} className="text-xs px-2.5 py-1 rounded-md border border-gold/20 bg-espresso/80 text-ivory">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Databases */}
-              <div className="p-4 rounded-xl border border-gold/15 bg-espresso-dark/40">
-                <div className="text-xs font-mono uppercase tracking-wider text-gold mb-2 flex items-center space-x-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-                  <span>Databases & Schemas</span>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {skills.databases.map((item) => (
-                    <span key={item} className="text-xs px-2.5 py-1 rounded-md border border-gold/20 bg-espresso/80 text-ivory">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* AI & Foundational Concepts */}
-              <div className="p-4 rounded-xl border border-gold/15 bg-espresso-dark/40">
-                <div className="text-xs font-mono uppercase tracking-wider text-gold mb-2 flex items-center space-x-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-                  <span>AI & Machine Learning</span>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {skills.aiAndConcepts.map((item) => (
-                    <span key={item} className="text-xs px-2.5 py-1 rounded-md border border-gold/20 bg-espresso/80 text-ivory">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         )}
 
-        {/* Tab 3: Background & Activities */}
+        {/* Tab 3: Background & Practicum */}
         {activeTab === 'background' && (
           <div className="space-y-4">
             <div className="p-4 rounded-xl border border-gold/20 bg-espresso-dark/50">
@@ -196,8 +189,8 @@ export default function OrbitalTelemetry({ onClose }) {
               <h4 className="text-base font-serif font-medium text-ivory-light">
                 {personalInfo.education.degree}
               </h4>
-              <p className="text-xs text-ivory-muted mt-1">
-                {personalInfo.education.institution}
+              <p className="text-xs text-ivory-muted mt-1 font-mono">
+                {personalInfo.education.institution} • {personalInfo.education.location}
               </p>
             </div>
 
@@ -205,13 +198,13 @@ export default function OrbitalTelemetry({ onClose }) {
               <div className="text-xs font-mono uppercase tracking-wider text-gold">
                 Practical Experience & Coordinated Activities
               </div>
-              {experience.map((exp, idx) => (
+              {experienceData.map((exp, idx) => (
                 <div key={idx} className="p-4 rounded-xl border border-gold/15 bg-espresso/40">
                   <div className="flex items-center justify-between">
                     <h5 className="text-sm font-medium text-ivory-light">{exp.role}</h5>
                     <span className="text-[11px] font-mono text-bronze-light">{exp.organization}</span>
                   </div>
-                  <p className="text-xs text-ivory-muted mt-1.5 leading-relaxed">
+                  <p className="text-xs text-ivory-muted mt-1.5 leading-relaxed font-sans">
                     {exp.description}
                   </p>
                 </div>
