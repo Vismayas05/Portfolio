@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-ivory: #F4EBDD;
+    --color-espresso: #34251F;
+    --color-gold: #C4A477;
+    --color-bronze: #9B7560;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #120B08;
+    color: #F4EBDD;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #150E0C;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #4E3830;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C4A477;
+  }
+}
+
+@layer utilities {
+  /* Warm editorial glass card */
+  .editorial-card {
+    background: rgba(33, 23, 19, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(196, 164, 119, 0.18);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(244, 235, 221, 0.08);
+  }
+
+  .editorial-card-hover {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .editorial-card-hover:hover {
+    border-color: rgba(196, 164, 119, 0.45);
+    background: rgba(40, 27, 22, 0.75);
+    box-shadow: 0 25px 50px -12px rgba(196, 164, 119, 0.12), inset 0 1px 0 rgba(244, 235, 221, 0.15);
+  }
+
+  /* Subtle gold aura and text gradient */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #F4EBDD 0%, #E8D3B3 40%, #C4A477 75%, #DEC097 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-bronze-gradient {
+    background: linear-gradient(135deg, #DEC097 0%, #C4A477 50%, #9B7560 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Cosmic vignette */
+  .cosmic-vignette {
+    background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(13, 8, 7, 0.82) 100%);
+  }
+
+  /* Delicate celestial grid */
+  .celestial-grid {
+    background-image: 
+      linear-gradient(to right, rgba(196, 164, 119, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(196, 164, 119, 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+}
