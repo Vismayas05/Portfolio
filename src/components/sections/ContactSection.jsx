@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { personalInfo } from '../../data/portfolioData';
 import ContactCanvas from '../canvas/ContactCanvas';
-import { Mail, Linkedin, Github, Copy, Check, Send, Sparkles, Orbit, Compass, ArrowUpRight } from 'lucide-react';
+import { Mail, Linkedin, Github, Copy, Check, Send, Sparkles, Orbit, Compass, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [transmissionSuccess, setTransmissionSuccess] = useState(false);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
@@ -18,12 +19,18 @@ export default function ContactSection() {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
     setSubmitted(true);
+    
     setTimeout(() => {
       setSubmitted(false);
-      setFormData({ name: '', email: '', message: '' });
-      alert("Thank you for reaching out! Direct email client will also open with your message details.");
-      window.location.href = `mailto:${personalInfo.email}?subject=Collaboration Inquiry from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}`;
-    }, 1000);
+      setTransmissionSuccess(true);
+      const mailtoUrl = `mailto:${personalInfo.email}?subject=Collaboration Inquiry from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}`;
+      window.location.href = mailtoUrl;
+
+      setTimeout(() => {
+        setFormData({ name: '', email: '', message: '' });
+        setTransmissionSuccess(false);
+      }, 6000);
+    }, 800);
   };
 
   return (
@@ -76,7 +83,8 @@ export default function ContactSection() {
                 href={personalInfo.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-card editorial-card-hover p-4 rounded-xl border border-gold/20 flex items-center justify-between group"
+                aria-label="LinkedIn Profile for Vismaya S (opens in a new tab)"
+                className="editorial-card editorial-card-hover p-4 rounded-xl border border-gold/20 flex items-center justify-between group focus:outline-none focus-visible:ring-1 focus-visible:ring-gold"
               >
                 <div className="flex items-center space-x-3.5">
                   <div className="w-9 h-9 rounded-lg border border-gold/30 bg-espresso flex items-center justify-center text-gold group-hover:scale-105 transition-transform">
@@ -99,7 +107,8 @@ export default function ContactSection() {
                 href={personalInfo.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-card editorial-card-hover p-4 rounded-xl border border-gold/20 flex items-center justify-between group"
+                aria-label="GitHub Profile for Vismayas05 (opens in a new tab)"
+                className="editorial-card editorial-card-hover p-4 rounded-xl border border-gold/20 flex items-center justify-between group focus:outline-none focus-visible:ring-1 focus-visible:ring-gold"
               >
                 <div className="flex items-center space-x-3.5">
                   <div className="w-9 h-9 rounded-lg border border-gold/30 bg-espresso flex items-center justify-center text-gold group-hover:scale-105 transition-transform">
@@ -133,9 +142,11 @@ export default function ContactSection() {
                   </div>
                 </div>
                 <button
+                  type="button"
                   onClick={handleCopyEmail}
-                  className="px-3 py-1.5 rounded-lg border border-gold/30 hover:border-gold bg-espresso hover:bg-gold/15 text-xs font-mono text-ivory flex items-center space-x-1.5 transition-colors"
+                  className="px-3 py-1.5 rounded-lg border border-gold/30 hover:border-gold bg-espresso hover:bg-gold/15 text-xs font-mono text-ivory flex items-center space-x-1.5 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-gold"
                   title="Copy email to clipboard"
+                  aria-label="Copy email address"
                 >
                   {copied ? (
                     <>
@@ -170,12 +181,14 @@ export default function ContactSection() {
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-gold mb-1.5">
+                  <label htmlFor="contact-name" className="block text-[11px] font-mono uppercase tracking-wider text-gold mb-1.5">
                     Your Name / Identity
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     required
+                    autoComplete="name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. Alex Mercer"
@@ -184,12 +197,14 @@ export default function ContactSection() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-gold mb-1.5">
+                  <label htmlFor="contact-email" className="block text-[11px] font-mono uppercase tracking-wider text-gold mb-1.5">
                     Your Email Coordinates
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
                     required
+                    autoComplete="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="alex@example.com"
@@ -198,10 +213,11 @@ export default function ContactSection() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-gold mb-1.5">
+                  <label htmlFor="contact-message" className="block text-[11px] font-mono uppercase tracking-wider text-gold mb-1.5">
                     Project Telemetry / Message
                   </label>
                   <textarea
+                    id="contact-message"
                     required
                     rows={4}
                     value={formData.message}
@@ -211,10 +227,17 @@ export default function ContactSection() {
                   />
                 </div>
 
+                {transmissionSuccess && (
+                  <div role="status" aria-live="polite" className="p-3.5 rounded-xl border border-gold/40 bg-espresso/90 text-xs font-mono text-gold-light flex items-center space-x-2 animate-fadeIn">
+                    <CheckCircle2 className="w-4 h-4 text-gold shrink-0" />
+                    <span>Transmission queued! Opening your email client to complete dispatch.</span>
+                  </div>
+                )}
+
                 <button
                   type="submit"
                   disabled={submitted}
-                  className="w-full py-4 rounded-xl border border-gold/50 bg-espresso/90 hover:bg-gold/20 text-ivory hover:text-gold-light transition-all duration-300 font-mono text-xs uppercase tracking-widest font-medium flex items-center justify-center space-x-2 shadow-lg"
+                  className="w-full py-4 rounded-xl border border-gold/50 bg-espresso/90 hover:bg-gold/20 text-ivory hover:text-gold-light transition-all duration-300 font-mono text-xs uppercase tracking-widest font-medium flex items-center justify-center space-x-2 shadow-lg focus:outline-none focus-visible:ring-1 focus-visible:ring-gold"
                 >
                   {submitted ? (
                     <>

@@ -1,13 +1,22 @@
 import React, { useState } from 'react';
 import { featuredProjects } from '../../data/portfolioData';
 import Project3DPreview from '../canvas/Project3DPreview';
-import { ExternalLink, Github, Sparkles, Orbit, CheckCircle2, ChevronRight } from 'lucide-react';
+import { ExternalLink, Github, Sparkles, Orbit, CheckCircle2, ChevronRight, Info } from 'lucide-react';
 
 export default function ProjectsSection() {
   const [hoveredProjectId, setHoveredProjectId] = useState(null);
   const [activeTabId, setActiveTabId] = useState('stockmate');
+  const [demoNotice, setDemoNotice] = useState(null);
 
   const activeProject = featuredProjects.find((p) => p.id === activeTabId) || featuredProjects[0];
+
+  const handleDemoClick = (e, project) => {
+    e.preventDefault();
+    setDemoNotice(`Live deployment for ${project.title} is queued in staging. Explore full architectural code in the GitHub repository.`);
+    setTimeout(() => {
+      setDemoNotice(null);
+    }, 5000);
+  };
 
   return (
     <section id="projects" className="relative py-24 md:py-32 px-6 md:px-12 lg:px-20 z-10 bg-espresso-deep/40">
@@ -35,12 +44,15 @@ export default function ProjectsSection() {
         </div>
 
         {/* Project Selector Bar (Desktop & Mobile) */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
+        <div role="tablist" aria-label="Projects list" className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
           {featuredProjects.map((project) => {
             const isActive = activeProject.id === project.id;
             return (
               <button
                 key={project.id}
+                role="tab"
+                type="button"
+                aria-selected={isActive}
                 onClick={() => setActiveTabId(project.id)}
                 className={`text-left p-4 rounded-xl border transition-all duration-300 flex items-center justify-between ${
                   isActive
@@ -142,27 +154,31 @@ export default function ProjectsSection() {
                   href={activeProject.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full border border-gold/50 bg-espresso/90 hover:bg-gold/20 text-ivory hover:text-gold-light transition-all text-xs font-mono tracking-wider shadow-md"
+                  aria-label={`View ${activeProject.title} repository on GitHub (opens in a new tab)`}
+                  className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full border border-gold/50 bg-espresso/90 hover:bg-gold/20 text-ivory hover:text-gold-light transition-all text-xs font-mono tracking-wider shadow-md focus:outline-none focus-visible:ring-1 focus-visible:ring-gold"
                 >
                   <Github className="w-4 h-4 text-gold" />
                   <span>VIEW REPOSITORY</span>
                   <ExternalLink className="w-3 h-3 text-gold/80" />
                 </a>
 
-                <a
-                  href={activeProject.demo}
-                  className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full border border-gold/25 bg-espresso-dark/40 hover:bg-gold/10 text-ivory-muted hover:text-ivory transition-all text-xs font-mono tracking-wider"
-                  onClick={(e) => {
-                    if (activeProject.demo === '#') {
-                      e.preventDefault();
-                      alert(`Live deployment for ${activeProject.title} is queued in staging. Check the GitHub repository for full source code.`);
-                    }
-                  }}
+                <button
+                  type="button"
+                  onClick={(e) => handleDemoClick(e, activeProject)}
+                  className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full border border-gold/25 bg-espresso-dark/40 hover:bg-gold/10 text-ivory-muted hover:text-ivory transition-all text-xs font-mono tracking-wider focus:outline-none focus-visible:ring-1 focus-visible:ring-gold"
                 >
                   <Orbit className="w-4 h-4 text-gold" />
                   <span>LIVE DEMO // PREVIEW</span>
-                </a>
+                </button>
               </div>
+
+              {/* Graceful Inline Staging Toast */}
+              {demoNotice && (
+                <div className="p-3.5 rounded-xl border border-gold/30 bg-espresso/80 text-xs font-mono text-gold-light flex items-center space-x-2.5 animate-fadeIn">
+                  <Info className="w-4 h-4 text-gold shrink-0" />
+                  <span>{demoNotice}</span>
+                </div>
+              )}
             </div>
 
             {/* Right Column: 3D Interactive Project Celestial Artifact */}

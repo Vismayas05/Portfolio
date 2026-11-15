@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import CelestialCore from './CelestialCore';
 import OrbitalRings from './OrbitalRings';
 import StellarParticles from './StellarParticles';
+import { useInView } from '../../hooks/useInView';
 
 /**
  * CameraRig dynamically manages camera position, zoom, and mouse parallax
@@ -46,6 +47,7 @@ function CameraRig({ isExploring, pointer }) {
 
 export default function HeroCanvas({ isExploring }) {
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const [containerRef, isInView] = useInView({ threshold: 0.05, rootMargin: '150px' });
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -60,8 +62,9 @@ export default function HeroCanvas({ isExploring }) {
   }, []);
 
   return (
-    <div className="absolute inset-0 z-0 pointer-events-auto">
+    <div ref={containerRef} className="absolute inset-0 z-0 pointer-events-auto">
       <Canvas
+        frameloop={isInView ? 'always' : 'never'}
         camera={{ position: [0.8, 0, 7.6], fov: 45 }}
         dpr={[1, Math.min(window.devicePixelRatio || 1, 2)]}
         gl={{

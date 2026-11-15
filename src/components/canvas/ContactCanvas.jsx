@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
 import * as THREE from 'three';
+import { useInView } from '../../hooks/useInView';
 
 function GravitationalSingularity() {
   const portalRef = useRef();
@@ -99,9 +100,12 @@ function GravitationalSingularity() {
 }
 
 export default function ContactCanvas() {
+  const [containerRef, isInView] = useInView({ threshold: 0.1, rootMargin: '100px' });
+
   return (
-    <div className="w-full h-72 sm:h-80 md:h-96 relative pointer-events-none">
+    <div ref={containerRef} className="w-full h-72 sm:h-80 md:h-96 relative pointer-events-none">
       <Canvas
+        frameloop={isInView ? 'always' : 'never'}
         camera={{ position: [0, 0, 4.6], fov: 45 }}
         dpr={[1, Math.min(window.devicePixelRatio || 1, 2)]}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}

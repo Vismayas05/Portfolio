@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
 import * as THREE from 'three';
+import { useInView } from '../../hooks/useInView';
 
 // 1. StockMate 2.0: Inventory Vault & Storage Matrix
 function InventoryMatrix({ isHovered }) {
@@ -169,9 +170,12 @@ function NeuralSynapse({ isHovered }) {
 }
 
 export default function Project3DPreview({ visualType, isHovered }) {
+  const [containerRef, isInView] = useInView({ threshold: 0.1, rootMargin: '100px' });
+
   return (
-    <div className="w-full h-56 sm:h-64 md:h-72 relative">
+    <div ref={containerRef} className="w-full h-56 sm:h-64 md:h-72 relative">
       <Canvas
+        frameloop={isInView ? 'always' : 'never'}
         camera={{ position: [0, 0, 4.5], fov: 45 }}
         dpr={[1, Math.min(window.devicePixelRatio || 1, 2)]}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}

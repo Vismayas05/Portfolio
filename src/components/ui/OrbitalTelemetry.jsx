@@ -1,12 +1,31 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { featuredProjects, skillsData, personalInfo, experienceData } from '../../data/portfolioData';
 import { Layers, Cpu, Orbit, X, ArrowUpRight, Github, Linkedin, BookOpen, ExternalLink } from 'lucide-react';
 
 export default function OrbitalTelemetry({ onClose }) {
   const [activeTab, setActiveTab] = useState('projects');
 
+  // Close on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 pointer-events-auto bg-black/60 backdrop-blur-md animate-fadeIn">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Celestial Telemetry"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 pointer-events-auto bg-black/60 backdrop-blur-md animate-fadeIn"
+    >
       <div className="relative w-full max-w-4xl max-h-[88vh] overflow-y-auto editorial-card rounded-2xl border border-gold/40 p-6 md:p-8 text-ivory shadow-2xl">
         {/* Top Header */}
         <div className="flex items-center justify-between border-b border-gold/15 pb-5 mb-6">

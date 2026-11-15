@@ -2,8 +2,9 @@ import React, { useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
 import * as THREE from 'three';
+import { useInView } from '../../hooks/useInView';
 
-function Astrolabe({ pointer }) {
+function Astrolabe() {
   const groupRef = useRef();
   const ring1Ref = useRef();
   const ring2Ref = useRef();
@@ -14,7 +15,6 @@ function Astrolabe({ pointer }) {
     const time = state.clock.getElapsedTime();
 
     if (groupRef.current) {
-      // Gentle parallax reaction to cursor
       groupRef.current.rotation.y += delta * 0.15;
       groupRef.current.rotation.x = Math.sin(time * 0.3) * 0.1;
     }
@@ -39,7 +39,7 @@ function Astrolabe({ pointer }) {
       {/* Outer Meridian Ring */}
       <group ref={ring1Ref}>
         <mesh>
-          <torusGeometry args={[1.8, 0.02, 16, 100]} />
+          <torusGeometry args={[1.8, 0.02, 16, 64]} />
           <meshStandardMaterial
             color="#C4A477"
             metalness={0.9}
@@ -51,7 +51,7 @@ function Astrolabe({ pointer }) {
       {/* Inclined Ecliptic Ring */}
       <group ref={ring2Ref} rotation={[Math.PI / 3.5, 0.4, 0]}>
         <mesh>
-          <torusGeometry args={[1.5, 0.02, 16, 100]} />
+          <torusGeometry args={[1.5, 0.02, 16, 64]} />
           <meshStandardMaterial
             color="#DEC097"
             metalness={0.85}
@@ -63,7 +63,7 @@ function Astrolabe({ pointer }) {
       {/* Inner Horizon Ring */}
       <group ref={ring3Ref} rotation={[-Math.PI / 4, 0.6, 0.2]}>
         <mesh>
-          <torusGeometry args={[1.2, 0.018, 16, 100]} />
+          <torusGeometry args={[1.2, 0.018, 16, 64]} />
           <meshStandardMaterial
             color="#9B7560"
             metalness={0.8}
@@ -101,9 +101,12 @@ function Astrolabe({ pointer }) {
 }
 
 export default function AboutCanvas() {
+  const [containerRef, isInView] = useInView({ threshold: 0.1, rootMargin: '100px' });
+
   return (
-    <div className="w-full h-80 sm:h-96 md:h-[450px] relative pointer-events-none">
+    <div ref={containerRef} className="w-full h-80 sm:h-96 md:h-[450px] relative pointer-events-none">
       <Canvas
+        frameloop={isInView ? 'always' : 'never'}
         camera={{ position: [0, 0, 5], fov: 45 }}
         dpr={[1, Math.min(window.devicePixelRatio || 1, 2)]}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}

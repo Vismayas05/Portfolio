@@ -60,15 +60,18 @@ export default function SkillsSection() {
           {/* Right Column: Category Switcher & Verified Items */}
           <div className="lg:col-span-7 space-y-6">
             {/* Category Tabs */}
-            <div className="flex flex-wrap gap-2 pb-2">
+            <div role="tablist" aria-label="Skills categories" className="flex flex-wrap gap-2 pb-2">
               {categories.map((cat) => {
                 const IconComponent = cat.icon;
                 const isActive = activeCategoryKey === cat.key;
                 return (
                   <button
                     key={cat.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
                     onClick={() => setActiveCategoryKey(cat.key)}
-                    className={`px-4 py-2 rounded-xl text-xs font-mono tracking-wider transition-all duration-300 flex items-center space-x-2 ${
+                    className={`px-4 py-2 rounded-xl text-xs font-mono tracking-wider transition-all duration-300 flex items-center space-x-2 focus:outline-none focus-visible:ring-1 focus-visible:ring-gold ${
                       isActive
                         ? 'border border-gold bg-gold/20 text-gold-light shadow-md'
                         : 'border border-gold/15 bg-espresso/50 hover:bg-espresso-light/40 text-ivory-muted hover:text-ivory'

@@ -12,6 +12,7 @@ export default function CelestialCore({ isExploring, pointer }) {
   const innerCoreRef = useRef();
   const atmosphereRef = useRef();
   const outerCoronaRef = useRef();
+  const tiltRef = useRef({ x: 0, z: 0 });
 
   // Create subtle procedural noise displacement for organic celestial surface
   const [wireframeGeometry, coreMaterial] = useMemo(() => {
@@ -38,13 +39,15 @@ export default function CelestialCore({ isExploring, pointer }) {
       // Base harmonic rotation
       const speedMultiplier = isExploring ? 1.6 : 1.0;
       groupRef.current.rotation.y += delta * 0.18 * speedMultiplier;
-      groupRef.current.rotation.x = Math.sin(time * 0.25) * 0.08;
 
-      // Subtle mouse parallax tilt
+      // Smooth mouse parallax tilt without jitter
       const targetTiltX = (pointer.y * 0.35);
       const targetTiltY = (pointer.x * 0.35);
-      groupRef.current.rotation.x += (targetTiltX - groupRef.current.rotation.x) * 0.04;
-      groupRef.current.rotation.z += (-targetTiltY - groupRef.current.rotation.z) * 0.04;
+      tiltRef.current.x += (targetTiltX - tiltRef.current.x) * 0.05;
+      tiltRef.current.z += (-targetTiltY - tiltRef.current.z) * 0.05;
+
+      groupRef.current.rotation.x = Math.sin(time * 0.25) * 0.08 + tiltRef.current.x;
+      groupRef.current.rotation.z = tiltRef.current.z;
     }
 
     if (innerCoreRef.current) {
