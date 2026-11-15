@@ -1,18 +1,24 @@
-export const personalInfo = {
+export const personalProfile = {
   name: "Vismaya S",
   monogram: "VS",
-  systemTitle: "VISMAYA ORBIT // SYSTEM 01",
-  headline: "Full Stack Developer & AI Engineer",
+  role: "Computer Science & Engineering Student",
+  focus: "Full Stack Development • AI Engineering",
   education: {
     degree: "B.Tech in Computer Science and Engineering",
     institution: "Travancore Engineering College",
-    location: "Kerala, India",
-    focus: "Full Stack Architecture & Intelligent Systems",
+    year: "3rd Year",
+    location: "Kollam, Kerala, India",
   },
-  mission: "Architecting resilient, full-stack digital environments and intelligent computational systems at the intersection of modern engineering and AI.",
-  bio: "I am a Computer Science and Engineering undergraduate at Travancore Engineering College with an uncompromising passion for both robust software engineering and emerging AI technologies. My journey spans from foundational computer science and systems programming in C and Java to modern reactive web architectures in the MERN stack and Spring Boot, alongside applied explorations into Machine Learning, RAG, and LLM concepts.",
-  coordinates: "9.17° N, 76.85° E // KERALA, IN",
-  status: "OPEN TO HIGH-IMPACT OPPORTUNITIES",
+  bio: "I am a Computer Science and Engineering student at Travancore Engineering College interested in developing meaningful digital products and exploring modern technologies. I enjoy working on frontend experiences, full-stack applications and AI-powered solutions — understanding how systems operate behind the scenes, solving real problems, and continuously improving my engineering craft.",
+  interests: [
+    "Full Stack Development",
+    "Artificial Intelligence & AI Engineering",
+    "Machine Learning",
+    "Web Application Development",
+    "Cybersecurity, Cloud Security & DevSecOps",
+  ],
+  coordinates: "8.89° N, 76.61° E // KOLLAM, KERALA",
+  status: "3RD YEAR CS UNDERGRADUATE",
   email: "mayarajsand05@gmail.com",
   socials: {
     linkedin: "https://linkedin.com/in/vismaya-s-493454331",
@@ -20,191 +26,179 @@ export const personalInfo = {
   },
 };
 
-export const coreDisciplines = [
-  {
-    id: "fullstack",
-    label: "Full Stack Development",
-    icon: "Layers",
-    summary: "Architecting end-to-end web applications with robust server-side logic and responsive, modern client interfaces.",
-    competencies: ["React Ecosystem", "Node.js & Express", "Spring Boot", "RESTful Architecture", "Tailwind CSS"],
+export const technicalSkills = {
+  languages: {
+    category: "Programming Languages",
+    items: ["C", "Python", "Java", "JavaScript"],
   },
-  {
-    id: "ai",
-    label: "AI Engineering & Concepts",
-    icon: "Cpu",
-    summary: "Applying machine learning principles, exploring retrieval-augmented generation (RAG), and designing LLM-assisted workflows.",
-    competencies: ["Machine Learning Foundations", "RAG & LLM Concepts", "Python AI Tooling", "Vector Retrieval Concepts"],
-  },
-  {
-    id: "database",
-    label: "Database & Systems Architecture",
-    icon: "Database",
-    summary: "Designing structured relational schemas and flexible NoSQL document stores with clean data normalization.",
-    competencies: ["PostgreSQL", "MongoDB", "MySQL", "Data Modeling", "API Integration"],
-  },
-];
-
-export const skillsData = {
   frontend: {
-    title: "Frontend Engineering",
-    description: "Component-driven, responsive user interfaces built with performance and modern accessibility standards.",
-    items: [
-      { name: "React", description: "Hooks, component lifecycle, virtual DOM, context architecture" },
-      { name: "JavaScript (ES6+)", description: "Async/await, closures, modern syntax, DOM manipulation" },
-      { name: "HTML5", description: "Semantic markup, modern document structure, accessibility" },
-      { name: "CSS3", description: "Flexbox, CSS Grid, keyframes, transitions, responsive design" },
-      { name: "Tailwind CSS", description: "Utility-first design system, bespoke cosmic palettes, responsive layouts" },
-    ],
+    category: "Frontend Development",
+    items: ["HTML", "CSS", "JavaScript", "React", "Vite", "Tailwind CSS"],
   },
   backend: {
-    title: "Backend Engineering",
-    description: "Resilient server-side systems, RESTful API design, and enterprise-grade backend microservices.",
-    items: [
-      { name: "Node.js", description: "Non-blocking event loop, server runtimes, middleware orchestration" },
-      { name: "Spring Boot", description: "Enterprise Java framework, dependency injection, REST controllers" },
-      { name: "Python", description: "Scripting, algorithmic processing, data manipulation, backend logic" },
-      { name: "Java", description: "Object-oriented architecture, strong typing, backend service design" },
-      { name: "C", description: "Low-level memory awareness, pointers, computational foundations" },
-    ],
-  },
-  languages: {
-    title: "Programming Languages",
-    description: "Core languages applied across full-stack systems, algorithmic problem solving, and computational research.",
-    items: [
-      { name: "JavaScript", description: "Primary full-stack language across client and runtime engines" },
-      { name: "Python", description: "AI experimentation, data scripts, and backend automation" },
-      { name: "Java", description: "Robust OOP design, typed enterprise services, and algorithms" },
-      { name: "C", description: "System fundamentals, computational efficiency, and algorithms" },
-    ],
+    category: "Backend Development",
+    items: ["Node.js", "Spring Boot"],
   },
   databases: {
-    title: "Databases & Storage",
-    description: "Structured relational models and flexible document databases engineered for integrity and efficiency.",
-    items: [
-      { name: "PostgreSQL", description: "Advanced relational schemas, complex joins, ACID compliance" },
-      { name: "MongoDB", description: "NoSQL document store, BSON modeling, aggregation pipelines" },
-      { name: "MySQL", description: "Relational database management, indexing, schema design" },
-    ],
+    category: "Databases",
+    items: ["PostgreSQL", "MongoDB", "MySQL"],
   },
-  aiConcepts: {
-    title: "AI & Foundational Concepts",
-    description: "Bridging core computer science principles with modern machine intelligence paradigms.",
+  aiMl: {
+    category: "AI & Machine Learning",
     items: [
-      { name: "Machine Learning Concepts", description: "Supervised/unsupervised patterns, feature representations, model training principles" },
-      { name: "RAG Concepts", description: "Retrieval-Augmented Generation, external knowledge grounding, semantic search context" },
-      { name: "LLM Concepts", description: "Prompt engineering, tokenization, contextual inference, AI assistant architecture" },
+      "Machine Learning Fundamentals",
+      "AI Application Development",
+      "Retrieval-Augmented Generation (RAG)",
+      "LangChain Concepts",
+      "LLM Application Integration",
     ],
   },
   tools: {
-    title: "Tools & Workflow",
-    description: "Professional software development lifecycle tools, version control, and development workflows.",
+    category: "Developer Tools",
+    items: ["Git", "GitHub", "Visual Studio Code", "Jupyter Notebook"],
+  },
+  coreCs: {
+    category: "Core Computer Science",
     items: [
-      { name: "Git", description: "Branching strategies, version control, commit history hygiene" },
-      { name: "GitHub", description: "Repository stewardship, collaboration, project tracking" },
-      { name: "Vite", description: "Next-generation frontend tooling, rapid HMR, optimized builds" },
-      { name: "RESTful APIs", description: "Stateless client-server communication, JSON schemas, HTTP verbs" },
+      "Data Structures & Algorithms",
+      "Object-Oriented Programming (OOP)",
+      "Database Management Systems (DBMS)",
+      "Operating Systems",
+      "Software Engineering Principles",
     ],
   },
 };
 
-export const featuredProjects = [
+export const projects = [
   {
     id: "stockmate",
     title: "StockMate 2.0",
-    tagline: "Full-Stack Inventory Management SaaS",
-    category: "Full Stack SaaS",
-    description: "An enterprise-grade inventory orchestration platform engineered for real-time stock telemetry, automated reconciliation, and seamless supply-chain tracking. Features multi-warehouse monitoring, transactional logging, and responsive stock dashboards.",
-    architecturalHighlights: [
-      "Real-time stock level monitoring with dynamic state reconciliation",
-      "Robust RESTful API design for multi-entity transactional workflows",
-      "Responsive analytics dashboard optimized for inventory velocity tracking",
-      "Normalized relational schema for stock items, suppliers, and transaction records",
+    category: "Full-Stack Inventory SaaS",
+    tagline: "Enterprise-grade inventory management and real-time stock orchestration",
+    description: "StockMate 2.0 is a full-stack inventory management application designed to help businesses manage product catalogs, monitor inventory levels, and organize inventory-related operations with precision.",
+    tech: {
+      frontend: ["React", "Vite", "Tailwind CSS"],
+      backend: ["Java", "Spring Boot"],
+      database: ["PostgreSQL", "Supabase"],
+    },
+    features: [
+      "User authentication with session controls & role access",
+      "Comprehensive product & multi-category inventory tracking",
+      "Real-time stock monitoring with low-stock & expiry notifications",
+      "Purchase and sales transaction management",
+      "Operational reporting, light & dark theme custom styling",
     ],
-    tech: ["React", "Node.js", "Express", "Database", "REST APIs", "Tailwind CSS"],
-    github: "https://github.com/Vismayas05",
-    demo: "#",
-    status: "Completed / Production Ready",
-    colorScheme: "from-amber-600/30 to-gold/20",
-    badge: "01 // SAAS PLATFORM",
-    visualType: "inventory-matrix",
+    contribution: "Engineered full-stack features connecting reactive frontend interfaces with Spring Boot backend services and Supabase database schemas.",
+    links: {
+      live: "https://stokemate-2-0.vercel.app",
+      github: "https://github.com/Vismayas05/stokemate-2.0",
+    },
+    status: "Active Deployment",
   },
   {
     id: "ordo",
     title: "Ordo",
-    tagline: "Smart Task Planner & Productivity System",
-    category: "Productivity Engineering",
-    description: "An intuitive productivity ecosystem designed for adaptive task prioritization, deep workflow focus, and intelligent schedule management. Features cognitive workflow segmentation, deadline tracking, and dynamic visual priority matrices.",
-    architecturalHighlights: [
-      "Adaptive priority calculation algorithm for intelligent task sequencing",
-      "Modern reactive user interface with zero-latency state synchronization",
-      "Structured categorization by cognitive load, deadlines, and project milestones",
-      "Mobile-responsive ergonomics designed for focused task execution",
+    category: "Productivity & Activity Planner",
+    tagline: "Smart task planner designed to foster consistency without taking away user control",
+    description: "Ordo is a smart task planning application designed to help users organize daily activities, manage schedules, and overcome procrastination. Built on the core philosophy that software should assist users rather than dictate their routines.",
+    tech: {
+      frontend: ["React", "JavaScript", "CSS"],
+      storage: ["LocalStorage Architecture"],
+    },
+    features: [
+      "Daily task management and visual priority sequencing",
+      "Activity tracking with countdown reminders & focus mode",
+      "Stress-aware scheduling concepts and smart schedule suggestions",
+      "Responsive ergonomics designed for distraction-free task execution",
     ],
-    tech: ["React", "JavaScript", "Tailwind CSS", "Reactive State", "Web Storage"],
-    github: "https://github.com/Vismayas05",
-    demo: "#",
+    contribution: "Sole designer and developer. Conceived the user-centric task planning philosophy and implemented the complete reactive client.",
+    links: {
+      live: "https://ordo-sooty.vercel.app",
+      github: "https://github.com/Vismayas05/Ordo",
+    },
     status: "Active Deployment",
-    colorScheme: "from-emerald-700/30 to-gold/20",
-    badge: "02 // PRODUCTIVITY ECOSYSTEM",
-    visualType: "task-polyhedron",
   },
   {
     id: "ako",
     title: "AKO",
-    tagline: "AI-Powered Study Assistant",
-    category: "AI Engineering & EdTech",
-    description: "A cognitive learning assistant leveraging machine learning principles, dynamic comprehension assistance, and intelligent knowledge retrieval. Enables students to assimilate complex computational concepts through context-aware queries and interactive concept maps.",
-    architecturalHighlights: [
-      "Dynamic prompt orchestration for targeted academic comprehension",
-      "Integration of RAG principles for grounded conceptual information retrieval",
-      "Interactive concept-mapping interface built with modern React",
-      "Python backend service handling intelligent query processing",
+    category: "AI-Powered Study Assistant",
+    tagline: "Cognitive study companion transforming study materials into interactive learning aids",
+    description: "AKO is an AI-powered study assistant designed to help students prepare for examinations by transforming uploaded documents into targeted summaries, flashcards, quiz assessments, and grounded Q&A.",
+    tech: {
+      frontend: ["React", "Vite", "Tailwind CSS"],
+      aiConcepts: ["Retrieval-Augmented Generation (RAG)", "Large Language Models", "Document Q&A"],
+    },
+    features: [
+      "Document/PDF ingestion interface with dynamic concept parsing",
+      "AI-driven summary generation and automated flashcards",
+      "Practice quiz generation based on ingested academic content",
+      "RAG-based contextual study assistance and interactive explanations",
     ],
-    tech: ["Python", "Machine Learning Concepts", "RAG & LLM Concepts", "React", "REST APIs"],
-    github: "https://github.com/Vismayas05",
-    demo: "#",
-    status: "R&D Prototype",
-    colorScheme: "from-purple-800/30 to-gold/20",
-    badge: "03 // AI ASSISTANT",
-    visualType: "neural-synapse",
+    contribution: "Frontend Developer in a two-person college engineering collaboration. Engineered the component-based UI and document interaction workflows.",
+    links: {
+      live: null,
+      github: null,
+    },
+    status: "Active R&D Prototype",
   },
 ];
 
-export const experienceData = [
+export const internshipsAndLearning = {
+  internships: [
+    {
+      role: "MERN Full Stack Development Intern",
+      organization: "ICT Academy of Kerala",
+      location: "Technopark, Kerala",
+      duration: "1 Month",
+      grade: "Grade: A",
+      details: "Intensive full-stack development internship focused on building full-stack applications with MongoDB, Express, React, and Node.js.",
+    },
+  ],
+  learningExperiences: [
+    {
+      program: "AI & Data Science Learning Program",
+      organization: "ReTechnox",
+      date: "June 2025",
+      details: "Applied study in artificial intelligence paradigms, data science methodologies, and computational analytics.",
+    },
+    {
+      program: "Machine Learning Learning Program",
+      organization: "Acmegrade",
+      date: "June – July 2025",
+      details: "Foundational and practical machine learning principles, supervised/unsupervised models, and feature engineering.",
+    },
+    {
+      program: "Data Science with Python Workshop",
+      organization: "Techmaghi (Associated with IIT Hyderabad)",
+      date: "November 2024",
+      details: "Hands-on Python computational workshop covering NumPy, Pandas, data exploration, and algorithmic analysis.",
+    },
+  ],
+};
+
+export const leadershipAndActivities = [
   {
-    period: "Internship",
-    role: "MERN Full Stack Intern",
-    organization: "ICT Academy of Kerala",
-    badge: "ENGINEERING INTERNSHIP",
-    description: "Immersive full-stack engineering internship focused on architecting end-to-end web applications with MongoDB, Express, React, and Node.js. Developed scalable REST APIs, handled database schemas, and built responsive client-side interfaces adhering to modern web standards.",
-    highlights: [
-      "Engineered robust RESTful backend routes and controllers in Node.js and Express",
-      "Built reactive, mobile-first frontend interfaces with reusable React components",
-      "Designed normalized MongoDB collections and integrated secure CRUD operations",
-    ],
+    category: "Volunteering & Social Stewardship",
+    title: "National Service Scheme (NSS Unit 704)",
+    roles: ["NSS Unit 704 Volunteer", "Rudhirasena Regional Coordinator"],
+    details: "Actively coordinated institutional blood donation drives, anti-drug awareness campaigns, community outreach programs, and youth mobilization initiatives.",
   },
   {
-    period: "Social Stewardship",
-    role: "NSS Unit 704 Volunteer",
-    organization: "National Service Scheme (NSS Unit 704)",
-    badge: "COMMUNITY LEADERSHIP",
-    description: "Actively dedicated to community welfare initiatives, environmental programs, and social impact projects. Demonstrated teamwork, civic responsibility, and project execution across rural and institutional outreach initiatives.",
-    highlights: [
-      "Co-organized institutional social drives and community empowerment camps",
-      "Fostered collaborative team coordination and logistical problem-solving under tight deadlines",
-      "Promoted civic awareness and educational campaigns across local communities",
-    ],
+    category: "Debate & Communication",
+    title: "Mathrubhumi Speak for India",
+    roles: ["Block-Level Winner", "Zonal-Level Qualifier"],
+    details: "Competed in the prestigious state-wide oratory and socio-political debate tournament, winning at the block level and advancing to the zonal rounds.",
   },
   {
-    period: "Campus Engagement",
-    role: "Technical Coordinator & Event Lead",
-    organization: "Travancore Engineering College",
-    badge: "CAMPUS LEADERSHIP",
-    description: "Spearheaded technical events, coding symposiums, and student engagement activities within the Department of Computer Science & Engineering. Facilitated collaborative environments for student builders.",
-    highlights: [
-      "Coordinated campus hackathons, technical paper sessions, and coding competitions",
-      "Mentored junior peers in fundamental programming concepts and full-stack basics",
-      "Facilitated cross-functional collaboration between students, faculty, and industry speakers",
-    ],
+    category: "Campus Coordination",
+    title: "Student Leadership & Technical Events",
+    roles: ["Student Coordinator at Elythra", "Campus Ambassador"],
+    details: "Steered college technical symposiums, hackathons, and departmental initiatives. Passionate about bringing student builders together.",
+  },
+  {
+    category: "Community Concept",
+    title: "Hacktura",
+    roles: ["Kerala Cyber Community Concept"],
+    details: "Collaborative tech initiative centered on cybersecurity discussions, CTFs, technical meetups, hackathons, and continuous community learning.",
   },
 ];

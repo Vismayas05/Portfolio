@@ -1,78 +1,68 @@
-import React, { useState } from 'react';
-import HeroCanvas from './components/canvas/HeroCanvas';
+import React, { useState, useEffect } from 'react';
+import UnifiedCanvas from './components/canvas/UnifiedCanvas';
 import Navbar from './components/ui/Navbar';
-import HeroOverlay from './components/ui/HeroOverlay';
-import OrbitalTelemetry from './components/ui/OrbitalTelemetry';
-
-// Sections
+import HomeSection from './components/sections/HomeSection';
 import AboutSection from './components/sections/AboutSection';
 import ProjectsSection from './components/sections/ProjectsSection';
-import SkillsSection from './components/sections/SkillsSection';
-import ExperienceSection from './components/sections/ExperienceSection';
+import BeyondCodeSection from './components/sections/BeyondCodeSection';
 import ContactSection from './components/sections/ContactSection';
 
 export default function App() {
-  const [isExploring, setIsExploring] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
-  const handleToggleExplore = () => {
-    setIsExploring((prev) => !prev);
-  };
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalScroll > 0) {
+        const currentProgress = window.scrollY / totalScroll;
+        setScrollProgress(Math.min(1, Math.max(0, currentProgress)));
+      }
+    };
 
-  const handleHeroExplore = () => {
-    // Smoothly scroll down to the About section while also allowing the user to experience the orbit
-    const aboutElem = document.getElementById('about');
-    if (aboutElem) {
-      aboutElem.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      setIsExploring(true);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // Initialize on mount
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const handleExplore = () => {
+    const aboutEl = document.getElementById('about');
+    if (aboutEl) {
+      aboutEl.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <div className="relative w-full min-h-screen bg-espresso-abyss text-ivory overflow-x-hidden selection:bg-gold/30 selection:text-ivory-light">
-      {/* 1. Global Cosmic Ambience and Radial Starlight */}
+    <div className="relative w-full min-h-screen bg-espresso-abyss text-ivory selection:bg-gold/30 selection:text-ivory-light">
+      {/* 1. Subtle global cosmic vignette */}
       <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full bg-gradient-to-br from-gold/10 via-bronze/5 to-transparent blur-[160px] opacity-70" />
-        <div className="absolute top-2/3 right-10 w-[700px] h-[700px] rounded-full bg-espresso-light/20 blur-[180px] opacity-40" />
-        <div className="absolute bottom-10 left-10 w-[600px] h-[600px] rounded-full bg-gold/5 blur-[160px] opacity-40" />
-        <div className="absolute inset-0 celestial-grid opacity-25" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-gradient-to-br from-gold/10 via-bronze/5 to-transparent blur-[160px] opacity-60" />
+        <div className="absolute inset-0 celestial-grid opacity-20" />
         <div className="absolute inset-0 cosmic-vignette pointer-events-none" />
       </div>
 
-      {/* 2. Fixed Editorial Navigation */}
-      <Navbar
-        isExploring={isExploring}
-        onToggleExplore={handleToggleExplore}
-      />
+      {/* 2. Top Fixed Minimalist Navigation */}
+      <Navbar />
 
-      {/* 3. Hero Section (Fully Preserved with 3D Celestial Core) */}
-      <section id="hero" className="relative w-full min-h-screen">
-        <HeroCanvas isExploring={isExploring} />
-        <HeroOverlay
-          isExploring={isExploring}
-          onExplore={handleHeroExplore}
-        />
-      </section>
+      {/* 3. The One Coherent 3D Cosmic Environment */}
+      <UnifiedCanvas scrollProgress={scrollProgress} />
 
-      {/* 4. Elegant About Section */}
-      <AboutSection />
+      {/* 4. The 5 Clean Foreground Sections */}
+      <main className="relative z-10 w-full">
+        {/* Section 01: Home */}
+        <HomeSection onExplore={handleExplore} />
 
-      {/* 5. Premium Interactive Projects Section */}
-      <ProjectsSection />
+        {/* Section 02: About */}
+        <AboutSection />
 
-      {/* 6. Interactive Technical Skills Constellation */}
-      <SkillsSection />
+        {/* Section 03: Projects */}
+        <ProjectsSection />
 
-      {/* 7. Experience, Leadership & Practicum */}
-      <ExperienceSection />
+        {/* Section 04: Beyond Code */}
+        <BeyondCodeSection />
 
-      {/* 8. Contact & Memorable 3D Singularity Interaction */}
-      <ContactSection />
-
-      {/* 9. Interactive Celestial Telemetry Modal */}
-      {isExploring && (
-        <OrbitalTelemetry onClose={() => setIsExploring(false)} />
-      )}
+        {/* Section 05: Contact */}
+        <ContactSection />
+      </main>
     </div>
   );
 }
