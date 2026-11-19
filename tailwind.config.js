@@ -7,29 +7,34 @@ export default {
   theme: {
     extend: {
       colors: {
-        ivory: {
-          DEFAULT: '#F4EBDD',
-          light: '#FAF6EE',
-          dark: '#E2D4C1',
-          muted: '#C8B8A2',
+        graphite: {
+          void: '#050506',
+          abyss: '#080809',
+          deep: '#0D0D10',
+          base: '#131316',
+          surface: '#18181C',
+          card: '#1F1F24',
+          border: '#2A2A30',
         },
-        espresso: {
-          DEFAULT: '#34251F',
-          light: '#4E3830',
-          dark: '#211713',
-          deep: '#150E0C',
-          abyss: '#0D0807',
+        softwhite: {
+          DEFAULT: '#F5F5F7',
+          pure: '#FFFFFF',
+          dim: '#E5E5EA',
+          muted: '#A1A1A6',
+          subtle: '#6E6E73',
         },
         gold: {
           DEFAULT: '#C4A477',
           light: '#DEC097',
-          dark: '#A68455',
           shimmer: '#E8D3B3',
+          dark: '#A68455',
+          muted: '#8A6D44',
         },
-        bronze: {
-          DEFAULT: '#9B7560',
-          light: '#B28C76',
-          dark: '#7D5C4A',
+        silver: {
+          DEFAULT: '#C0C5CC',
+          light: '#E2E5E9',
+          muted: '#8E9297',
+          dark: '#4B4F56',
         },
       },
       fontFamily: {
@@ -40,10 +45,7 @@ export default {
       letterSpacing: {
         widest: '.25em',
         mega: '.35em',
-      },
-      animation: {
-        'spin-slow': 'spin 30s linear infinite',
-        'pulse-subtle': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        ultra: '.5em',
       },
     },
   },
