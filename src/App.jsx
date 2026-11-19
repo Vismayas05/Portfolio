@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import UnifiedCanvas from './components/canvas/UnifiedCanvas';
+import TunnelCanvas from './components/canvas/TunnelCanvas';
 import Navbar from './components/ui/Navbar';
-import HomeSection from './components/sections/HomeSection';
+import HeroSection from './components/sections/HeroSection';
 import AboutSection from './components/sections/AboutSection';
+import SkillsSection from './components/sections/SkillsSection';
 import ProjectsSection from './components/sections/ProjectsSection';
-import BeyondCodeSection from './components/sections/BeyondCodeSection';
+import ExperienceSection from './components/sections/ExperienceSection';
 import ContactSection from './components/sections/ContactSection';
 
 export default function App() {
@@ -24,7 +25,7 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleExplore = () => {
+  const handleEnterTunnel = () => {
     const aboutEl = document.getElementById('about');
     if (aboutEl) {
       aboutEl.scrollIntoView({ behavior: 'smooth' });
@@ -32,35 +33,38 @@ export default function App() {
   };
 
   return (
-    <div className="relative w-full min-h-screen bg-espresso-abyss text-ivory selection:bg-gold/30 selection:text-ivory-light">
-      {/* 1. Subtle global cosmic vignette */}
+    <div className="relative w-full min-h-screen bg-graphite-void text-softwhite selection:bg-gold/30 selection:text-softwhite-pure">
+      {/* 1. Subtle Architectural Atmosphere & Vignette */}
       <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-gradient-to-br from-gold/10 via-bronze/5 to-transparent blur-[160px] opacity-60" />
-        <div className="absolute inset-0 celestial-grid opacity-20" />
-        <div className="absolute inset-0 cosmic-vignette pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[850px] rounded-full bg-gradient-to-br from-gold/5 via-silver/5 to-transparent blur-[160px] opacity-40" />
+        <div className="absolute inset-0 architectural-grid opacity-20" />
+        <div className="absolute inset-0 tunnel-vignette pointer-events-none" />
       </div>
 
       {/* 2. Top Fixed Minimalist Navigation */}
       <Navbar />
 
-      {/* 3. The One Coherent 3D Cosmic Environment */}
-      <UnifiedCanvas scrollProgress={scrollProgress} />
+      {/* 3. The Minimal Cinematic Infinite 3D Tunnel */}
+      <TunnelCanvas scrollProgress={scrollProgress} />
 
-      {/* 4. The 5 Clean Foreground Sections */}
+      {/* 4. The 6 Destination Foreground Sections */}
       <main className="relative z-10 w-full">
-        {/* Section 01: Home */}
-        <HomeSection onExplore={handleExplore} />
+        {/* Destination 00: Hero (Entrance) */}
+        <HeroSection onEnterTunnel={handleEnterTunnel} />
 
-        {/* Section 02: About */}
+        {/* Destination 01: About & Academic Profile */}
         <AboutSection />
 
-        {/* Section 03: Projects */}
+        {/* Destination 02: Technical Capabilities */}
+        <SkillsSection />
+
+        {/* Destination 03: Architectural Showcase (Projects) */}
         <ProjectsSection />
 
-        {/* Section 04: Beyond Code */}
-        <BeyondCodeSection />
+        {/* Destination 04: Chronology & Leadership */}
+        <ExperienceSection />
 
-        {/* Section 05: Contact */}
+        {/* Destination 05: Contact & Gateway Terminus */}
         <ContactSection />
       </main>
     </div>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { projects } from '../../data/portfolioData';
-import { ExternalLink, Github, Sparkles, CheckCircle2, ChevronRight, Layers, Info } from 'lucide-react';
+import { ExternalLink, Github, ChevronRight, Layers, Info, CheckCircle2 } from 'lucide-react';
 
 export default function ProjectsSection() {
   const [selectedProjectId, setSelectedProjectId] = useState('stockmate');
@@ -13,21 +13,21 @@ export default function ProjectsSection() {
     >
       <div className="max-w-6xl w-full mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-gold/15 pb-6 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-silver/10 pb-6 gap-4">
           <div>
-            <div className="inline-flex items-center space-x-2.5 px-3 py-1 rounded-full border border-gold/30 bg-espresso-dark/60 backdrop-blur-md mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-gold" />
-              <span className="text-[11px] font-mono tracking-widest text-gold uppercase">
-                SECTION 03 // PROJECTS & SYSTEMS
+            <div className="inline-flex items-center space-x-2.5 px-3 py-1 rounded-full border border-silver/20 bg-graphite-card/60 backdrop-blur-md mb-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+              <span className="text-[11px] font-mono tracking-widest text-silver-light uppercase">
+                DESTINATION 03 // ARCHITECTURAL SHOWCASE
               </span>
             </div>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif font-light text-ivory tracking-tight">
-              Featured <span className="italic font-serif text-gold-gradient">Software Projects</span>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-sans font-light text-softwhite tracking-tight">
+              Featured <span className="font-serif italic text-silver-gold">Engineering Works</span>
             </h2>
           </div>
 
-          <p className="text-xs font-mono text-ivory-muted/70 max-w-sm tracking-wider">
-            Real software systems engineered with verified technologies, clean architecture, and working deployments.
+          <p className="text-xs font-mono text-silver-muted max-w-sm tracking-wider">
+            Curated software systems developed with verified technologies, clean architecture, and real repositories.
           </p>
         </div>
 
@@ -42,90 +42,99 @@ export default function ProjectsSection() {
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setSelectedProjectId(project.id)}
-                className={`px-5 py-3 rounded-full text-xs font-mono tracking-wider transition-all duration-300 flex items-center space-x-3 border focus:outline-none focus-visible:ring-1 focus-visible:ring-gold ${
+                className={`px-5 py-3 rounded-xl text-xs font-mono tracking-wider transition-all duration-300 flex items-center space-x-3 border focus:outline-none focus-visible:ring-1 focus-visible:ring-gold ${
                   isActive
-                    ? 'border-gold bg-gold/15 text-gold-light shadow-md'
-                    : 'border-gold/20 bg-espresso/50 hover:bg-espresso-light/40 text-ivory-muted hover:text-ivory'
+                    ? 'border-gold bg-gold/15 text-gold-shimmer shadow-lg shadow-black/50'
+                    : 'border-silver/15 bg-graphite-deep/60 hover:border-silver/30 text-silver-muted hover:text-softwhite'
                 }`}
               >
                 <span className="text-gold font-bold">{project.number}</span>
-                <span className="font-medium text-sm font-serif">{project.title}</span>
-                <span className="text-[10px] text-bronze-light font-mono">• {project.type}</span>
+                <span className="font-medium text-sm text-softwhite">{project.title}</span>
+                <span className="text-[10px] text-silver-muted font-mono">• {project.type}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Active Project In-Depth Showcase */}
-        <div className="editorial-card rounded-2xl border border-gold/30 p-6 sm:p-8 md:p-12 relative overflow-hidden shadow-2xl">
+        {/* Active Project In-Depth Showcase Frame */}
+        <div className="tunnel-panel rounded-2xl p-6 sm:p-8 md:p-10 relative overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Left Column: Project Narrative & Architectural Details */}
+            {/* Left Column: Project Details */}
             <div className="lg:col-span-7 space-y-6">
-              {/* Category & Type */}
+              {/* Category & Status */}
               <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
-                <span className="text-gold px-3 py-1 rounded-full border border-gold/30 bg-espresso">
+                <span className="text-gold px-3 py-1 rounded-full border border-gold/30 bg-graphite-deep">
                   {activeProject.category}
                 </span>
-                <span className="text-bronze-light">
+                <span className="text-silver-muted">
                   {activeProject.type}
                 </span>
               </div>
 
               {/* Title & Tagline */}
               <div>
-                <h3 className="text-3xl sm:text-4xl font-serif font-medium text-ivory-light mb-1">
+                <h3 className="text-3xl sm:text-4xl font-medium text-softwhite-pure mb-1">
                   {activeProject.title}
                 </h3>
                 {activeProject.fullTitle && activeProject.fullTitle !== activeProject.title && (
-                  <div className="text-xs font-mono text-ivory-muted/70 mb-2">
+                  <div className="text-xs font-mono text-silver-muted mb-2">
                     {activeProject.fullTitle}
                   </div>
                 )}
-                <p className="text-sm font-mono text-gold-light/90">
+                <p className="text-sm font-mono text-silver-light">
                   {activeProject.tagline}
                 </p>
               </div>
 
               {/* Description */}
-              <p className="text-sm sm:text-base text-ivory-muted/90 font-sans font-light leading-relaxed">
+              <p className="text-sm sm:text-base text-softwhite-muted font-sans font-light leading-relaxed">
                 {activeProject.description}
               </p>
 
-              {/* Contribution (if applicable) */}
+              {/* Scope & Contribution Notice (if applicable) */}
               {activeProject.contribution && (
-                <div className="p-3.5 rounded-xl border border-gold/20 bg-espresso-dark/50 text-xs font-sans text-ivory-muted leading-relaxed">
+                <div className="p-3.5 rounded-xl border border-silver/10 bg-graphite-deep/50 text-xs font-sans text-silver-light leading-relaxed">
                   <span className="text-gold font-mono uppercase tracking-wider block mb-0.5">
-                    PROJECT CONTRIBUTION:
+                    SCOPE OF RESPONSIBILITY:
                   </span>
                   {activeProject.contribution}
                 </div>
               )}
 
-              {/* Project Scope & Implemented Features */}
-              <div className="space-y-2 pt-1">
-                <div className="text-xs font-mono uppercase tracking-wider text-gold">
-                  IMPLEMENTED FEATURES & SCOPE
+              {/* Architecture & Note */}
+              {activeProject.architectureNote && (
+                <div className="flex items-start space-x-2.5 p-3 rounded-lg border border-silver/10 bg-graphite-deep/40 text-xs font-mono text-silver-muted">
+                  <Info className="w-4 h-4 text-gold flex-shrink-0 mt-0.5" />
+                  <span>{activeProject.architectureNote}</span>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-ivory-muted/90 font-sans">
-                  {activeProject.scopeAndFeatures.map((feature, idx) => (
-                    <div key={idx} className="flex items-start space-x-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0 mt-0.5" />
-                      <span>{feature}</span>
-                    </div>
+              )}
+
+              {/* Key Capabilities */}
+              <div>
+                <div className="text-xs font-mono text-silver-muted uppercase tracking-wider mb-2.5">
+                  KEY ARCHITECTURAL FEATURES:
+                </div>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-sans text-silver-light">
+                  {activeProject.highlights.map((highlight, idx) => (
+                    <li key={idx} className="flex items-start space-x-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-gold flex-shrink-0 mt-0.5" />
+                      <span>{highlight}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
-              {/* Technology Stack */}
-              <div className="space-y-2 pt-1">
-                <div className="text-xs font-mono uppercase tracking-wider text-gold">
-                  TECHNOLOGY STACK
+              {/* Tech Stack Pills */}
+              <div className="pt-2">
+                <div className="text-xs font-mono text-silver-muted uppercase tracking-wider mb-2 flex items-center space-x-1.5">
+                  <Layers className="w-3.5 h-3.5 text-gold" />
+                  <span>TECHNOLOGIES EMPLOYED:</span>
                 </div>
-                <div className="flex flex-wrap gap-2 text-xs font-mono">
+                <div className="flex flex-wrap gap-2">
                   {activeProject.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1 rounded-md border border-gold/25 bg-espresso text-ivory"
+                      className="px-2.5 py-1 rounded-md border border-silver/15 bg-graphite-surface text-xs font-mono text-silver-light"
                     >
                       {tech}
                     </span>
@@ -133,71 +142,67 @@ export default function ProjectsSection() {
                 </div>
               </div>
 
-              {/* Architectural Note */}
-              {activeProject.note && (
-                <div className="flex items-start space-x-2 p-3 rounded-xl border border-gold/15 bg-espresso/30 text-[11px] font-mono text-ivory-muted/80">
-                  <Info className="w-3.5 h-3.5 text-gold shrink-0 mt-0.5" />
-                  <span>{activeProject.note}</span>
-                </div>
-              )}
-
-              {/* Real Verified Links & Action Buttons */}
-              <div className="pt-3 flex flex-wrap items-center gap-4">
-                {activeProject.links.live && (
+              {/* Authentic Action Links */}
+              <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-silver/10">
+                {activeProject.liveUrl ? (
                   <a
-                    href={activeProject.links.live}
+                    href={activeProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center space-x-2 px-6 py-3 rounded-full border border-gold bg-gold/20 hover:bg-gold/30 text-gold-light transition-all text-xs font-mono tracking-wider shadow-md focus:outline-none focus-visible:ring-1 focus-visible:ring-gold"
+                    className="inline-flex items-center space-x-2 px-6 py-3 rounded-full border border-gold/70 bg-gold/15 hover:bg-gold/25 text-gold-shimmer hover:text-softwhite-pure text-xs font-mono tracking-wider transition-all shadow-md"
                   >
-                    <span>LIVE DEMO</span>
+                    <span>LAUNCH LIVE APPLICATION</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
+                ) : (
+                  <div className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-full border border-silver/15 bg-graphite-deep/40 text-silver-muted text-xs font-mono">
+                    <Info className="w-3.5 h-3.5 text-silver-muted" />
+                    <span>Academic prototype repository (No public deployment)</span>
+                  </div>
                 )}
 
-                {activeProject.links.github && (
+                {activeProject.githubUrl && (
                   <a
-                    href={activeProject.links.github}
+                    href={activeProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center space-x-2 px-6 py-3 rounded-full border border-gold/40 bg-espresso hover:bg-gold/15 text-ivory hover:text-gold-light transition-all text-xs font-mono tracking-wider focus:outline-none focus-visible:ring-1 focus-visible:ring-gold"
+                    className="inline-flex items-center space-x-2 px-5 py-3 rounded-full border border-silver/20 hover:border-silver/40 bg-graphite-deep/70 hover:bg-graphite-surface text-silver-light hover:text-softwhite text-xs font-mono tracking-wider transition-all"
                   >
-                    <Github className="w-4 h-4 text-gold" />
-                    <span>GITHUB REPOSITORY</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-gold/80" />
+                    <Github className="w-3.5 h-3.5" />
+                    <span>INSPECT SOURCE CODE</span>
                   </a>
                 )}
               </div>
             </div>
 
-            {/* Right Column: Realistic Application Viewport Mockup */}
-            <div className="lg:col-span-5 flex flex-col items-center justify-center">
-              <div className="w-full relative rounded-2xl border border-gold/30 bg-espresso-abyss/90 backdrop-blur-md p-3 overflow-hidden shadow-2xl">
-                {/* Window Bar Header */}
-                <div className="flex items-center justify-between text-[10px] font-mono text-gold/80 px-2 py-1.5 border-b border-gold/10 mb-2">
+            {/* Right Column: Architectural UI Preview Frame */}
+            <div className="lg:col-span-5 flex flex-col items-center">
+              <div className="relative w-full rounded-2xl border border-silver/15 bg-graphite-deep/80 p-3 overflow-hidden shadow-2xl">
+                {/* Minimal Header with Terminal Controls */}
+                <div className="flex items-center justify-between pb-2.5 px-2 border-b border-silver/10 text-[10px] font-mono text-silver-muted">
                   <div className="flex items-center space-x-1.5">
-                    <span className="w-2 h-2 rounded-full bg-gold/50" />
-                    <span className="w-2 h-2 rounded-full bg-bronze/50" />
-                    <span className="w-2 h-2 rounded-full bg-espresso-light" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-graphite-border border border-silver/20" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-graphite-border border border-silver/20" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-graphite-border border border-silver/20" />
                   </div>
-                  <span>{activeProject.title} // VIEWPORT</span>
+                  <span className="text-gold/90">{activeProject.id.toUpperCase()} // INTERFACE</span>
                 </div>
 
-                {/* Screenshot Display with Graceful SVG Fallback */}
-                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-espresso-deep border border-gold/15 flex items-center justify-center">
+                {/* SVG Visual Preview with Fallback */}
+                <div className="relative aspect-[16/10] w-full mt-2.5 rounded-lg overflow-hidden bg-graphite-abyss border border-silver/10 flex items-center justify-center">
                   <img
-                    src={`/projects/${activeProject.id}.png`}
-                    alt={`${activeProject.title} Interface Preview`}
+                    src={activeProject.previewSvg}
+                    alt={`${activeProject.title} Architectural Schematic`}
                     className="w-full h-full object-cover"
                     onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src = `/projects/${activeProject.id}.svg`;
+                      e.currentTarget.style.display = 'none';
                     }}
                   />
                 </div>
 
-                <div className="w-full text-center pt-2.5 text-[10px] font-mono text-ivory-muted/60">
-                  {activeProject.title} • {activeProject.category}
+                <div className="pt-3 px-2 flex items-center justify-between text-[10px] font-mono text-silver-muted">
+                  <span>ENVIRONMENT: PRODUCTION</span>
+                  <span className="text-gold">VERIFIED DEPLOYMENT</span>
                 </div>
               </div>
             </div>

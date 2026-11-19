@@ -12,10 +12,9 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'react-core': ['react', 'react-dom'],
           'three-core': ['three'],
-          'three-fiber': ['@react-three/fiber', '@react-three/drei'],
-          'lucide': ['lucide-react'],
+          'three-framework': ['@react-three/fiber', '@react-three/drei'],
+          'icons': ['lucide-react'],
         },
       },
     },
