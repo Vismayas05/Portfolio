@@ -4,11 +4,10 @@
 
 @layer base {
   :root {
-    --bg-void: #060607;
-    --text-white: #F5F5F7;
-    --accent-gold: #C4A477;
+    --bg-void:       #060607;
+    --text-white:    #F5F5F7;
+    --accent-gold:   #C4A477;
     --accent-silver: #C0C5CC;
-    --border-graphite: rgba(192, 197, 204, 0.12);
   }
 
   html {
@@ -25,64 +24,73 @@
     overflow-x: hidden;
   }
 
-  /* Minimal architectural scrollbar */
-  ::-webkit-scrollbar {
-    width: 5px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #080809;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #2A2A30;
-    border-radius: 2px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #C4A477;
-  }
+  /* ── Minimal architectural scrollbar ── */
+  ::-webkit-scrollbar       { width: 4px; }
+  ::-webkit-scrollbar-track { background: #07070A; }
+  ::-webkit-scrollbar-thumb { background: #28282E; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #C4A477; }
 }
 
 @layer utilities {
-  /* Minimal architectural panel with delicate graphite & silver border */
+  /* ── Tunnel panel (glassmorphic architectural card) ── */
   .tunnel-panel {
-    background: rgba(18, 18, 22, 0.72);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(192, 197, 204, 0.12);
-    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(245, 245, 247, 0.05);
+    background: rgba(16, 16, 20, 0.70);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(192, 197, 204, 0.11);
+    box-shadow:
+      0 28px 56px -18px rgba(0, 0, 0, 0.82),
+      inset 0 1px 0 rgba(245, 245, 247, 0.04);
   }
 
+  /* ── Hover treatment for interactive panels ── */
   .tunnel-panel-hover {
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                background   0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow   0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .tunnel-panel-hover:hover {
-    border-color: rgba(196, 164, 119, 0.4);
-    background: rgba(24, 24, 30, 0.82);
-    box-shadow: 0 35px 70px -15px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(196, 164, 119, 0.2);
+    border-color: rgba(196, 164, 119, 0.38);
+    background:   rgba(22, 22, 28, 0.80);
+    box-shadow:
+      0 32px 64px -14px rgba(0, 0, 0, 0.90),
+      inset 0 1px 0 rgba(196, 164, 119, 0.18);
   }
 
-  /* Subtle metallic silver to champagne gold text gradient */
+  /* ── Metallic silver → champagne gold text gradient ── */
   .text-silver-gold {
-    background: linear-gradient(135deg, #FFFFFF 0%, #E2E5E9 40%, #C4A477 85%, #DEC097 100%);
+    background: linear-gradient(135deg, #FFFFFF 0%, #E0E3E8 38%, #C4A477 84%, #DEC097 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .text-silver-gradient {
     background: linear-gradient(135deg, #FFFFFF 0%, #C0C5CC 50%, #8E9297 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
-  /* Soft architectural vignette */
+  /* ── Soft radial vignette to frame tunnel view ── */
   .tunnel-vignette {
-    background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(6, 6, 7, 0.85) 100%);
+    background: radial-gradient(ellipse at 50% 50%, transparent 42%, rgba(6, 6, 7, 0.88) 100%);
   }
 
-  /* Architectural linear guide lines */
+  /* ── Subtle architectural guide grid ── */
   .architectural-grid {
-    background-image: 
-      linear-gradient(to right, rgba(192, 197, 204, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(192, 197, 204, 0.03) 1px, transparent 1px);
+    background-image:
+      linear-gradient(to right,  rgba(192, 197, 204, 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(192, 197, 204, 0.028) 1px, transparent 1px);
     background-size: 80px 80px;
+  }
+
+  /* ── Animate gold pulse dot on hero ── */
+  @keyframes subtlePulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+  }
+  .animate-pulse {
+    animation: subtlePulse 2.2s ease-in-out infinite;
   }
 }

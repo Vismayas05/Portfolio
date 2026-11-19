@@ -1,7 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
   server: {
@@ -12,12 +11,13 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'three-core': ['three'],
+          'three-core':      ['three'],
           'three-framework': ['@react-three/fiber', '@react-three/drei'],
-          'icons': ['lucide-react'],
+          'gsap':            ['gsap'],
+          'icons':           ['lucide-react'],
         },
       },
     },
-    chunkSizeWarningLimit: 800,
+    chunkSizeWarningLimit: 850,
   },
 });
