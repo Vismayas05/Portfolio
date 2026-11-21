@@ -46,7 +46,7 @@ export default function TunnelLoader({ onLoaded }) {
 
         {/* Telemetry Indicator */}
         <div className="text-[10px] font-mono tracking-mega text-gold uppercase mb-2">
-          VIS MAYA // SYSTEM 2026
+          VISMAYA S // SYSTEM 2026
         </div>
         <div className="text-xs font-mono text-silver-muted tracking-widest">
           INITIALIZING ARCHITECTURAL TUNNEL • {progress}%

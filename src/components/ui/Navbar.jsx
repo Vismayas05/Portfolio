@@ -57,7 +57,7 @@ export default function Navbar() {
               <span className="font-mono font-bold text-xs tracking-wider text-softwhite">VS</span>
             </div>
             <span className="text-xs uppercase tracking-mega font-mono font-medium text-softwhite group-hover:text-gold transition-colors duration-300">
-              VIS MAYA
+              VISMAYA S
             </span>
           </a>
 

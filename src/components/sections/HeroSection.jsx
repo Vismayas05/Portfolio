@@ -80,7 +80,7 @@ export default function HeroSection({ onEnterTunnel }) {
           <span>PORTFOLIO — CS UNDERGRADUATE // 2026</span>
         </div>
 
-        {/* Hero Headline: VIS MAYA */}
+        {/* Hero Headline: VISMAYA S */}
         <h1
           ref={h1Ref}
           className="font-sans font-extralight tracking-tight text-softwhite leading-[0.90] mb-6"
