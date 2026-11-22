@@ -6,22 +6,23 @@ gsap.registerPlugin(ScrollTrigger);
 
 /**
  * useScrollReveal
- * Attaches a GSAP ScrollTrigger fade-and-slide-up reveal to the returned ref.
- * Respects prefers-reduced-motion — skips animation if the user prefers it.
+ * Robust GSAP ScrollTrigger reveal hook utilizing gsap.context() for clean lifecycle.
+ * Ensures elements are never trapped in an invisible state (opacity: 0) on fast scrolls
+ * or when prefers-reduced-motion is active.
  *
  * @param {object} options
- * @param {number}  options.y          - Y offset to animate from (default 32)
+ * @param {number}  options.y          - Y offset to animate from (default 24)
  * @param {number}  options.duration   - Duration in seconds (default 0.75)
- * @param {number}  options.delay      - Stagger delay in seconds (default 0)
- * @param {string}  options.start      - ScrollTrigger start (default "top 85%")
- * @param {string}  options.selector   - Child selector to stagger (default null = animate root)
- * @param {number}  options.stagger    - Stagger between children (default 0.08)
+ * @param {number}  options.delay      - Start delay in seconds (default 0)
+ * @param {string}  options.start      - ScrollTrigger start (default "top 88%")
+ * @param {string}  options.selector   - Optional child selector to stagger
+ * @param {number}  options.stagger    - Stagger interval in seconds (default 0.08)
  */
 export function useScrollReveal({
-  y = 32,
+  y = 24,
   duration = 0.75,
   delay = 0,
-  start = 'top 85%',
+  start = 'top 88%',
   selector = null,
   stagger = 0.08,
 } = {}) {
@@ -31,41 +32,47 @@ export function useScrollReveal({
     const el = ref.current;
     if (!el) return;
 
-    // Respect prefers-reduced-motion
+    // Respect prefers-reduced-motion: leave element untouched and fully visible
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
-    const targets = selector ? el.querySelectorAll(selector) : [el];
-    if (!targets || targets.length === 0) return;
+    const ctx = gsap.context(() => {
+      const targets = selector ? el.querySelectorAll(selector) : [el];
+      if (!targets || targets.length === 0) return;
 
-    gsap.set(targets, { opacity: 0, y });
+      gsap.fromTo(
+        targets,
+        {
+          opacity: 0,
+          y,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration,
+          delay,
+          stagger: targets.length > 1 ? stagger : 0,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: el,
+            start,
+            toggleActions: 'play none none none',
+            once: true,
+          },
+        }
+      );
+    }, el);
 
-    const tween = gsap.to(targets, {
-      opacity: 1,
-      y: 0,
-      duration,
-      delay,
-      stagger: targets.length > 1 ? stagger : 0,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: el,
-        start,
-        toggleActions: 'play none none none',
-      },
-    });
-
-    return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
-    };
-  }, []);
+    return () => ctx.revert();
+  }, [y, duration, delay, start, selector, stagger]);
 
   return ref;
 }
 
 /**
  * useLineReveal
- * Reveals a horizontal line by animating its scaleX from 0 to 1.
+ * Reveals a decorative architectural guide line via scaleX from 0 to 1.
  */
 export function useLineReveal(start = 'top 90%') {
   const ref = useRef(null);
@@ -75,16 +82,26 @@ export function useLineReveal(start = 'top 90%') {
     if (!el) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    gsap.set(el, { scaleX: 0, transformOrigin: 'left center' });
-    const tween = gsap.to(el, {
-      scaleX: 1,
-      duration: 0.9,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: el, start, toggleActions: 'play none none none' },
-    });
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        { scaleX: 0, transformOrigin: 'left center' },
+        {
+          scaleX: 1,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start,
+            toggleActions: 'play none none none',
+            once: true,
+          },
+        }
+      );
+    }, el);
 
-    return () => { tween.scrollTrigger?.kill(); tween.kill(); };
-  }, []);
+    return () => ctx.revert();
+  }, [start]);
 
   return ref;
 }
