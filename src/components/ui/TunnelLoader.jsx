@@ -7,7 +7,7 @@ export default function TunnelLoader({ onLoaded }) {
   useEffect(() => {
     let current = 0;
     const interval = setInterval(() => {
-      current += Math.floor(Math.random() * 16) + 10;
+      current += Math.floor(Math.random() * 18) + 12;
       if (current >= 100) {
         current = 100;
         setProgress(100);
@@ -16,12 +16,12 @@ export default function TunnelLoader({ onLoaded }) {
           setFading(true);
           setTimeout(() => {
             if (onLoaded) onLoaded();
-          }, 500);
-        }, 300);
+          }, 450);
+        }, 250);
       } else {
         setProgress(current);
       }
-    }, 50);
+    }, 45);
 
     return () => clearInterval(interval);
   }, [onLoaded]);
@@ -39,7 +39,7 @@ export default function TunnelLoader({ onLoaded }) {
         <div className="relative w-16 h-16 mb-8 flex items-center justify-center">
           <div className="absolute inset-0 rounded-2xl border border-silver/20 bg-graphite-deep/80" />
           <div className="absolute inset-1 rounded-xl border border-gold/40" />
-          <span className="font-mono font-bold text-sm tracking-wider text-softwhite">
+          <span className="font-sans font-bold text-sm tracking-wider text-softwhite">
             VS
           </span>
         </div>

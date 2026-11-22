@@ -8,8 +8,8 @@ export default function ProjectsSection() {
   const active = projects.find((p) => p.id === selectedId) || projects[0];
 
   const headerRef = useScrollReveal({ y: 24, duration: 0.7 });
-  const tabsRef   = useScrollReveal({ selector: 'button', y: 16, stagger: 0.1, start: 'top 85%' });
-  const cardRef   = useScrollReveal({ y: 36, duration: 0.85, start: 'top 82%' });
+  const tabsRef = useScrollReveal({ selector: 'button', y: 16, stagger: 0.08, start: 'top 85%' });
+  const cardRef = useScrollReveal({ y: 32, duration: 0.8, start: 'top 82%' });
 
   return (
     <section
@@ -18,7 +18,10 @@ export default function ProjectsSection() {
     >
       <div className="max-w-6xl w-full mx-auto">
         {/* Section Header */}
-        <div ref={headerRef} className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-silver/10 pb-6 gap-4">
+        <div
+          ref={headerRef}
+          className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-silver/10 pb-6 gap-4"
+        >
           <div>
             <div className="inline-flex items-center space-x-2.5 px-3 py-1.5 rounded-full border border-silver/20 bg-graphite-card/60 backdrop-blur-md mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-gold" />
@@ -27,7 +30,7 @@ export default function ProjectsSection() {
               </span>
             </div>
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-sans font-light text-softwhite tracking-tight">
-              Featured <span className="font-serif italic text-silver-gold">Projects</span>
+              Featured <span className="font-normal text-silver-gold">Projects</span>
             </h2>
           </div>
           <p className="text-xs font-mono text-silver-muted max-w-xs tracking-wider">
@@ -36,7 +39,7 @@ export default function ProjectsSection() {
         </div>
 
         {/* Project Selector Tabs */}
-        <div ref={tabsRef} role="tablist" aria-label="Projects" className="flex flex-wrap gap-3 mb-10">
+        <div ref={tabsRef} role="tablist" aria-label="Projects list" className="flex flex-wrap gap-3 mb-10">
           {projects.map((p) => {
             const isActive = active.id === p.id;
             return (
@@ -46,7 +49,7 @@ export default function ProjectsSection() {
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setSelectedId(p.id)}
-                className={`px-5 py-3 rounded-xl text-xs font-mono tracking-wider transition-all duration-250 flex items-center space-x-3 border focus:outline-none focus-visible:ring-1 focus-visible:ring-gold ${
+                className={`px-5 py-3 rounded-xl text-xs font-mono tracking-wider transition-all duration-300 flex items-center space-x-3 border focus:outline-none focus-visible:ring-1 focus-visible:ring-gold ${
                   isActive
                     ? 'border-gold bg-gold/15 text-gold-shimmer shadow-lg shadow-black/50'
                     : 'border-silver/15 bg-graphite-deep/60 hover:border-silver/30 text-silver-muted hover:text-softwhite'
@@ -61,9 +64,8 @@ export default function ProjectsSection() {
         </div>
 
         {/* Active Project Panel */}
-        <div ref={cardRef} className="tunnel-panel rounded-2xl p-6 sm:p-8 md:p-10 relative overflow-hidden">
+        <div ref={cardRef} className="tunnel-panel rounded-2xl p-6 sm:p-8 md:p-10 relative overflow-hidden shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-
             {/* Left: Project Details */}
             <div className="lg:col-span-7 space-y-5">
               {/* Category Badge */}
@@ -74,9 +76,11 @@ export default function ProjectsSection() {
                 <span className="text-silver-muted">{active.type}</span>
               </div>
 
-              {/* Title */}
+              {/* Title & Tagline */}
               <div>
-                <h3 className="text-3xl sm:text-4xl font-semibold text-softwhite-pure mb-1">{active.title}</h3>
+                <h3 className="text-3xl sm:text-4xl font-semibold text-softwhite-pure mb-1">
+                  {active.title}
+                </h3>
                 {active.fullTitle && active.fullTitle !== active.title && (
                   <div className="text-xs font-mono text-silver-muted mb-2">{active.fullTitle}</div>
                 )}
@@ -88,15 +92,17 @@ export default function ProjectsSection() {
                 {active.description}
               </p>
 
-              {/* Contribution scope */}
+              {/* Contribution Scope */}
               {active.contribution && (
                 <div className="p-3.5 rounded-xl border border-silver/10 bg-graphite-deep/50 text-xs font-sans text-silver-light leading-relaxed">
-                  <span className="text-gold font-mono uppercase tracking-wider block mb-1">SCOPE OF RESPONSIBILITY:</span>
+                  <span className="text-gold font-mono uppercase tracking-wider block mb-1">
+                    SCOPE OF RESPONSIBILITY:
+                  </span>
                   {active.contribution}
                 </div>
               )}
 
-              {/* Note */}
+              {/* Architecture Note */}
               {active.note && (
                 <div className="flex items-start space-x-2.5 p-3 rounded-lg border border-silver/10 bg-graphite-deep/40 text-xs font-mono text-silver-muted">
                   <Info className="w-4 h-4 text-gold flex-shrink-0 mt-0.5" />
@@ -104,7 +110,7 @@ export default function ProjectsSection() {
                 </div>
               )}
 
-              {/* Highlights */}
+              {/* Key Features */}
               <div>
                 <div className="text-xs font-mono text-silver-muted uppercase tracking-wider mb-2.5">
                   KEY FEATURES:
@@ -123,7 +129,7 @@ export default function ProjectsSection() {
               <div>
                 <div className="text-xs font-mono text-silver-muted uppercase tracking-wider mb-2 flex items-center space-x-1.5">
                   <Layers className="w-3.5 h-3.5 text-gold" />
-                  <span>TECHNOLOGIES:</span>
+                  <span>TECHNOLOGIES EMPLOYED:</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {active.techStack.map((tech) => (
@@ -146,13 +152,13 @@ export default function ProjectsSection() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center space-x-2 px-6 py-3 rounded-full border border-gold/70 bg-gold/15 hover:bg-gold/25 text-gold-shimmer hover:text-softwhite-pure text-xs font-mono tracking-wider transition-all shadow-md active:scale-95"
                   >
-                    <span>LIVE APPLICATION</span>
+                    <span>LAUNCH LIVE APPLICATION</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 ) : (
                   <div className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-full border border-silver/15 bg-graphite-deep/40 text-silver-muted text-xs font-mono">
                     <Info className="w-3.5 h-3.5" />
-                    <span>No public deployment yet</span>
+                    <span>Academic Prototype (Staging / Repository Only)</span>
                   </div>
                 )}
 
@@ -164,16 +170,16 @@ export default function ProjectsSection() {
                     className="inline-flex items-center space-x-2 px-5 py-3 rounded-full border border-silver/20 hover:border-silver/40 bg-graphite-deep/70 hover:bg-graphite-surface text-silver-light hover:text-softwhite text-xs font-mono tracking-wider transition-all active:scale-95"
                   >
                     <Github className="w-3.5 h-3.5" />
-                    <span>SOURCE CODE</span>
+                    <span>INSPECT SOURCE CODE</span>
                   </a>
                 )}
               </div>
             </div>
 
-            {/* Right: Preview Frame */}
+            {/* Right: UI Preview Frame */}
             <div className="lg:col-span-5">
               <div className="relative w-full rounded-2xl border border-silver/15 bg-graphite-deep/80 p-3 shadow-2xl">
-                {/* Terminal titlebar */}
+                {/* Terminal Titlebar */}
                 <div className="flex items-center justify-between pb-2.5 px-2 border-b border-silver/10 text-[10px] font-mono text-silver-muted">
                   <div className="flex items-center space-x-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-graphite-border border border-silver/20" />
@@ -183,15 +189,17 @@ export default function ProjectsSection() {
                   <span className="text-gold/85">{active.id.toUpperCase()} // INTERFACE</span>
                 </div>
 
-                {/* Preview image / SVG */}
+                {/* SVG Visual Preview with Fallback */}
                 <div className="relative aspect-[16/10] w-full mt-2.5 rounded-lg overflow-hidden bg-graphite-abyss border border-silver/10 flex items-center justify-center">
                   <img
                     src={active.previewSvg}
-                    alt={`${active.title} preview`}
+                    alt={`${active.title} Architectural Schematic`}
                     className="w-full h-full object-cover"
-                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
                   />
-                  {/* Fallback placeholder when SVG fails */}
+                  {/* Fallback label */}
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none">
                     <span className="text-[10px] font-mono text-silver-muted/60 tracking-widest uppercase">
                       {active.title}
@@ -203,7 +211,7 @@ export default function ProjectsSection() {
                 <div className="pt-3 px-2 flex items-center justify-between text-[10px] font-mono text-silver-muted">
                   <span>ENVIRONMENT: PRODUCTION</span>
                   <span className={active.liveUrl ? 'text-gold' : 'text-silver-muted'}>
-                    {active.liveUrl ? '● LIVE' : '○ STAGING'}
+                    {active.liveUrl ? '● LIVE DEPLOYED' : '○ REPOSITORY ACTIVE'}
                   </span>
                 </div>
               </div>

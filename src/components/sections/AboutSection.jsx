@@ -4,10 +4,10 @@ import { GraduationCap, Code2 } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 
 export default function AboutSection() {
-  const headerRef  = useScrollReveal({ y: 24, duration: 0.7 });
-  const textRef    = useScrollReveal({ selector: 'p', y: 28, stagger: 0.12, start: 'top 82%' });
-  const credRef    = useScrollReveal({ selector: '.cred-col', y: 20, stagger: 0.14, start: 'top 80%' });
-  const portraitRef = useScrollReveal({ y: 36, duration: 0.85, start: 'top 78%' });
+  const headerRef = useScrollReveal({ y: 24, duration: 0.7 });
+  const textRef = useScrollReveal({ selector: 'p', y: 24, stagger: 0.1, start: 'top 85%' });
+  const credRef = useScrollReveal({ selector: '.cred-col', y: 20, stagger: 0.12, start: 'top 85%' });
+  const portraitRef = useScrollReveal({ y: 30, duration: 0.8, start: 'top 82%' });
 
   return (
     <section
@@ -20,17 +20,16 @@ export default function AboutSection() {
           <div className="inline-flex items-center space-x-2.5 px-3 py-1.5 rounded-full border border-silver/20 bg-graphite-card/60 backdrop-blur-md mb-5">
             <span className="w-1.5 h-1.5 rounded-full bg-gold" />
             <span className="text-[11px] font-mono tracking-widest text-silver-light uppercase">
-              01 // PROFILE & TRAJECTORY
+              01 // PROFILE &amp; TRAJECTORY
             </span>
           </div>
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-sans font-light text-softwhite tracking-tight mb-10">
-            About <span className="font-serif italic text-silver-gold">Vismaya S.</span>
+            About <span className="font-normal text-silver-gold">Vismaya S.</span>
           </h2>
         </div>
 
         {/* Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-
           {/* Left: Narrative Panel */}
           <div className="lg:col-span-7 tunnel-panel p-7 sm:p-10 rounded-2xl space-y-6">
             <div ref={textRef} className="space-y-4 text-base sm:text-lg text-softwhite-dim font-sans font-light leading-relaxed">
@@ -43,7 +42,7 @@ export default function AboutSection() {
               {/* Academic */}
               <div className="cred-col space-y-2">
                 <div className="flex items-center space-x-2 text-xs font-mono text-gold uppercase tracking-wider">
-                  <GraduationCap className="w-4 h-4" />
+                  <GraduationCap className="w-4 h-4 flex-shrink-0" />
                   <span>ACADEMIC FOUNDATION</span>
                 </div>
                 <h3 className="text-base font-medium text-softwhite">{personalProfile.education.degree}</h3>
@@ -56,7 +55,7 @@ export default function AboutSection() {
               {/* Interests */}
               <div className="cred-col space-y-2">
                 <div className="flex items-center space-x-2 text-xs font-mono text-gold uppercase tracking-wider">
-                  <Code2 className="w-4 h-4" />
+                  <Code2 className="w-4 h-4 flex-shrink-0" />
                   <span>CORE EXPLORATIONS</span>
                 </div>
                 <ul className="space-y-1.5">
@@ -73,18 +72,18 @@ export default function AboutSection() {
 
           {/* Right: Portrait Frame */}
           <div ref={portraitRef} className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-sm tunnel-panel p-3.5 rounded-2xl overflow-hidden">
+            <div className="relative w-full max-w-sm tunnel-panel p-3.5 rounded-2xl overflow-hidden shadow-2xl">
               {/* Corner accent brackets */}
-              <div className="absolute top-2.5 left-2.5  w-3 h-3 border-t-2 border-l-2 border-gold/65 pointer-events-none" />
-              <div className="absolute top-2.5 right-2.5 w-3 h-3 border-t-2 border-r-2 border-gold/65 pointer-events-none" />
-              <div className="absolute bottom-2.5 left-2.5  w-3 h-3 border-b-2 border-l-2 border-gold/65 pointer-events-none" />
-              <div className="absolute bottom-2.5 right-2.5 w-3 h-3 border-b-2 border-r-2 border-gold/65 pointer-events-none" />
+              <div className="absolute top-2.5 left-2.5 w-3 h-3 border-t-2 border-l-2 border-gold/70 pointer-events-none" />
+              <div className="absolute top-2.5 right-2.5 w-3 h-3 border-t-2 border-r-2 border-gold/70 pointer-events-none" />
+              <div className="absolute bottom-2.5 left-2.5 w-3 h-3 border-b-2 border-l-2 border-gold/70 pointer-events-none" />
+              <div className="absolute bottom-2.5 right-2.5 w-3 h-3 border-b-2 border-r-2 border-gold/70 pointer-events-none" />
 
               {/* Portrait image */}
-              <div className="aspect-[4/5] w-full rounded-xl overflow-hidden bg-graphite-deep border border-silver/10">
+              <div className="aspect-[4/5] w-full rounded-xl overflow-hidden bg-graphite-deep border border-silver/10 flex items-center justify-center">
                 <img
                   src={personalProfile.portrait}
-                  alt="Vismaya S."
+                  alt="Vismaya S. - CS Undergraduate"
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
