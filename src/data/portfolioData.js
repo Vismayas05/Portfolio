@@ -12,15 +12,15 @@ export const personalProfile = {
   portrait: "/portrait.jpg",
   portraitFallback: "/portrait-placeholder.svg",
   aboutText: [
-    "I am a Computer Science and Engineering student interested in developing meaningful digital products and exploring modern technologies. I enjoy working on frontend experiences, full-stack applications, and AI-powered solutions.",
-    "I am interested in understanding how technology works behind the scenes, solving problems, and continuously improving my development skills.",
-    "My interests include Full Stack Development, Artificial Intelligence, Machine Learning, and modern web technologies. I am also exploring areas such as Cybersecurity, Cloud Security, and DevSecOps.",
+    "I am a Computer Science and Engineering student exploring the intersection of Full Stack Development and AI Engineering, with a focus on building practical applications and understanding the systems behind them.",
+    "My development work centers around full-stack web applications, investigating how client interfaces communicate with robust backends and databases. Simultaneously, I am exploring generative AI patterns, including retrieval-augmented generation (RAG) and LLM application workflows.",
+    "I value writing clean code, solving structural engineering problems, and actively participating in student technical communities and leadership initiatives.",
   ],
   interests: [
     "Full Stack Development",
-    "Artificial Intelligence & Machine Learning",
+    "AI Engineering & LLM Workflows",
     "Modern Web Technologies",
-    "Cybersecurity, Cloud Security & DevSecOps",
+    "Cloud Security & DevSecOps",
   ],
   coordinates: "8.89° N, 76.61° E // KERALA, INDIA",
   status: "THIRD YEAR CS UNDERGRADUATE",
@@ -32,43 +32,48 @@ export const personalProfile = {
 };
 
 export const technicalSkills = {
-  languages: {
-    category: "Programming Languages",
-    items: ["C", "Python", "Java", "JavaScript"],
-  },
-  frontend: {
-    category: "Frontend Development",
-    items: ["HTML", "CSS", "JavaScript", "React", "Vite", "Tailwind CSS"],
-  },
-  backend: {
-    category: "Backend Development",
-    items: ["Node.js", "Spring Boot"],
-  },
-  databases: {
-    category: "Databases",
-    items: ["MySQL", "MongoDB", "PostgreSQL"],
-  },
-  aiMl: {
-    category: "AI & Machine Learning",
+  // Category 1: Technologies Worked With (Practical Implementation)
+  practical: [
+    {
+      group: "Programming Languages",
+      items: ["Java", "Python", "JavaScript", "C"],
+    },
+    {
+      group: "Frontend Development",
+      items: ["React", "JavaScript", "HTML5", "CSS3", "Vite", "Tailwind CSS"],
+    },
+    {
+      group: "Backend & Systems",
+      items: ["Node.js", "Spring Boot", "Git", "GitHub"],
+    },
+    {
+      group: "Databases",
+      items: ["PostgreSQL", "MongoDB", "MySQL"],
+    },
+  ],
+
+  // Category 2: Areas of Active Exploration & Technical Interests
+  exploring: {
+    group: "Active Technical Explorations",
     items: [
-      "Machine Learning Fundamentals",
+      "AI Engineering",
       "Retrieval-Augmented Generation (RAG)",
-      "LangChain Concepts",
-      "LLM-based Applications",
+      "LLM Applications",
+      "Machine Learning Fundamentals",
+      "Cloud Security",
+      "DevSecOps",
     ],
   },
-  tools: {
-    category: "Tools & Environment",
-    items: ["Git", "GitHub", "VS Code", "Jupyter Notebook"],
-  },
+
+  // Category 3: Academic Computer Science Foundations
   coursework: {
-    category: "Academic Coursework",
+    group: "Academic Computer Science Foundations",
     items: [
       "Data Structures and Algorithms",
-      "Object-Oriented Programming",
       "Database Management Systems",
       "Operating Systems",
-      "Software Engineering",
+      "Computer Networks",
+      "Object-Oriented Programming",
     ],
   },
 };
@@ -79,24 +84,25 @@ export const projects = [
     number: "01",
     title: "StockMate 2.0",
     fullTitle: "StockMate 2.0 — Full-Stack Inventory Management SaaS",
-    tagline: "Precision inventory control for modern business operations",
+    tagline: "Precision inventory control and catalog management for modern operations",
     category: "Full Stack Development",
     type: "Inventory Management Application",
     description:
-      "StockMate 2.0 is a full-stack inventory management application designed to help businesses manage products, monitor stock levels, and organize inventory-related activities with precision. Built on a Spring Boot backend with PostgreSQL and a React frontend.",
-    techStack: ["React", "Vite", "Java", "Spring Boot", "PostgreSQL", "Supabase", "Tailwind CSS"],
+      "StockMate 2.0 is a full-stack inventory management web application engineered to help businesses manage product catalogs, monitor inventory levels, and streamline purchase and sales operations. Built with a Spring Boot backend, PostgreSQL database, and a React frontend.",
+    techStack: ["React", "Vite", "Spring Boot", "Java", "PostgreSQL", "Supabase", "Tailwind CSS"],
     highlights: [
-      "User authentication and authorization",
-      "Product and inventory management",
-      "Real-time stock tracking",
-      "Purchase and sales management",
-      "Low-stock and expiry alerts",
-      "Operational reporting dashboard",
-      "Responsive interface across devices",
+      "Product cataloging and category organization",
+      "Real-time stock level monitoring",
+      "Purchase and sales transaction logging",
+      "Low-stock threshold alerts",
+      "Operational reporting metrics",
+      "Responsive user interface across devices",
     ],
     liveUrl: "https://stokemate-2-0.vercel.app",
     githubUrl: "https://github.com/Vismayas05/stokemate-2.0",
     previewSvg: "/projects/stockmate.svg",
+    deploymentStatus: "LIVE DEPLOYED",
+    isLive: true,
     note: null,
     contribution: null,
   },
@@ -104,25 +110,27 @@ export const projects = [
     id: "ordo",
     number: "02",
     title: "Ordo",
-    fullTitle: "Ordo — Smart Task Planner and Activity Management App",
-    tagline: "Structured scheduling for productivity and focus",
+    fullTitle: "Ordo — Smart Task Planner and Productivity Application",
+    tagline: "Structured daily scheduling with autonomous client-side storage",
     category: "Web Development",
-    type: "Productivity and Task Management",
+    type: "Productivity & Task Management",
     description:
-      "Ordo is a smart task planner designed to help users organize daily activities, manage schedules, prioritize tasks, and improve time management. The concept focuses on helping users manage procrastination, distractions, and missed tasks through structured scheduling and reminders. Operates fully client-side using LocalStorage.",
-    techStack: ["React", "JavaScript", "CSS", "LocalStorage"],
+      "Ordo is a smart task planner designed to help individuals prioritize daily activities, organize schedules, and maintain focus. Built around a clean, distraction-free interface that supports countdown timers, task reminders, and structured activity planning.",
+    techStack: ["React", "JavaScript", "Tailwind CSS", "LocalStorage"],
     highlights: [
-      "Daily task management and visual priority sequencing",
-      "Schedule planning and activity tracking",
-      "Countdown and task reminders",
-      "Focus mode for deep productivity",
-      "Smart scheduling suggestions",
-      "Zero backend — full client-side autonomy",
+      "Daily task sequencing and visual prioritization",
+      "Activity schedule tracking",
+      "Integrated countdown focus timer",
+      "Task reminder notifications",
+      "Autonomous client-side data persistence",
+      "Zero external backend dependencies",
     ],
     liveUrl: "https://ordo-sooty.vercel.app",
     githubUrl: "https://github.com/Vismayas05/Ordo",
     previewSvg: "/projects/ordo.svg",
-    note: "Ordo operates using browser LocalStorage. Designed as an autonomous client-side productivity tool with zero external backend or authentication dependencies.",
+    deploymentStatus: "LIVE DEPLOYED",
+    isLive: true,
+    note: "Operates using browser LocalStorage. Designed as an autonomous client-side application with zero external server dependencies.",
     contribution: null,
   },
   {
@@ -130,26 +138,27 @@ export const projects = [
     number: "03",
     title: "AKO",
     fullTitle: "AKO — AI-Powered Academic Study Assistant",
-    tagline: "RAG-driven document intelligence for student revision",
+    tagline: "RAG-driven document intelligence for academic material revision",
     category: "AI Engineering",
     type: "AI-Powered Study Assistant",
     description:
-      "AKO is a collaborative college project designed to help students understand and revise academic materials more efficiently by transforming uploaded study documents into useful learning resources through AI-generated summaries, flashcards, and contextual Q&A.",
+      "AKO is a collaborative engineering project designed to help students comprehend and revise academic materials by processing uploaded study documents. Capabilities in progress include automated summary extraction, flashcard synthesis, and context-grounded Q&A.",
     techStack: ["React", "Vite", "Tailwind CSS", "Retrieval-Augmented Generation (RAG)", "Large Language Models (LLMs)"],
     highlights: [
-      "PDF and academic document processing",
-      "AI-generated summaries of study materials",
-      "Automated flashcard generation",
-      "Quiz generation for exam revision",
-      "RAG-based contextual question answering",
-      "AI-powered interactive explanations",
+      "Academic document (PDF) parsing",
+      "Automated summary generation from lecture materials",
+      "Study flashcard generation",
+      "Contextual revision quiz generator",
+      "RAG-based grounded question answering",
     ],
     liveUrl: null,
     githubUrl: "https://github.com/mebishp/Ako.git",
     previewSvg: "/projects/ako.svg",
-    note: "Active college engineering project. Source code available on GitHub; public deployment is currently in staging.",
+    deploymentStatus: "ACADEMIC PROTOTYPE",
+    isLive: false,
+    note: "Active collaborative engineering project. Source repository is public; public deployment is currently in staging.",
     contribution:
-      "Two-person college project. Frontend development (React, Vite, Tailwind CSS, component UI architecture) is my responsibility; backend RAG/LLM integration is handled by my project partner.",
+      "Two-person collaborative project. My responsibility: Frontend UI architecture (React, Vite, Tailwind CSS). Backend document ingestion, vector embeddings, and RAG/LLM pipeline are developed by my project partner.",
   },
 ];
 
@@ -160,7 +169,7 @@ export const internshipsAndLearning = {
     duration: "One month",
     grade: "Grade: A",
     details:
-      "Immersive professional full-stack development internship conducted at Technopark, building responsive web applications using MongoDB, Express, React, and Node.js.",
+      "Professional full-stack development internship conducted at Technopark Trivandrum. Engineered responsive web applications utilizing MongoDB, Express.js, React, and Node.js.",
   },
   learningExperiences: [
     {
@@ -168,14 +177,14 @@ export const internshipsAndLearning = {
       program: "AI and Data Science Learning Experience",
       date: "June 2025",
       details:
-        "Applied exploration of artificial intelligence paradigms, data science methodologies, and machine learning workflows.",
+        "Applied exploration of machine learning algorithms, data science methodologies, and supervised learning paradigms.",
     },
     {
       organization: "Acmegrade",
       program: "Machine Learning Programme",
       date: "June–July 2025",
       details:
-        "Fundamental and applied machine learning principles, feature representation, supervised learning, and algorithmic model evaluation.",
+        "Fundamental and applied machine learning principles, feature engineering, and predictive model evaluation.",
     },
     {
       organization: "Techmaghi",
@@ -183,31 +192,38 @@ export const internshipsAndLearning = {
       date: "November 2024",
       affiliation: "Associated with IIT Hyderabad",
       details:
-        "Hands-on computational workshop covering Python data libraries, data manipulation with Pandas and NumPy, and data science foundations.",
+        "Hands-on technical workshop covering Python computational libraries, Pandas, NumPy, and data manipulation fundamentals.",
     },
   ],
 };
 
 export const leadershipAndExtracurriculars = [
   {
-    category: "Community Stewardship",
+    category: "Community Leadership",
     title: "National Service Scheme (NSS Unit 704)",
-    roles: ["NSS Unit 704 Volunteer", "Rudhirasena Regional Coordinator"],
+    roles: ["Student Volunteer", "Rudhirasena Regional Coordinator"],
     details:
-      "Active volunteer coordinating blood donation camps, anti-drug awareness activities, social service drives, and community outreach programs.",
+      "Coordinated campus and regional blood donation camps, social service drives, and community health awareness initiatives. Led student volunteer coordination across outreach activities.",
+  },
+  {
+    category: "Technical Community",
+    title: "Hacktura Cyber Community",
+    roles: ["Technical Member & Community Participant"],
+    details:
+      "Active participation in technical community workshops, cyber security awareness sessions, and collaborative problem-solving discussions.",
   },
   {
     category: "Oratory & Debate",
     title: "Mathrubhumi Speak for India",
-    roles: ["Block-Level Winner", "Advanced to Zonal Level"],
+    roles: ["Block-Level Winner", "Advanced to Zonal Round"],
     details:
-      "Participated in the state-wide oratory competition, securing victory at the block level and qualifying for the zonal rounds.",
+      "Participated in the state-wide collegiate debate and oratory competition, securing first place at the block level and qualifying for zonal rounds.",
   },
   {
-    category: "Campus Coordination",
-    title: "Student Leadership & Technical Events",
-    roles: ["Student Coordinator at Elythra", "Campus Ambassador Roles"],
+    category: "Student Coordination",
+    title: "Campus Coordination & Ambassador Roles",
+    roles: ["Student Coordinator at Elythra", "Campus Ambassador"],
     details:
-      "Organizing and coordinating technical symposiums, hackathons, and departmental events. Active participation in technical student communities.",
+      "Organized departmental technical events, inter-collegiate project symposiums, and student workshops. Represented campus initiatives to student cohorts.",
   },
 ];

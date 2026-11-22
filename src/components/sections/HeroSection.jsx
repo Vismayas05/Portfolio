@@ -26,8 +26,8 @@ export default function HeroSection({ onEnterTunnel }) {
         )
         .fromTo(
           '.hero-name',
-          { opacity: 0, y: 32 },
-          { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' },
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
           '-=0.35'
         )
         .fromTo(
@@ -70,7 +70,7 @@ export default function HeroSection({ onEnterTunnel }) {
         <div className="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full border border-silver/20 bg-graphite-card/60 backdrop-blur-md">
           <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
           <span className="text-[11px] font-mono tracking-widest text-silver-light uppercase">
-            CINEMATIC ARCHITECTURAL TUNNEL // 2026
+            ARCHITECTURAL TUNNEL // 2026
           </span>
         </div>
 
@@ -81,26 +81,21 @@ export default function HeroSection({ onEnterTunnel }) {
         </div>
       </div>
 
-      {/* 2. Main Central Editorial Typography */}
+      {/* 2. Main Central Typographic Identity (Pure Manrope Font Family) */}
       <div className="my-auto max-w-5xl py-8 sm:py-12">
-        {/* Eyebrow */}
+        {/* Eyebrow Label */}
         <div className="hero-eyebrow flex items-center space-x-2.5 text-xs sm:text-sm font-mono tracking-mega text-gold uppercase mb-5">
           <Terminal className="w-3.5 h-3.5 flex-shrink-0 text-gold" />
           <span>PORTFOLIO — CS UNDERGRADUATE // 2026</span>
         </div>
 
-        {/* Hero Headline: Unified Typography (Plus Jakarta Sans throughout) */}
+        {/* Hero Name: Unified Single Typeface (Manrope), Minimal & Classy */}
         <h1
-          className="hero-name font-sans font-light tracking-tight text-softwhite leading-[0.90] mb-6 flex flex-wrap items-baseline"
+          className="hero-name font-sans font-semibold tracking-tight text-softwhite leading-[0.92] mb-6 flex flex-wrap items-baseline"
           style={{ fontSize: 'clamp(3.2rem, 11vw, 8.5rem)' }}
         >
-          <span className="font-extralight tracking-tight text-softwhite hover:text-gold transition-colors duration-300 cursor-default">
-            VIS
-          </span>
-          <span className="font-normal text-silver-gold tracking-tight ml-3 sm:ml-5">
-            MAYA
-          </span>
-          <span className="text-gold font-light ml-2">S.</span>
+          <span>Vismaya</span>
+          <span className="text-silver-gold font-normal ml-3 sm:ml-5">S.</span>
         </h1>
 
         {/* Professional Subtitle */}
@@ -112,8 +107,8 @@ export default function HeroSection({ onEnterTunnel }) {
 
         {/* Introduction */}
         <p className="hero-intro text-sm sm:text-base text-softwhite-muted font-sans font-light leading-relaxed max-w-2xl mb-10">
-          Pursuing {personalProfile.education.degree} at {personalProfile.education.institution} ({personalProfile.education.year}).
-          Building full-stack systems, exploring generative AI workflows, and crafting modern digital experiences.
+          Computer Science and Engineering student at {personalProfile.education.institution} ({personalProfile.education.year}).
+          Focused on Full Stack Development and AI Engineering, with an emphasis on building practical applications and understanding underlying systems.
         </p>
 
         {/* Action CTAs */}
