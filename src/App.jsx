@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, memo } from 'react';
-import TunnelCanvas from './components/canvas/TunnelCanvas';
+import UnifiedArchitecturalWorld from './components/canvas/UnifiedArchitecturalWorld';
 import Navbar from './components/ui/Navbar';
-import CinematicOrbitalLoader from './components/ui/CinematicOrbitalLoader';
+import CinematicIntroOverlay from './components/ui/CinematicIntroOverlay';
 import HeroSection from './components/sections/HeroSection';
 import AboutSection from './components/sections/AboutSection';
 import SkillsSection from './components/sections/SkillsSection';
@@ -20,7 +20,8 @@ const MemoContactSection = memo(ContactSection);
 
 export default function App() {
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [loaded, setLoaded] = useState(false);
+  const [introActive, setIntroActive] = useState(true);
+  const [introProgress, setIntroProgress] = useState(0);
 
   useEffect(() => {
     let ticking = false;
@@ -51,28 +52,38 @@ export default function App() {
     }
   }, []);
 
-  const handleLoaded = useCallback(() => {
-    setLoaded(true);
+  const handleIntroComplete = useCallback(() => {
+    setIntroActive(false);
   }, []);
 
   return (
     <div className="relative w-full min-h-screen bg-graphite-void text-softwhite selection:bg-gold/30 selection:text-softwhite-pure overflow-x-hidden">
-      {!loaded && <CinematicOrbitalLoader onLoaded={handleLoaded} />}
+      {/* 1. Master Unified 3D Architectural World (Always mounted, 100% visible from t = 0) */}
+      <UnifiedArchitecturalWorld
+        isIntro={introActive}
+        introProgress={introProgress}
+        scrollProgress={scrollProgress}
+      />
 
-      {/* 1. Subtle Architectural Atmosphere & Vignette */}
+      {/* 2. Opening Cinematic Film Sequence Overlay (Scenes A -> B -> C -> D) */}
+      {introActive && (
+        <CinematicIntroOverlay
+          onIntroComplete={handleIntroComplete}
+          onProgressUpdate={setIntroProgress}
+        />
+      )}
+
+      {/* 3. Subtle Atmospheric Vignette */}
       <div className="fixed inset-0 pointer-events-none z-0" aria-hidden="true">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[850px] rounded-full bg-gradient-to-br from-gold/5 via-silver/5 to-transparent blur-[160px] opacity-40" />
         <div className="absolute inset-0 architectural-grid opacity-20" />
         <div className="absolute inset-0 tunnel-vignette pointer-events-none" />
       </div>
 
-      {/* 2. Top Fixed Minimalist Navigation */}
+      {/* 4. Top Fixed Minimalist Navigation */}
       <MemoNavbar />
 
-      {/* 3. The Minimal Cinematic Infinite 3D Tunnel */}
-      <TunnelCanvas scrollProgress={scrollProgress} />
-
-      {/* 4. The 6 Destination Foreground Sections */}
+      {/* 5. The 6 Destination Foreground Sections (Continuous Architectural Flow) */}
       <main className="relative z-10 w-full">
         {/* Destination 00: Hero (Entrance) */}
         <MemoHeroSection onEnterTunnel={handleEnterTunnel} />
