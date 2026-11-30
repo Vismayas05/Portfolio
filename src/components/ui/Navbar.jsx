@@ -91,6 +91,18 @@ export default function Navbar() {
           {/* Right: Socials & Mobile Toggle */}
           <div className="flex items-center space-x-3">
             <div className="hidden sm:flex items-center space-x-2.5">
+              <button
+                onClick={() => {
+                  try { sessionStorage.removeItem('vismaya_intro_viewed'); } catch (e) {}
+                  window.location.reload();
+                }}
+                title="Replay Cinematic 3D Intro"
+                className="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg border border-gold/30 hover:border-gold bg-graphite-card/60 hover:bg-gold/10 text-[10px] font-mono text-gold transition-all duration-200"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
+                <span>3D INTRO</span>
+              </button>
+
               <a
                 href={personalProfile.socials.github}
                 target="_blank"
