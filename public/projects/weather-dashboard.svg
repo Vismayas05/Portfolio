@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="100%" height="100%">
+  <rect width="100%" height="100%" fill="#0D0D10"/>
+  <!-- Top App Navigation Bar -->
+  <rect x="0" y="0" width="600" height="42" fill="#131316" stroke="#2A2A30" stroke-width="1"/>
+  <circle cx="20" cy="21" r="4.5" fill="#C4A477"/>
+  <circle cx="36" cy="21" r="4.5" fill="#8E9297"/>
+  <circle cx="52" cy="21" r="4.5" fill="#2A2A30"/>
+  <text x="75" y="25" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="500" fill="#F5F5F7" letter-spacing="1">Weather Dashboard // Real-Time Meteorological Telemetry</text>
+  <rect x="500" y="10" width="85" height="22" rx="4" fill="#1F1F24" stroke="#C4A477" stroke-width="0.7"/>
+  <text x="542" y="24" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#C4A477">STATION</text>
+
+  <!-- Sidebar -->
+  <rect x="0" y="42" width="125" height="338" fill="#0A0A0C" stroke="#2A2A30" stroke-width="0.8"/>
+  <rect x="12" y="60" width="101" height="24" rx="4" fill="#1F1F24" stroke="#C4A477" stroke-width="0.6"/>
+  <text x="24" y="75" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#F5F5F7">CURRENT</text>
+  <rect x="12" y="92" width="101" height="20" rx="4" fill="#131316"/>
+  <text x="24" y="105" font-family="'JetBrains Mono', monospace" font-size="9" fill="#A1A1A6">FORECAST</text>
+  <rect x="12" y="118" width="101" height="20" rx="4" fill="#131316"/>
+  <text x="24" y="131" font-family="'JetBrains Mono', monospace" font-size="9" fill="#A1A1A6">RADAR</text>
+  <rect x="12" y="144" width="101" height="20" rx="4" fill="#131316"/>
+  <text x="24" y="157" font-family="'JetBrains Mono', monospace" font-size="9" fill="#A1A1A6">AIR QUALITY</text>
+
+  <!-- Main Weather Display -->
+  <rect x="140" y="58" width="290" height="150" rx="6" fill="#131316" stroke="#2A2A30" stroke-width="0.8"/>
+  <text x="160" y="85" font-family="'JetBrains Mono', monospace" font-size="10" fill="#C4A477">LOCATION MONITOR // KERALA, IN</text>
+  <text x="160" y="145" font-family="'Manrope', sans-serif" font-size="44" font-weight="700" fill="#F5F5F7">28°<tspan font-size="24" font-weight="300" fill="#A1A1A6">C</tspan></text>
+  <text x="160" y="180" font-family="'Manrope', sans-serif" font-size="14" fill="#C0C5CC">Partly Cloudy • Humidity 74% • Wind 12 km/h</text>
+
+  <!-- Side Metrics -->
+  <rect x="445" y="58" width="138" height="70" rx="6" fill="#131316" stroke="#2A2A30" stroke-width="0.8"/>
+  <text x="460" y="80" font-family="'JetBrains Mono', monospace" font-size="9" fill="#C4A477">ATMOSPHERIC PRESSURE</text>
+  <text x="460" y="110" font-family="'Manrope', sans-serif" font-size="18" font-weight="700" fill="#F5F5F7">1013.2 hPa</text>
+
+  <rect x="445" y="138" width="138" height="70" rx="6" fill="#131316" stroke="#2A2A30" stroke-width="0.8"/>
+  <text x="460" y="160" font-family="'JetBrains Mono', monospace" font-size="9" fill="#C4A477">UV INDEX</text>
+  <text x="460" y="190" font-family="'Manrope', sans-serif" font-size="18" font-weight="700" fill="#DEC097">04 (MODERATE)</text>
+
+  <!-- Hourly Trend Chart -->
+  <rect x="140" y="220" width="443" height="140" rx="6" fill="#131316" stroke="#2A2A30" stroke-width="0.8"/>
+  <text x="160" y="244" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#F5F5F7">24-HOUR TEMPERATURE &amp; PRECIPITATION TRAJECTORY</text>
+  
+  <!-- Stylized Polyline Graph -->
+  <path d="M 160 320 Q 220 280, 280 290 T 400 270 T 520 310" fill="none" stroke="#C4A477" stroke-width="2.5"/>
+  <circle cx="280" cy="290" r="3.5" fill="#F5F5F7"/>
+  <circle cx="400" cy="270" r="3.5" fill="#F5F5F7"/>
+  <line x1="160" y1="335" x2="560" y2="335" stroke="#2A2A30" stroke-width="0.8"/>
+  
+  <text x="160" y="350" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#71717A">06:00</text>
+  <text x="250" y="350" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#71717A">10:00</text>
+  <text x="340" y="350" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#71717A">14:00</text>
+  <text x="430" y="350" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#71717A">18:00</text>
+  <text x="520" y="350" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#71717A">22:00</text>
+</svg>

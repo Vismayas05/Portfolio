@@ -123,17 +123,17 @@ export default function ContactSection() {
       <div className="max-w-6xl w-full mx-auto my-auto py-10">
         {/* Section Header */}
         <div ref={headerRef} className="mb-12 border-b border-silver/10 pb-6">
-          <div className="inline-flex items-center space-x-2.5 px-3 py-1.5 rounded-full border border-silver/20 bg-graphite-card/60 backdrop-blur-md mb-3">
+          <div className="inline-flex items-center space-x-2.5 px-3 py-1.5 rounded-full border border-silver/20 bg-graphite-card/60 backdrop-blur-md mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-gold" />
             <span className="text-[11px] font-mono tracking-widest text-silver-light uppercase">
-              05 // GATEWAY TERMINUS &amp; CONTACT
+              05 // GET IN TOUCH
             </span>
           </div>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-sans font-light text-softwhite tracking-tight">
-            Connect at the <span className="font-normal text-silver-gold">Terminus</span>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-sans font-black tracking-tight text-softwhite uppercase leading-tight mb-4">
+            LET'S BUILD SOMETHING <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold via-silver-light to-gold">MEANINGFUL.</span>
           </h2>
-          <p className="text-sm font-sans text-softwhite-muted font-light mt-3 max-w-xl">
-            Open for discussions on full-stack software, AI engineering, collaborative projects, and professional opportunities.
+          <p className="text-sm sm:text-base font-sans text-softwhite-muted font-light max-w-xl">
+            Open for discussions on full-stack software development, AI engineering, collaborative research, and professional opportunities.
           </p>
         </div>
 

@@ -3,6 +3,8 @@ export const personalProfile = {
   monogram: "VS",
   role: "Computer Science and Engineering Student",
   focus: "Full Stack Development • AI Engineering",
+  heroSubtitle: "FULL STACK DEVELOPER | AI ENGINEERING",
+  heroIntro: "Building thoughtful digital experiences through technology and creativity.",
   education: {
     degree: "B.Tech in Computer Science and Engineering",
     institution: "Travancore Engineering College",
@@ -10,6 +12,7 @@ export const personalProfile = {
     location: "Kerala, India",
   },
   portrait: "/portrait.jpg",
+  portraitCutout: "/portrait-cutout.png",
   portraitFallback: "/portrait-placeholder.svg",
   aboutText: [
     "I am a Computer Science and Engineering student exploring the intersection of Full Stack Development and AI Engineering, with a focus on building practical applications and understanding the systems behind them.",
@@ -58,6 +61,7 @@ export const technicalSkills = {
     items: [
       "AI Engineering",
       "Retrieval-Augmented Generation (RAG)",
+      "LangChain",
       "LLM Applications",
       "Machine Learning Fundamentals",
       "Cloud Security",
@@ -159,6 +163,32 @@ export const projects = [
     note: "Active collaborative engineering project. Source repository is public; public deployment is currently in staging.",
     contribution:
       "Two-person collaborative project. My responsibility: Frontend UI architecture (React, Vite, Tailwind CSS). Backend document ingestion, vector embeddings, and RAG/LLM pipeline are developed by my project partner.",
+  },
+  {
+    id: "weather-dashboard",
+    number: "04",
+    title: "Weather Dashboard",
+    fullTitle: "Weather Dashboard — Real-Time Meteorological Telemetry",
+    tagline: "Dynamic atmospheric monitoring and forecasting interface",
+    category: "Frontend & API Integration",
+    type: "Meteorological Dashboard",
+    description:
+      "Weather Dashboard is a responsive climate tracking web application that connects with live meteorological APIs to provide real-time weather analytics, multi-day forecasting, atmospheric pressure metrics, and interactive trajectory graphs.",
+    techStack: ["React", "JavaScript", "Tailwind CSS", "REST APIs"],
+    highlights: [
+      "Real-time geographical temperature telemetry",
+      "Dynamic multi-day forecast visualization",
+      "Atmospheric humidity, wind vector, and UV metrics",
+      "Location-based auto-detection and query search",
+      "Responsive layout optimized for performance",
+    ],
+    liveUrl: null,
+    githubUrl: "https://github.com/Vismayas05/Weather-dashboard.git",
+    previewSvg: "/projects/weather-dashboard.svg",
+    deploymentStatus: "REPOSITORY ACTIVE",
+    isLive: false,
+    note: "Public repository active on GitHub with live API consumption architecture.",
+    contribution: null,
   },
 ];
 
