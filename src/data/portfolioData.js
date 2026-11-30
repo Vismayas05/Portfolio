@@ -4,7 +4,7 @@ export const personalProfile = {
   role: "Computer Science and Engineering Student",
   focus: "Full Stack Development • AI Engineering",
   heroSubtitle: "FULL STACK DEVELOPER | AI ENGINEERING",
-  heroIntro: "Building thoughtful digital experiences through technology and creativity.",
+  heroIntro: "Building intelligent applications through code, creativity and engineering.",
   education: {
     degree: "B.Tech in Computer Science and Engineering",
     institution: "Travancore Engineering College",
