@@ -183,29 +183,14 @@ export default function HeroSection({ onEnterTunnel }) {
         </h1>
       </div>
 
-      {/* Layer 3: CENTRAL 3D REAL PHOTOGRAPH WITH ARCHITECTURAL PEDESTAL (Overlaps Typography) */}
-      <div className="hero-subject-container relative z-20 flex flex-col items-center justify-end my-auto pt-6 sm:pt-8 pointer-events-none">
+      {/* Layer 3: Central 3D Orbital Sculpture Anchor & Grounding Plinth */}
+      <div className="hero-subject-container relative z-20 flex flex-col items-center justify-end my-auto pt-6 sm:pt-8 pointer-events-none min-h-[52vh] sm:min-h-[58vh]">
         <div
           ref={subjectRef}
-          className="hero-subject-wrapper relative transition-transform duration-200 ease-out will-change-transform flex flex-col items-center"
+          className="hero-subject-wrapper relative transition-transform duration-200 ease-out will-change-transform flex flex-col items-center mt-auto"
         >
-          {/* Subtle Golden Rim Glow behind silhouette */}
-          <div className="absolute -inset-6 rounded-full bg-gradient-to-t from-gold/15 via-transparent to-transparent blur-3xl -z-10" />
-
-          {/* Real Cutout Photograph */}
-          <img
-            src={personalProfile.portraitCutout}
-            alt={personalProfile.name}
-            className="relative z-10 w-auto h-[48vh] sm:h-[58vh] md:h-[65vh] max-h-[680px] object-contain object-bottom filter drop-shadow-[0_25px_45px_rgba(0,0,0,0.85)] pointer-events-none"
-            loading="eager"
-            onError={(e) => {
-              // Fallback to original portrait if cutout is unavailable
-              e.currentTarget.src = personalProfile.portrait;
-            }}
-          />
-
           {/* Architectural Minimalist 3D Pedestal / Plinth */}
-          <div className="hero-pedestal relative -mt-4 z-20 flex flex-col items-center">
+          <div className="hero-pedestal relative z-20 flex flex-col items-center">
             {/* Top metallic rim */}
             <div className="w-44 sm:w-60 md:w-72 h-[3px] rounded-full bg-gradient-to-r from-transparent via-gold to-transparent opacity-80 shadow-[0_0_12px_rgba(196,164,119,0.8)]" />
             {/* Upper plinth tier */}
@@ -213,7 +198,7 @@ export default function HeroSection({ onEnterTunnel }) {
             {/* Lower plinth tier */}
             <div className="w-56 sm:w-72 md:w-96 h-4 bg-gradient-to-b from-graphite-surface to-black/90 border-t border-x border-silver/15 rounded-t-md shadow-2xl flex items-center justify-center">
               <span className="text-[9px] font-mono tracking-mega text-silver-muted uppercase opacity-75">
-                VISMAYA S. // CS UNDERGRADUATE
+                VISMAYA S. // CS UNDERGRADUATE · 2026
               </span>
             </div>
             {/* Ground contact shadow */}

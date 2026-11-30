@@ -1,6 +1,7 @@
 import React, { useRef, useMemo, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import OrbitalPortraitSculpture from './OrbitalPortraitSculpture';
 
 // 1. Procedural Chess Piece Geometries
 function createPawnGeometry() {
@@ -317,6 +318,12 @@ export default function Hero3DExperience({ scrollProgress = 0, pointer = { x: 0,
         dpr={[1, 1.5]}
       >
         <StudioEnvironment />
+
+        {/* 0. Central 3D Orbital Portrait Sculpture Installation */}
+        <OrbitalPortraitSculpture
+          scrollProgress={scrollProgress}
+          pointer={pointer}
+        />
 
         {/* 1. Background Queen/King Sculpture — Mid Right */}
         <FloatingSculpture

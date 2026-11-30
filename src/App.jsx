@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, memo } from 'react';
 import TunnelCanvas from './components/canvas/TunnelCanvas';
 import Navbar from './components/ui/Navbar';
-import TunnelLoader from './components/ui/TunnelLoader';
+import CinematicOrbitalLoader from './components/ui/CinematicOrbitalLoader';
 import HeroSection from './components/sections/HeroSection';
 import AboutSection from './components/sections/AboutSection';
 import SkillsSection from './components/sections/SkillsSection';
@@ -57,7 +57,7 @@ export default function App() {
 
   return (
     <div className="relative w-full min-h-screen bg-graphite-void text-softwhite selection:bg-gold/30 selection:text-softwhite-pure overflow-x-hidden">
-      {!loaded && <TunnelLoader onLoaded={handleLoaded} />}
+      {!loaded && <CinematicOrbitalLoader onLoaded={handleLoaded} />}
 
       {/* 1. Subtle Architectural Atmosphere & Vignette */}
       <div className="fixed inset-0 pointer-events-none z-0" aria-hidden="true">
