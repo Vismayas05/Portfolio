@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export default function CinematicIntroOverlay({ onIntroComplete, onProgressUpdate }) {
   const [progress, setProgress] = useState(0);
@@ -24,7 +24,7 @@ export default function CinematicIntroOverlay({ onIntroComplete, onProgressUpdat
     const hasViewed = sessionStorage.getItem('vismaya_intro_viewed') === 'true';
 
     if (prefersReduced || hasViewed) {
-      const timer = setTimeout(handleSkip, 400);
+      const timer = setTimeout(handleSkip, 350);
       return () => clearTimeout(timer);
     }
   }, [handleSkip]);
@@ -38,9 +38,9 @@ export default function CinematicIntroOverlay({ onIntroComplete, onProgressUpdat
     };
   }, []);
 
-  // 3.4-second cinematic sequence
+  // Fast, punchy 2.6-second cinematic sequence
   useEffect(() => {
-    const INTRO_DURATION = 3400; // 3.4s
+    const INTRO_DURATION = 2600; // 2.6s
 
     const runTimeline = (timestamp) => {
       if (!startTimeRef.current) startTimeRef.current = timestamp;
@@ -50,14 +50,14 @@ export default function CinematicIntroOverlay({ onIntroComplete, onProgressUpdat
       setProgress(linear);
       if (onProgressUpdate) onProgressUpdate(linear);
 
-      if (linear < 0.28) {
-        setSceneStage('SCENE A // IMMEDIATE VISUAL INTRO');
+      if (linear < 0.3) {
+        setSceneStage('01 // INITIALIZING ARCHITECTURAL ENVIRONMENT');
       } else if (linear < 0.65) {
-        setSceneStage('SCENE B // SCULPTURAL REVEAL');
+        setSceneStage('02 // TRAVERSING 3D PERSPECTIVE');
       } else if (linear < 0.88) {
-        setSceneStage('SCENE C // CAMERA TRANSITION');
+        setSceneStage('03 // LIGHTING CALIBRATION');
       } else {
-        setSceneStage('SCENE D // HERO SETTLEMENT');
+        setSceneStage('04 // TRANSITIONING TO PORTFOLIO');
       }
 
       if (linear < 1) {
@@ -69,7 +69,7 @@ export default function CinematicIntroOverlay({ onIntroComplete, onProgressUpdat
         } catch (e) {}
         setTimeout(() => {
           if (onIntroComplete) onIntroComplete();
-        }, 500);
+        }, 450);
       }
     };
 
@@ -83,17 +83,17 @@ export default function CinematicIntroOverlay({ onIntroComplete, onProgressUpdat
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Architectural Cinematic Opening"
-      className={`fixed inset-0 z-50 flex flex-col justify-between items-center pointer-events-none select-none transition-opacity duration-600 ease-out ${
+      aria-label="Architectural Opening"
+      className={`fixed inset-0 z-50 flex flex-col justify-between items-center pointer-events-none select-none transition-opacity duration-500 ease-out ${
         fadingOut ? 'opacity-0' : 'opacity-100'
       }`}
     >
-      {/* Top Header Telemetry — Visible immediately from t = 0.0s */}
+      {/* Top Header Telemetry — Neutral system telemetry, NO duplicate name */}
       <div className="w-full max-w-7xl px-6 sm:px-12 pt-8 flex items-center justify-between text-xs font-mono">
         <div className="flex items-center space-x-3 pointer-events-auto">
           <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
           <span className="tracking-widest text-silver-light uppercase font-medium">
-            VISMAYA S. // ARCHITECTURAL INTRO
+            ARCHITECTURAL SYSTEM // 2026
           </span>
         </div>
 
@@ -102,29 +102,10 @@ export default function CinematicIntroOverlay({ onIntroComplete, onProgressUpdat
         </div>
       </div>
 
-      {/* Mid-Screen Subtle Typographic Reveal in Scene B (Progress 0.35 to 0.8) */}
-      <div
-        className={`flex flex-col items-center text-center transition-all duration-700 max-w-lg px-6 ${
-          progress >= 0.32 && progress <= 0.85
-            ? 'opacity-100 scale-100 translate-y-0'
-            : 'opacity-0 scale-95 translate-y-4'
-        }`}
-      >
-        <div className="text-[11px] font-mono tracking-mega text-gold uppercase mb-2 flex items-center justify-center gap-2">
-          <Sparkles className="w-3.5 h-3.5 text-gold" />
-          <span>VISMAYA ORBIT</span>
-        </div>
+      {/* Center is completely clear: NO giant duplicate name here, letting the 3D scene shine */}
+      <div className="my-auto" />
 
-        <h2 className="text-4xl sm:text-5xl font-serif font-bold tracking-tight text-[#F5F5F7] mb-2">
-          Vismaya <span className="font-sans font-light text-silver-gold">S.</span>
-        </h2>
-
-        <div className="text-xs sm:text-sm font-mono tracking-widest text-silver-light uppercase font-medium">
-          FULL STACK DEVELOPER · AI ENGINEERING
-        </div>
-      </div>
-
-      {/* Bottom Bar: Status line & Skip Button */}
+      {/* Bottom Bar: Status line & Minimal Loading Bar & Skip Button */}
       <div className="w-full max-w-7xl px-6 sm:px-12 pb-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
         {/* Stage Status */}
         <div className="flex items-center space-x-2.5 text-silver-muted tracking-wider text-[11px]">
@@ -133,7 +114,7 @@ export default function CinematicIntroOverlay({ onIntroComplete, onProgressUpdat
         </div>
 
         {/* Minimal Progress Bar */}
-        <div className="w-56 h-[1.5px] bg-silver/15 rounded-full overflow-hidden">
+        <div className="w-56 h-[1.5px] bg-silver/20 rounded-full overflow-hidden">
           <div
             className="h-full bg-gradient-to-r from-silver-light via-gold to-gold-shimmer transition-all duration-100 ease-out"
             style={{ width: `${Math.round(progress * 100)}%` }}
