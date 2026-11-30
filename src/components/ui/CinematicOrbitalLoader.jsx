@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Loader3DScene from './Loader3DScene';
 import { personalProfile } from '../../data/portfolioData';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 
 export default function CinematicOrbitalLoader({ onLoaded }) {
-  // Phase progress: 0.0 to 1.0 (covers Frames 1 through 5)
   const [progress, setProgress] = useState(0);
-  const [currentFrame, setCurrentFrame] = useState(1);
+  const [currentStage, setCurrentStage] = useState(1);
   const [assetsLoaded, setAssetsLoaded] = useState(false);
   const [loadedPercent, setLoadedPercent] = useState(0);
   const [fadingOut, setFadingOut] = useState(false);
@@ -39,19 +38,15 @@ export default function CinematicOrbitalLoader({ onLoaded }) {
       }
     };
 
-    // Preload image assets
     criticalAssets.forEach((url) => {
       const img = new Image();
       img.onload = updateAssetProgress;
-      img.onerror = updateAssetProgress; // Don't hang on broken image
+      img.onerror = updateAssetProgress;
       img.src = url;
     });
 
-    // Preload fonts
     if (document.fonts) {
-      document.fonts.ready.then(() => {
-        updateAssetProgress();
-      }).catch(updateAssetProgress);
+      document.fonts.ready.then(updateAssetProgress).catch(updateAssetProgress);
     } else {
       updateAssetProgress();
     }
@@ -79,7 +74,7 @@ export default function CinematicOrbitalLoader({ onLoaded }) {
     } catch (e) {}
     setTimeout(() => {
       if (onLoaded) onLoaded();
-    }, 550);
+    }, 450);
   }, [onLoaded]);
 
   // 4. Respect prefers-reduced-motion or previously viewed session
@@ -88,19 +83,16 @@ export default function CinematicOrbitalLoader({ onLoaded }) {
     const hasViewed = sessionStorage.getItem('vismaya_intro_viewed') === 'true';
 
     if (prefersReduced || hasViewed) {
-      // Faster immediate entry for reduced-motion or repeat visits in same session
-      const timer = setTimeout(() => {
-        handleSkip();
-      }, 700);
+      const timer = setTimeout(handleSkip, 500);
       return () => clearTimeout(timer);
     }
   }, [handleSkip]);
 
-  // 5. Cinematic 5-Frame Sequence Timeline (~4.2 seconds target)
+  // 5. Precise 3.2-Second Cinematic Transition Timeline
   useEffect(() => {
     if (skipped) return;
 
-    const TARGET_DURATION = 4200; // 4.2s for complete cinematic experience
+    const TARGET_DURATION = 3200; // 3.2 seconds total
 
     const animateSequence = (timestamp) => {
       if (!startTimeRef.current) startTimeRef.current = timestamp;
@@ -109,30 +101,31 @@ export default function CinematicOrbitalLoader({ onLoaded }) {
 
       setProgress(linearProgress);
 
-      // Frame Stage mapping
-      if (linearProgress < 0.22) {
-        setCurrentFrame(1); // FRAME 1: DARK INITIALIZATION
-      } else if (linearProgress < 0.44) {
-        setCurrentFrame(2); // FRAME 2: CAMERA MOVEMENT
-      } else if (linearProgress < 0.68) {
-        setCurrentFrame(3); // FRAME 3: ORBITAL FORMATION
-      } else if (linearProgress < 0.88) {
-        setCurrentFrame(4); // FRAME 4: IDENTITY REVEAL
+      // Phase 1 (0–0.5s): Tunnel immediate display + subtle name
+      // Phase 2 (0.5–1.5s): Camera forward traversal + progressive lights
+      // Phase 3 (1.5–2.5s): Dimensional frame enters + light sweep
+      // Phase 4 (2.5–3.2s): Smooth transition into homepage hero
+      if (linearProgress < 0.16) {
+        setCurrentStage(1);
+      } else if (linearProgress < 0.47) {
+        setCurrentStage(2);
+      } else if (linearProgress < 0.78) {
+        setCurrentStage(3);
       } else {
-        setCurrentFrame(5); // FRAME 5: TRANSITION INTO PORTFOLIO
+        setCurrentStage(4);
       }
 
       if (linearProgress < 1) {
         animFrameRef.current = requestAnimationFrame(animateSequence);
       } else {
-        // Complete & Transition
+        // Smoothly dissolve into Hero
         setFadingOut(true);
         try {
           sessionStorage.setItem('vismaya_intro_viewed', 'true');
         } catch (e) {}
         setTimeout(() => {
           if (onLoaded) onLoaded();
-        }, 650);
+        }, 500);
       }
     };
 
@@ -142,89 +135,75 @@ export default function CinematicOrbitalLoader({ onLoaded }) {
     };
   }, [onLoaded, skipped]);
 
-  // Helper telemetry titles
-  const frameLabels = [
+  const stageTitles = [
     '',
-    'FRAME 01 // DARK INITIALIZATION — ARCHITECTURAL VOID',
-    'FRAME 02 // FORWARD TRAVERSAL — PERSPECTIVE CALIBRATION',
-    'FRAME 03 // ORBITAL MATRIX — MULTI-AXIS FORMATION',
-    'FRAME 04 // IDENTITY VERIFICATION — VISMAYA S.',
-    'FRAME 05 // SYSTEM READY — ENTERING PORTFOLIO',
+    '01 // ARCHITECTURAL TUNNEL DETECTED',
+    '02 // TRAVERSING 3D PERSPECTIVE',
+    '03 // CALIBRATING DIMENSIONAL FRAME',
+    '04 // ENTERING HERO DESTINATION',
   ];
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Portfolio Cinematic Intro"
-      className={`fixed inset-0 z-50 flex flex-col justify-between items-center bg-[#050506] text-softwhite select-none transition-all duration-700 ease-in-out ${
-        fadingOut ? 'opacity-0 pointer-events-none scale-105' : 'opacity-100'
+      aria-label="Architectural Intro"
+      className={`fixed inset-0 z-50 flex flex-col justify-between items-center bg-[#060608] text-softwhite select-none transition-opacity duration-500 ease-out ${
+        fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      {/* 3D Cinematic Scene Layer */}
+      {/* Three.js 3D Architectural Tunnel Scene — 100% visible immediately from t = 0.0s */}
       <div className="absolute inset-0 pointer-events-none z-0">
         <Loader3DScene phaseProgress={progress} />
       </div>
 
-      {/* Subtle Ambient Vignette */}
-      <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#050506]/40 to-[#050506] pointer-events-none z-10" />
+      {/* Subtle Studio Vignette */}
+      <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#060608]/30 to-[#060608] pointer-events-none z-10" />
 
-      {/* Top Header Telemetry */}
+      {/* Top Header Telemetry (Phase 1: Displays name and identity right away) */}
       <div className="relative z-20 w-full max-w-7xl px-6 sm:px-12 pt-8 flex items-center justify-between text-xs font-mono">
         <div className="flex items-center space-x-3">
           <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
-          <span className="tracking-widest text-silver-light uppercase">
-            VISMAYA ORBIT // 3D ARCHITECTURAL INTRO
+          <span className="tracking-widest text-silver-light uppercase font-medium">
+            VISMAYA S. // 2026
           </span>
         </div>
 
         <div className="text-silver-muted hidden sm:inline tracking-wider">
-          ASSETS SYNCHRONIZED: <span className="text-gold font-semibold">{loadedPercent}%</span>
+          ASSETS: <span className="text-gold font-semibold">{loadedPercent}%</span>
         </div>
       </div>
 
-      {/* Central Identity Reveal (Frame 4 & 5) */}
+      {/* Center Dimensional Identity Card (Appears in Phase 3 & 4) */}
       <div
-        className={`relative z-20 flex flex-col items-center text-center transition-all duration-700 max-w-xl px-4 ${
-          progress > 0.65 ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-6 pointer-events-none'
+        className={`relative z-20 flex flex-col items-center text-center transition-all duration-500 max-w-md px-6 ${
+          progress >= 0.48 ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-4 pointer-events-none'
         }`}
       >
-        {/* Central Circular Portrait in Orbital Core */}
-        <div className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-full p-1 border border-gold/60 shadow-[0_0_35px_rgba(196,164,119,0.35)] mb-6 flex items-center justify-center bg-graphite-card/90 backdrop-blur-md overflow-hidden">
-          {/* Subtle Rotating Ring highlight */}
-          <div className="absolute inset-0 rounded-full border border-silver/30 animate-spin" style={{ animationDuration: '14s' }} />
-          <img
-            src={personalProfile.portraitCutout}
-            alt="Vismaya S."
-            className="w-full h-full object-cover object-top scale-110"
-          />
-        </div>
-
-        {/* Elegant Name Reveal */}
-        <div className="text-xs font-mono tracking-mega text-gold uppercase mb-1.5 flex items-center justify-center gap-2">
+        <div className="text-[11px] font-mono tracking-mega text-gold uppercase mb-2 flex items-center justify-center gap-2">
           <Sparkles className="w-3.5 h-3.5 text-gold" />
-          <span>COMPUTER SCIENCE &amp; ENGINEERING</span>
+          <span>INITIALIZING PORTFOLIO</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-sans font-extrabold tracking-tight text-softwhite uppercase mb-2">
-          VISMAYA <span className="text-silver-gold font-normal">S.</span>
-        </h1>
 
-        {/* Subtitle */}
-        <div className="text-xs sm:text-sm font-mono tracking-widest text-silver-light uppercase font-medium">
-          FULL STACK DEVELOPER <span className="text-gold">·</span> AI ENGINEERING
+        <h2 className="text-3xl sm:text-4xl font-sans font-bold tracking-tight text-[#F5F5F7] uppercase mb-2">
+          VISMAYA <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold via-silver-light to-gold font-normal">S.</span>
+        </h2>
+
+        <div className="text-xs font-mono tracking-widest text-silver-light uppercase font-medium">
+          FULL STACK DEVELOPER · AI ENGINEERING
         </div>
       </div>
 
-      {/* Bottom Telemetry, Progress Line & Skip Action */}
+      {/* Bottom Telemetry, Minimal Indicator & Skip Button */}
       <div className="relative z-20 w-full max-w-7xl px-6 sm:px-12 pb-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
-        {/* Active Frame Indicator */}
-        <div className="flex items-center space-x-3 text-silver-muted tracking-wider text-[11px]">
+        {/* Stage Status */}
+        <div className="flex items-center space-x-2.5 text-silver-muted tracking-wider text-[11px]">
           <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-          <span>{frameLabels[currentFrame]}</span>
+          <span>{stageTitles[currentStage]}</span>
         </div>
 
-        {/* Minimal Progress Bar */}
-        <div className="w-64 h-[2px] bg-silver/15 rounded-full overflow-hidden">
+        {/* Minimal Loading Indicator */}
+        <div className="w-56 h-[2px] bg-silver/15 rounded-full overflow-hidden">
           <div
             className="h-full bg-gradient-to-r from-silver-light via-gold to-gold-shimmer transition-all duration-100 ease-out"
             style={{ width: `${Math.round(progress * 100)}%` }}
@@ -234,7 +213,7 @@ export default function CinematicOrbitalLoader({ onLoaded }) {
         {/* Skip Option */}
         <button
           onClick={handleSkip}
-          className="group flex items-center space-x-2 px-4 py-2 rounded-full border border-silver/20 hover:border-gold/50 bg-graphite-card/60 hover:bg-gold/15 text-silver-light hover:text-softwhite transition-all duration-300 text-[11px] font-mono tracking-wider focus:outline-none focus-visible:ring-1 focus-visible:ring-gold active:scale-95"
+          className="group flex items-center space-x-2 px-4 py-2 rounded-full border border-silver/20 hover:border-gold/60 bg-graphite-card/70 hover:bg-gold/15 text-silver-light hover:text-softwhite transition-all duration-300 text-[11px] font-mono tracking-wider focus:outline-none focus-visible:ring-1 focus-visible:ring-gold active:scale-95"
         >
           <span>SKIP INTRO</span>
           <ArrowRight className="w-3.5 h-3.5 text-gold group-hover:translate-x-0.5 transition-transform" />
