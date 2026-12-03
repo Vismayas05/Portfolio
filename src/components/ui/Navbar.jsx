@@ -34,7 +34,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Prevent background scrolling when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
     return () => {
@@ -47,18 +46,18 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-40 px-6 sm:px-12 transition-all duration-300 ${
           scrolled
-            ? 'bg-graphite-void/90 backdrop-blur-md border-b border-silver/10 py-3 shadow-2xl shadow-black/50'
+            ? 'bg-sapphire-abyss/80 backdrop-blur-md border-b border-aqua/15 py-3 shadow-2xl shadow-sapphire-abyss/60'
             : 'bg-transparent py-5'
         }`}
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          {/* Brand Monogram — Unified Typography */}
+          {/* Brand Monogram — Consistent Manrope Typography */}
           <a href="#hero" className="flex items-center space-x-3 group" aria-label="Return to top">
-            <div className="flex items-center justify-center w-9 h-9 rounded-xl border border-silver/20 bg-graphite-deep/80 group-hover:border-gold/60 transition-colors duration-300">
+            <div className="flex items-center justify-center w-9 h-9 rounded-xl border border-aqua/25 bg-sapphire-deep/75 group-hover:border-guppy/70 transition-colors duration-300">
               <span className="font-sans font-bold text-xs tracking-wider text-softwhite">VS</span>
             </div>
-            <span className="text-xs uppercase tracking-mega font-sans font-medium text-softwhite group-hover:text-gold transition-colors duration-300">
-              VIS MAYA
+            <span className="text-xs uppercase tracking-widest font-sans font-semibold text-softwhite group-hover:text-aqua-crystal transition-colors duration-300">
+              Vismaya S
             </span>
           </a>
 
@@ -74,12 +73,12 @@ export default function Navbar() {
                   key={id}
                   href={href}
                   className={`relative py-1 transition-colors duration-200 ${
-                    isActive ? 'text-gold font-medium' : 'text-silver-muted hover:text-softwhite'
+                    isActive ? 'text-aqua-crystal font-medium' : 'text-silver-muted hover:text-softwhite'
                   }`}
                 >
                   {label}
                   <span
-                    className={`absolute bottom-0 left-0 h-[1.5px] bg-gold transition-all duration-300 ${
+                    className={`absolute bottom-0 left-0 h-[1.5px] bg-guppy transition-all duration-300 ${
                       isActive ? 'w-full' : 'w-0'
                     }`}
                   />
@@ -91,24 +90,12 @@ export default function Navbar() {
           {/* Right: Socials & Mobile Toggle */}
           <div className="flex items-center space-x-3">
             <div className="hidden sm:flex items-center space-x-2.5">
-              <button
-                onClick={() => {
-                  try { sessionStorage.removeItem('vismaya_intro_viewed'); } catch (e) {}
-                  window.location.reload();
-                }}
-                title="Replay Cinematic 3D Intro"
-                className="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg border border-gold/30 hover:border-gold bg-graphite-card/60 hover:bg-gold/10 text-[10px] font-mono text-gold transition-all duration-200"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
-                <span>3D INTRO</span>
-              </button>
-
               <a
                 href={personalProfile.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub Profile"
-                className="w-8 h-8 rounded-lg border border-silver/20 hover:border-gold/60 bg-graphite-card/60 flex items-center justify-center text-silver-muted hover:text-softwhite transition-all duration-200"
+                className="w-8 h-8 rounded-lg border border-aqua/20 hover:border-aqua/60 bg-sapphire-deep/65 flex items-center justify-center text-silver hover:text-softwhite transition-all duration-200"
               >
                 <Github className="w-3.5 h-3.5" />
               </a>
@@ -117,7 +104,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn Profile"
-                className="w-8 h-8 rounded-lg border border-silver/20 hover:border-gold/60 bg-graphite-card/60 flex items-center justify-center text-silver-muted hover:text-softwhite transition-all duration-200"
+                className="w-8 h-8 rounded-lg border border-aqua/20 hover:border-aqua/60 bg-sapphire-deep/65 flex items-center justify-center text-silver hover:text-softwhite transition-all duration-200"
               >
                 <Linkedin className="w-3.5 h-3.5" />
               </a>
@@ -129,7 +116,7 @@ export default function Navbar() {
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
-              className="lg:hidden p-2 rounded-lg border border-silver/20 bg-graphite-deep/80 text-silver-light hover:text-softwhite hover:border-silver/40 transition-all"
+              className="lg:hidden p-2 rounded-lg border border-aqua/20 bg-sapphire-deep/80 text-silver-light hover:text-softwhite hover:border-aqua/45 transition-all"
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -139,7 +126,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer Menu */}
       <div
-        className={`fixed inset-0 z-30 bg-graphite-void/98 backdrop-blur-xl lg:hidden flex flex-col justify-center transition-opacity duration-300 ${
+        className={`fixed inset-0 z-30 bg-sapphire-abyss/95 backdrop-blur-xl lg:hidden flex flex-col justify-center transition-opacity duration-300 ${
           menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         aria-hidden={!menuOpen}
@@ -151,7 +138,7 @@ export default function Navbar() {
               href={href}
               onClick={() => setMenuOpen(false)}
               className={`py-1.5 transition-colors duration-200 ${
-                activeSection === id ? 'text-gold font-medium' : 'text-silver-muted hover:text-softwhite'
+                activeSection === id ? 'text-aqua-crystal font-medium' : 'text-silver-muted hover:text-softwhite'
               }`}
             >
               {label}
@@ -159,12 +146,12 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="flex justify-center space-x-6 mt-12 pt-6 border-t border-silver/10 mx-8">
+        <div className="flex justify-center space-x-6 mt-12 pt-6 border-t border-aqua/15 mx-8">
           <a
             href={personalProfile.socials.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center space-x-2 text-xs font-mono text-silver-muted hover:text-gold transition-colors"
+            className="flex items-center space-x-2 text-xs font-mono text-silver-muted hover:text-aqua-crystal transition-colors"
             onClick={() => setMenuOpen(false)}
           >
             <Github className="w-4 h-4" />
@@ -174,7 +161,7 @@ export default function Navbar() {
             href={personalProfile.socials.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center space-x-2 text-xs font-mono text-silver-muted hover:text-gold transition-colors"
+            className="flex items-center space-x-2 text-xs font-mono text-silver-muted hover:text-aqua-crystal transition-colors"
             onClick={() => setMenuOpen(false)}
           >
             <Linkedin className="w-4 h-4" />
