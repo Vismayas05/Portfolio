@@ -192,6 +192,9 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
   const heroQuat = useRef(new THREE.Quaternion());
   const bankEuler = useRef(new THREE.Euler(0, 0, 0, 'YXZ'));
   const upVec = useMemo(() => new THREE.Vector3(0, 1, 0), []);
+  const originVec = useMemo(() => new THREE.Vector3(0, 0, 0), []);
+  const heroDirVec = useRef(new THREE.Vector3());
+  const blendedDirVec = useRef(new THREE.Vector3());
   const swimSpeedSmooth = useRef(1.0);
 
   useFrame((state, delta) => {
@@ -239,14 +242,19 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
 
     // 3. Compute orientation: showcase three-quarter side profile in Hero, then follow spline tangent
     // Hero showcase tangent points left-forward (-0.82, 0.04, -0.57) so side profile + fan tail shine
-    const heroDir = new THREE.Vector3(
-      -0.84 + Math.cos(t * 0.48) * 0.14,
-      0.03 + Math.cos(t * 0.96) * 0.06,
-      -0.52 - Math.sin(t * 0.48) * 0.18
-    ).normalize();
+    heroDirVec.current
+      .set(
+        -0.84 + Math.cos(t * 0.48) * 0.14,
+        0.03 + Math.cos(t * 0.96) * 0.06,
+        -0.52 - Math.sin(t * 0.48) * 0.18
+      )
+      .normalize();
 
     const heroBlend = Math.max(0, Math.min(1, p / 0.10));
-    const blendedDir = heroDir.lerp(tangent.current, heroBlend).normalize();
+    const blendedDir = blendedDirVec.current
+      .copy(heroDirVec.current)
+      .lerp(tangent.current, heroBlend)
+      .normalize();
 
     // Pointer subtle heading curiosity
     if (!prefersReducedMotion) {
@@ -256,8 +264,7 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
     }
 
     // Look matrix (+Z is nose forward in our GLB!)
-    const lookFrom = new THREE.Vector3(0, 0, 0);
-    lookMat.current.lookAt(blendedDir, lookFrom, upVec);
+    lookMat.current.lookAt(blendedDir, originVec, upVec);
     tgtQuat.current.setFromRotationMatrix(lookMat.current);
 
     // Turn banking & curvature bend
