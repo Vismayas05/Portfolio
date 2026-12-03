@@ -91,11 +91,11 @@ export const CAMERA_LOOK_CURVE = new THREE.CatmullRomCurve3(
  * Depth palette keyframes interpolated by scroll progress [0..1]
  */
 export const POND_DEPTH_COLORS = [
-  { t: 0.0, bg: new THREE.Color('#072340'), fog: new THREE.Color('#082B4C'), sun: 1.35 }, // Hero: bright aqua-sapphire
-  { t: 0.25, bg: new THREE.Color('#061E3A'), fog: new THREE.Color('#072445'), sun: 1.15 }, // About: clear sapphire
-  { t: 0.55, bg: new THREE.Color('#041228'), fog: new THREE.Color('#051833'), sun: 0.82 }, // Projects: deep sapphire basin
-  { t: 0.80, bg: new THREE.Color('#061D38'), fog: new THREE.Color('#072546'), sun: 1.10 }, // Experience: rising clear water
-  { t: 1.0, bg: new THREE.Color('#092E52'), fog: new THREE.Color('#0D3C66'), sun: 1.55 }, // Contact: sunlit surface
+  { t: 0.0, bg: new THREE.Color('#09325A'), fog: new THREE.Color('#0B3D6B'), sun: 1.50 }, // Hero: luminous sapphire-aqua
+  { t: 0.25, bg: new THREE.Color('#072B50'), fog: new THREE.Color('#093561'), sun: 1.25 }, // About: clear turquoise-sapphire
+  { t: 0.55, bg: new THREE.Color('#051E3D'), fog: new THREE.Color('#07264A'), sun: 0.92 }, // Projects: deep sapphire basin
+  { t: 0.80, bg: new THREE.Color('#082C52'), fog: new THREE.Color('#0A3663'), sun: 1.22 }, // Experience: rising clear water
+  { t: 1.0, bg: new THREE.Color('#0C4170'), fog: new THREE.Color('#115085'), sun: 1.68 }, // Contact: bright sunlit surface
 ];
 
 export function sampleDepthAtmosphere(progress, outBg, outFog) {

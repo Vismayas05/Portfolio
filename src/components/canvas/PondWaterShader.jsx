@@ -72,9 +72,9 @@ const WATER_FRAGMENT_SHADER = /* glsl */ `
     col += vec3(0.55, 0.92, 1.0) * shimmer;
     col += vec3(1.0, 0.96, 0.88) * spec;
 
-    // Soft distance fade into pond horizon
+    // Soft distance fade into luminous pond horizon
     float dist = length(cameraPosition - vWorldPos);
-    float alpha = clamp(0.88 - smoothstep(24.0, 82.0, dist) * 0.72, 0.08, 0.92);
+    float alpha = clamp(0.90 - smoothstep(26.0, 95.0, dist) * 0.78, 0.08, 0.92);
 
     gl_FragColor = vec4(col, alpha);
   }
@@ -148,7 +148,7 @@ const FLOOR_FRAGMENT_SHADER = /* glsl */ `
 
     // Underwater exponential distance fog
     float dist = length(cameraPosition - vWorldPos);
-    float fogFactor = 1.0 - exp(-pow(dist * 0.022, 2.0));
+    float fogFactor = 1.0 - exp(-pow(dist * 0.017, 2.0));
     col = mix(col, uFogColor, clamp(fogFactor, 0.0, 1.0));
 
     gl_FragColor = vec4(col, 1.0);
@@ -195,9 +195,9 @@ export function WaterSurface({ scrollRef, pointerRef, isMobile }) {
     () => ({
       uTime: { value: 0 },
       uPointer: { value: new THREE.Vector2(0, 0) },
-      uSunIntensity: { value: 1.2 },
-      uShallowColor: { value: new THREE.Color('#3CC8EB') },
-      uDeepColor: { value: new THREE.Color('#072342') },
+      uSunIntensity: { value: 1.35 },
+      uShallowColor: { value: new THREE.Color('#5CE1FF') },
+      uDeepColor: { value: new THREE.Color('#093561') },
     }),
     []
   );
@@ -209,15 +209,14 @@ export function WaterSurface({ scrollRef, pointerRef, isMobile }) {
       matRef.current.uniforms.uPointer.value.set(pointerRef.current.x, pointerRef.current.y);
     }
     const prog = scrollRef.current ? scrollRef.current.progress : 0;
-    // Brighter water surface at Hero (0.0) and Contact surface ascent (1.0)
-    const brightness = 1.05 + 0.45 * Math.cos(prog * Math.PI * 2.0) * 0.5 + prog * 0.35;
+    const brightness = 1.15 + 0.45 * Math.cos(prog * Math.PI * 2.0) * 0.5 + prog * 0.35;
     matRef.current.uniforms.uSunIntensity.value = brightness;
   });
 
   const segs = isMobile ? 40 : 88;
 
   return (
-    <mesh position={[0, 5.2, -42]} rotation={[-Math.PI / 2, 0, 0]}>
+    <mesh position={[0, 4.3, -42]} rotation={[-Math.PI / 2, 0, 0]}>
       <planeGeometry args={[140, 220, segs, segs]} />
       <shaderMaterial
         ref={matRef}
@@ -259,7 +258,7 @@ export function PondFloor({ scrollRef, fogColorRef, isMobile }) {
   const segs = isMobile ? 36 : 72;
 
   return (
-    <mesh position={[0, -5.8, -42]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+    <mesh position={[0, -5.0, -42]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
       <planeGeometry args={[150, 230, segs, segs]} />
       <shaderMaterial
         ref={matRef}
@@ -330,20 +329,28 @@ function SingleSunShaft({ pos, rot, scale, opacity, seed }) {
 }
 
 export function PondParticles({ isMobile, prefersReducedMotion }) {
-  const count = isMobile ? 55 : 130;
+  // Keep fixed max buffer size to prevent WebGLAttributes resize error across viewport changes
+  const maxCount = 130;
+  const activeCount = isMobile ? 55 : maxCount;
   const pointsRef = useRef();
 
   const { positions, speeds } = useMemo(() => {
-    const pos = new Float32Array(count * 3);
-    const spd = new Float32Array(count);
-    for (let i = 0; i < count; i++) {
+    const pos = new Float32Array(maxCount * 3);
+    const spd = new Float32Array(maxCount);
+    for (let i = 0; i < maxCount; i++) {
       pos[i * 3] = (Math.random() - 0.5) * 20;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 9.5;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 9.0;
       pos[i * 3 + 2] = 6 - Math.random() * 102;
       spd[i] = 0.08 + Math.random() * 0.16;
     }
     return { positions: pos, speeds: spd };
-  }, [count]);
+  }, []);
+
+  useEffect(() => {
+    if (pointsRef.current?.geometry) {
+      pointsRef.current.geometry.setDrawRange(0, activeCount);
+    }
+  }, [activeCount]);
 
   useFrame((state, delta) => {
     if (prefersReducedMotion || !pointsRef.current) return;
@@ -351,11 +358,11 @@ export function PondParticles({ isMobile, prefersReducedMotion }) {
     const t = state.clock.getElapsedTime();
     const arr = pointsRef.current.geometry.attributes.position.array;
 
-    for (let i = 0; i < count; i++) {
+    for (let i = 0; i < activeCount; i++) {
       arr[i * 3 + 1] += speeds[i] * clampedDelta;
       arr[i * 3] += Math.sin(t * 0.6 + i) * 0.0025;
-      if (arr[i * 3 + 1] > 4.6) {
-        arr[i * 3 + 1] = -4.6;
+      if (arr[i * 3 + 1] > 4.2) {
+        arr[i * 3 + 1] = -4.2;
       }
     }
     pointsRef.current.geometry.attributes.position.needsUpdate = true;
@@ -370,7 +377,7 @@ export function PondParticles({ isMobile, prefersReducedMotion }) {
   return (
     <points ref={pointsRef}>
       <bufferGeometry>
-        <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
+        <bufferAttribute attach="attributes-position" count={maxCount} array={positions} itemSize={3} />
       </bufferGeometry>
       <pointsMaterial
         size={0.052}

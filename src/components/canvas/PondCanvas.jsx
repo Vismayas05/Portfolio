@@ -67,8 +67,8 @@ function MasterPondController({
   const curLook = useRef(new THREE.Vector3(0.35, 0.35, -1.0));
   const tgtPos = useRef(new THREE.Vector3());
   const tgtLook = useRef(new THREE.Vector3());
-  const bgCol = useRef(new THREE.Color('#072340'));
-  const fogCol = useRef(new THREE.Color('#082B4C'));
+  const bgCol = useRef(new THREE.Color('#09325A'));
+  const fogCol = useRef(new THREE.Color('#0B3D6B'));
   const isMobile = size.width < 768;
 
   useFrame((state, delta) => {
@@ -119,15 +119,15 @@ function MasterPondController({
 
   return (
     <>
-      <ambientLight intensity={0.78} color="#1E6B94" />
+      <ambientLight intensity={0.95} color="#7AC6F5" />
       <directionalLight
         ref={sunLightRef}
         position={[4, 14, 4]}
-        intensity={2.4}
-        color="#E0F9FF"
+        intensity={2.6}
+        color="#FFF9F0"
       />
-      <directionalLight position={[-6, -5, -4]} intensity={0.85} color="#2DD4BF" />
-      <hemisphereLight args={['#6EE7FF', '#05172E', 0.95]} />
+      <directionalLight position={[-6, -4, 4]} intensity={0.9} color="#9BE6FF" />
+      <hemisphereLight args={['#8BE8FF', '#092B4F', 1.1]} />
     </>
   );
 }
@@ -135,12 +135,12 @@ function MasterPondController({
 function PondScene({ scrollRef, pointerRef, prefersReducedMotion }) {
   const { size } = useThree();
   const isMobile = size.width < 768;
-  const fogColorRef = useRef(new THREE.Color('#082B4C'));
+  const fogColorRef = useRef(new THREE.Color('#0B3D6B'));
 
   return (
     <>
-      <color attach="background" args={['#072340']} />
-      <fogExp2 attach="fog" args={['#082B4C', 0.024]} />
+      <color attach="background" args={['#09325A']} />
+      <fogExp2 attach="fog" args={['#0B3D6B', 0.017]} />
 
       <MasterPondController
         scrollRef={scrollRef}

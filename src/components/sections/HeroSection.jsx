@@ -79,9 +79,9 @@ export default function HeroSection({ onExplore }) {
         </div>
       </div>
 
-      {/* Main Left-Aligned Editorial Identity — keeps right pond space clear for the orange guppy */}
-      <div className="hero-content relative z-10 w-full max-w-7xl mx-auto my-auto py-12">
-        <div className="max-w-2xl">
+      {/* Main Left-Aligned Editorial Identity — keeps right pond space (desktop) & upper pond space (mobile) clear for the orange guppy */}
+      <div className="hero-content relative z-10 w-full max-w-7xl mx-auto mt-auto mb-8 md:my-auto py-8 md:py-12">
+        <div className="max-w-xl lg:max-w-2xl">
           <div className="hero-eyebrow text-xs font-mono tracking-widest text-turquoise-glow uppercase mb-4">
             PORTFOLIO // 2026
           </div>
