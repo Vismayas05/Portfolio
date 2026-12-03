@@ -1,29 +1,26 @@
 export const personalProfile = {
-  name: "Vismaya S.",
+  name: "Vismaya S",
   monogram: "VS",
-  role: "Computer Science and Engineering Student",
-  focus: "Full Stack Development • AI Engineering",
-  heroSubtitle: "FULL STACK DEVELOPER | AI ENGINEERING",
-  heroIntro: "Building intelligent applications through code, creativity and engineering.",
+  role: "Computer Science & Engineering Student",
+  focus: "Full Stack Development | AI Engineering",
+  heroSubtitle: "Full Stack Development | AI Engineering",
+  heroIntro: "Building thoughtful full-stack applications and exploring intelligent AI systems.",
   education: {
     degree: "B.Tech in Computer Science and Engineering",
     institution: "Travancore Engineering College",
     year: "Third Year",
     location: "Kerala, India",
   },
-  portrait: "/portrait.jpg",
-  portraitCutout: "/portrait-cutout.png",
-  portraitFallback: "/portrait-placeholder.svg",
   aboutText: [
-    "I am a Computer Science and Engineering student exploring the intersection of Full Stack Development and AI Engineering, with a focus on building practical applications and understanding the systems behind them.",
-    "My development work centers around full-stack web applications, investigating how client interfaces communicate with robust backends and databases. Simultaneously, I am exploring generative AI patterns, including retrieval-augmented generation (RAG) and LLM application workflows.",
-    "I value writing clean code, solving structural engineering problems, and actively participating in student technical communities and leadership initiatives.",
+    "I am Vismaya S, a Computer Science and Engineering student at Travancore Engineering College, exploring the intersection of Full Stack Development and AI Engineering.",
+    "My development work centers around full-stack web applications, building scalable interfaces and understanding how frontend systems communicate with robust backends and databases. Simultaneously, I am exploring generative AI workflows including RAG and LangChain applications.",
+    "I value writing clean code, solving structural engineering problems, and actively contributing to student technical communities and leadership initiatives.",
   ],
   interests: [
     "Full Stack Development",
     "AI Engineering & LLM Workflows",
-    "Modern Web Technologies",
-    "Cloud Security & DevSecOps",
+    "RAG & LangChain Applications",
+    "Cloud & DevSecOps Technologies",
   ],
   coordinates: "8.89° N, 76.61° E // KERALA, INDIA",
   status: "THIRD YEAR CS UNDERGRADUATE",
@@ -38,29 +35,29 @@ export const technicalSkills = {
   // Category 1: Technologies Worked With (Practical Implementation)
   practical: [
     {
-      group: "Programming Languages",
-      items: ["Java", "Python", "JavaScript", "C"],
-    },
-    {
       group: "Frontend Development",
-      items: ["React", "JavaScript", "HTML5", "CSS3", "Vite", "Tailwind CSS"],
+      items: ["React", "JavaScript", "HTML & CSS", "Vite", "Tailwind CSS"],
     },
     {
-      group: "Backend & Systems",
-      items: ["Node.js", "Spring Boot", "Git", "GitHub"],
+      group: "Backend & Languages",
+      items: ["Node.js", "Java", "Spring Boot", "Python", "C"],
     },
     {
       group: "Databases",
-      items: ["PostgreSQL", "MongoDB", "MySQL"],
+      items: ["MySQL", "MongoDB", "PostgreSQL"],
+    },
+    {
+      group: "Version Control & Tooling",
+      items: ["Git & GitHub", "REST APIs", "Supabase"],
     },
   ],
 
   // Category 2: Areas of Active Exploration & Technical Interests
   exploring: {
-    group: "Active Technical Explorations",
+    group: "AI Engineering & Emerging Technologies",
     items: [
       "AI Engineering",
-      "Retrieval-Augmented Generation (RAG)",
+      "RAG",
       "LangChain",
       "LLM Applications",
       "Machine Learning Fundamentals",
