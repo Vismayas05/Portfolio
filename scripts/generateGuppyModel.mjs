@@ -41,11 +41,11 @@ function createGuppyBodyGeometry() {
   const zEnd = -0.62;
   const totalLen = zStart - zEnd;
 
-  const cDorsal = new THREE.Color('#FF4E0A');   // Vibrant deep flame orange
-  const cFlank = new THREE.Color('#FF7E26');    // Rich tangerine orange
-  const cBelly = new THREE.Color('#FFE0BA');    // Warm pearlescent cream-apricot
-  const cPeduncle = new THREE.Color('#FF5A12'); // Rich orange-red near tail
-  const cSheen = new THREE.Color('#47C8E6');    // Subtle iridescent turquoise scale glint
+  const cDorsal = new THREE.Color('#FF3D00');   // Vibrant deep vermilion-orange
+  const cFlank = new THREE.Color('#FF6A14');    // Radiant fiery tangerine
+  const cBelly = new THREE.Color('#FFE8D6');    // Warm pearlescent ivory-peach
+  const cPeduncle = new THREE.Color('#FF4800'); // Intense flame orange near tail
+  const cSheen = new THREE.Color('#FFB070');    // Warm sunlit coral-gold shimmer
 
   for (let i = 0; i <= lenSegs; i++) {
     const u = i / lenSegs; // 0 = snout, 1 = tail base
@@ -131,10 +131,10 @@ function createTailFinGeometry() {
   const uvs = [];
   const indices = [];
 
-  const cBase = new THREE.Color('#FF4500');
-  const cMid = new THREE.Color('#FF7B1C');
-  const cTip = new THREE.Color('#FFC66D');
-  const cSpot = new THREE.Color('#B82500');
+  const cBase = new THREE.Color('#FF3800');
+  const cMid = new THREE.Color('#FF6A1A');
+  const cTip = new THREE.Color('#FFA45B');
+  const cSpot = new THREE.Color('#C42400');
 
   for (let i = 0; i <= segU; i++) {
     const u = i / segU; // 0 = attached to peduncle, 1 = trailing edge
@@ -207,8 +207,8 @@ function createDorsalFinGeometry() {
   const uvs = [];
   const indices = [];
 
-  const cBase = new THREE.Color('#FF520D');
-  const cTip = new THREE.Color('#FFBE63');
+  const cBase = new THREE.Color('#FF4000');
+  const cTip = new THREE.Color('#FF9F54');
 
   for (let i = 0; i <= segU; i++) {
     const u = i / segU; // 0 = base on spine, 1 = sweeping upper tip
