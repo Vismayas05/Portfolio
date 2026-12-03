@@ -93,13 +93,13 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
 
     const bodyMat = new THREE.MeshPhysicalMaterial({
       vertexColors: true,
-      roughness: 0.22,
-      metalness: 0.14,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.07,
-      iridescence: 0.55,
-      iridescenceIOR: 1.33,
-      sheen: 0.35,
+      roughness: 0.24,
+      metalness: 0.10,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.08,
+      emissive: new THREE.Color('#FF4B08'),
+      emissiveIntensity: 0.22,
+      sheen: 0.4,
       sheenColor: new THREE.Color('#FF9F4D'),
     });
     attachSwimShader(bodyMat, swimUniforms, { isFin: false });
@@ -107,12 +107,13 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
 
     const finMat = new THREE.MeshPhysicalMaterial({
       vertexColors: true,
-      roughness: 0.28,
-      metalness: 0.06,
-      clearcoat: 0.5,
-      iridescence: 0.35,
+      roughness: 0.30,
+      metalness: 0.04,
+      clearcoat: 0.45,
+      emissive: new THREE.Color('#FF5A12'),
+      emissiveIntensity: 0.26,
       transparent: true,
-      opacity: 0.84,
+      opacity: 0.86,
       side: THREE.DoubleSide,
       depthWrite: false,
     });
@@ -121,27 +122,31 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
 
     const pecMat = new THREE.MeshPhysicalMaterial({
       vertexColors: true,
-      roughness: 0.3,
-      metalness: 0.05,
+      roughness: 0.32,
+      metalness: 0.04,
+      emissive: new THREE.Color('#FF6D24'),
+      emissiveIntensity: 0.18,
       transparent: true,
-      opacity: 0.62,
+      opacity: 0.65,
       side: THREE.DoubleSide,
       depthWrite: false,
     });
     mats.push(pecMat);
 
     const irisMat = new THREE.MeshPhysicalMaterial({
-      color: '#F2C172',
-      roughness: 0.18,
-      metalness: 0.88,
+      color: '#D88C3A',
+      roughness: 0.20,
+      metalness: 0.82,
       clearcoat: 1.0,
     });
     const pupilMat = new THREE.MeshPhysicalMaterial({
       color: '#040508',
-      roughness: 0.04,
-      metalness: 0.35,
+      roughness: 0.03,
+      metalness: 0.30,
       clearcoat: 1.0,
     });
+    attachSwimShader(irisMat, swimUniforms, { isFin: false });
+    attachSwimShader(pupilMat, swimUniforms, { isFin: false });
     mats.push(irisMat, pupilMat);
 
     clone.traverse((obj) => {
@@ -161,10 +166,10 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
       } else if (obj.name === 'GuppyPectoralL' || obj.name === 'GuppyPectoralR') {
         obj.material = pecMat;
         obj.renderOrder = 3;
-      } else if (obj.parent?.name?.startsWith('GuppyEye')) {
-        // First sphere is iris, second smaller sphere is pupil
-        obj.material = obj.position.x !== 0 ? pupilMat : irisMat;
-        attachSwimShader(obj.material, swimUniforms, { isFin: false });
+      } else if (obj.name.startsWith('GuppyIris')) {
+        obj.material = irisMat;
+      } else if (obj.name.startsWith('GuppyPupil')) {
+        obj.material = pupilMat;
       }
     });
 
@@ -211,10 +216,16 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
     GUPPY_CURVE.getPointAt(p, tgtPos.current);
     GUPPY_CURVE.getTangentAt(p, tangent.current).normalize();
 
-    // Responsive framing adjustment on narrow mobile screens
+    // Responsive framing adjustment:
+    // On desktop Hero, shift guppy gracefully right so left text is untouched;
+    // On mobile Hero, position guppy in upper sunlit water above hero text.
+    const heroZoneFade = Math.max(0, 1 - p / 0.14);
     if (isMobile) {
-      tgtPos.current.x *= 0.42;
+      tgtPos.current.x = tgtPos.current.x * 0.25 + heroZoneFade * 0.15;
+      tgtPos.current.y += heroZoneFade * 1.45;
       tgtPos.current.z -= 0.7;
+    } else {
+      tgtPos.current.x += heroZoneFade * 0.65;
     }
 
     // 2. Graceful initial Hero entrance (first ~2.6s) + serene figure-8 idle swim
