@@ -11,6 +11,8 @@ export const personalProfile = {
     year: "Third Year",
     location: "Kerala, India",
   },
+  portrait: "/portrait.jpg",
+  portraitFallback: "/portrait-placeholder.svg",
   aboutText: [
     "I am Vismaya S, a Computer Science and Engineering student at Travancore Engineering College, exploring the intersection of Full Stack Development and AI Engineering.",
     "My development work centers around full-stack web applications, building scalable interfaces and understanding how frontend systems communicate with robust backends and databases. Simultaneously, I am exploring generative AI workflows including RAG and LangChain applications.",
