@@ -6,6 +6,7 @@ import Navbar from './components/ui/Navbar';
 import PondLoader from './components/ui/PondLoader';
 import HeroSection from './components/sections/HeroSection';
 import AboutSection from './components/sections/AboutSection';
+import { pondAudio } from './utils/pondAudioEngine';
 
 const SkillsSection = lazy(() => import('./components/sections/SkillsSection'));
 const ProjectsSection = lazy(() => import('./components/sections/ProjectsSection'));
@@ -20,6 +21,7 @@ const MemoAboutSection = memo(AboutSection);
 
 export default function App() {
   const [loaded, setLoaded] = useState(false);
+  const [musicPlaying, setMusicPlaying] = useState(false);
   const mainRef = useRef(null);
 
   // Shared mutable scroll state read at 60fps inside Three.js useFrame (0 React re-renders on scroll)
@@ -38,6 +40,7 @@ export default function App() {
       onUpdate: (self) => {
         scrollRef.current.progress = self.progress;
         scrollRef.current.velocity = Math.min(Math.abs(self.getVelocity()) / 2400, 1.5);
+        pondAudio.setDepth(self.progress);
       },
     });
 
@@ -51,13 +54,29 @@ export default function App() {
     return () => {
       st.kill();
       if (decayRaf) cancelAnimationFrame(decayRaf);
+      pondAudio.stop(false);
     };
   }, []);
 
-  const handleExplore = useCallback(() => {
+  const handleToggleMusic = useCallback(async () => {
+    const nowPlaying = await pondAudio.toggle();
+    setMusicPlaying(nowPlaying);
+    if (nowPlaying) {
+      pondAudio.setDepth(scrollRef.current.progress);
+      pondAudio.playRippleChime();
+    }
+  }, []);
+
+  const handleExplore = useCallback(async () => {
     const aboutEl = document.getElementById('about');
     if (aboutEl) {
       aboutEl.scrollIntoView({ behavior: 'smooth' });
+    }
+    // Start serene ambient score on user's Explore click (unless explicitly muted)
+    const started = await pondAudio.start(true);
+    if (started) {
+      setMusicPlaying(true);
+      pondAudio.playRippleChime();
     }
   }, []);
 
@@ -78,11 +97,15 @@ export default function App() {
       <div className="fixed inset-0 pointer-events-none z-0 pond-vignette" aria-hidden="true" />
 
       {/* 3. Minimal Fixed Navigation */}
-      <MemoNavbar />
+      <MemoNavbar musicPlaying={musicPlaying} onToggleMusic={handleToggleMusic} />
 
       {/* 4. Continuous Underwater Journey Sections */}
       <main ref={mainRef} className="relative z-10 w-full">
-        <MemoHeroSection onExplore={handleExplore} />
+        <MemoHeroSection
+          onExplore={handleExplore}
+          musicPlaying={musicPlaying}
+          onToggleMusic={handleToggleMusic}
+        />
         <MemoAboutSection />
 
         <Suspense fallback={<div className="min-h-screen" />}>

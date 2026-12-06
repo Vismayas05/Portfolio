@@ -7,12 +7,39 @@ import { GUPPY_CURVE } from './pondSpline';
 const MODEL_URL = '/models/orange-guppy.glb';
 
 /**
+ * Generates a subtle procedural diamond fish-scale bump texture for realistic wet glints.
+ */
+function createScaleBumpTexture() {
+  const size = 64;
+  const data = new Uint8Array(size * size * 4);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const u = (x / size) * Math.PI * 6;
+      const v = (y / size) * Math.PI * 6;
+      const scalePattern = Math.sin(u + Math.sin(v) * 0.6) * Math.cos(v);
+      const val = Math.floor(128 + scalePattern * 58);
+      const idx = (y * size + x) * 4;
+      data[idx] = val;
+      data[idx + 1] = val;
+      data[idx + 2] = val;
+      data[idx + 3] = 255;
+    }
+  }
+  const tex = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(4, 2);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/**
  * Injects organic spine & flowing-fin S-wave undulation into MeshPhysicalMaterial
  * while preserving PBR specular, clearcoat, iridescence, and shadows.
  */
 function attachSwimShader(material, sharedUniforms, options = { isFin: false }) {
   material.customProgramCacheKey = () =>
-    options.isFin ? 'guppy-swim-fin-v1' : 'guppy-swim-body-v1';
+    options.isFin ? 'guppy-swim-fin-v2' : 'guppy-swim-body-v2';
 
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uSwimPhase = sharedUniforms.uSwimPhase;
@@ -30,14 +57,11 @@ function attachSwimShader(material, sharedUniforms, options = { isFin: false }) 
         uniform float uIsFin;
 
         float guppyWaveOffset(vec3 p) {
-          // Normalize position along fish length: nose (+0.85) -> tail tip (-2.05)
           float along = clamp((0.85 - p.z) / 2.90, 0.0, 1.0);
-          // Minimal yaw at snout, graceful S-wave accelerating through caudal veil
           float env = pow(along, 1.48) * 0.34 * uSwimAmp;
-          float headBalance = (1.0 - along) * 0.024 * sin(uSwimPhase);
-          float sWave = sin(uSwimPhase - along * 5.2) * env;
-          // Natural body curvature during turns
-          float turnCurve = uTurnBend * pow(along, 1.45) * 0.45;
+          float headBalance = (1.0 - along) * 0.022 * sin(uSwimPhase);
+          float sWave = sin(uSwimPhase - along * 5.4) * env;
+          float turnCurve = uTurnBend * pow(along, 1.45) * 0.48;
           return sWave + headBalance + turnCurve;
         }
         `
@@ -46,7 +70,7 @@ function attachSwimShader(material, sharedUniforms, options = { isFin: false }) 
         '#include <beginnormal_vertex>',
         `#include <beginnormal_vertex>
         float alongN = clamp((0.85 - position.z) / 2.90, 0.0, 1.0);
-        float dWaveDz = cos(uSwimPhase - alongN * 5.2) * (5.2 / 2.90) * pow(alongN, 1.48) * 0.34 * uSwimAmp;
+        float dWaveDz = cos(uSwimPhase - alongN * 5.4) * (5.4 / 2.90) * pow(alongN, 1.48) * 0.34 * uSwimAmp;
         objectNormal.x -= dWaveDz * 0.65;
         objectNormal = normalize(objectNormal);
         `
@@ -57,14 +81,82 @@ function attachSwimShader(material, sharedUniforms, options = { isFin: false }) 
         transformed.x += guppyWaveOffset(position);
         if (uIsFin > 0.5) {
           float finDist = clamp((-0.45 - position.z) / 1.60, 0.0, 1.0);
-          // Delicate silk flutter along fin perimeter
-          float flutter = sin(uSwimPhase * 1.35 - position.y * 4.5 - finDist * 3.0) * 0.045 * finDist;
+          float flutter = sin(uSwimPhase * 1.4 - position.y * 4.5 - finDist * 3.2) * 0.052 * finDist;
           transformed.x += flutter;
-          transformed.y += cos(uSwimPhase * 0.9 + finDist * 2.5) * 0.015 * finDist;
+          transformed.y += cos(uSwimPhase * 0.95 + finDist * 2.5) * 0.018 * finDist;
         }
         `
       );
   };
+}
+
+/**
+ * Tiny shimmering micro-bubbles released gently behind the guppy as it swims
+ */
+function WakeBubbles({ fishPosRef, scrollRef, prefersReducedMotion }) {
+  const count = 24;
+  const pointsRef = useRef();
+
+  const { positions, ages, velocities } = useMemo(() => {
+    const pos = new Float32Array(count * 3);
+    const ag = new Float32Array(count);
+    const vel = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      ag[i] = Math.random() * 2.5;
+      pos[i * 3] = 0;
+      pos[i * 3 + 1] = -99; // hidden until spawned
+      pos[i * 3 + 2] = 0;
+      vel[i * 3] = (Math.random() - 0.5) * 0.25;
+      vel[i * 3 + 1] = 0.25 + Math.random() * 0.35;
+      vel[i * 3 + 2] = (Math.random() - 0.5) * 0.25;
+    }
+    return { positions: pos, ages: ag, velocities: vel };
+  }, []);
+
+  useFrame((state, delta) => {
+    if (prefersReducedMotion || !pointsRef.current || !fishPosRef.current) return;
+    const clampedDelta = Math.min(delta, 0.05);
+    const scrollVel = scrollRef.current ? Math.abs(scrollRef.current.velocity) : 0;
+    const arr = pointsRef.current.geometry.attributes.position.array;
+
+    for (let i = 0; i < count; i++) {
+      ages[i] += clampedDelta * (0.7 + scrollVel * 1.4);
+      if (ages[i] > 2.2) {
+        ages[i] = 0;
+        // Spawn behind the guppy
+        arr[i * 3] = fishPosRef.current.x + (Math.random() - 0.5) * 0.35;
+        arr[i * 3 + 1] = fishPosRef.current.y + (Math.random() - 0.5) * 0.2;
+        arr[i * 3 + 2] = fishPosRef.current.z + (Math.random() - 0.5) * 0.35;
+      } else {
+        arr[i * 3] += velocities[i * 3] * clampedDelta;
+        arr[i * 3 + 1] += velocities[i * 3 + 1] * clampedDelta;
+        arr[i * 3 + 2] += velocities[i * 3 + 2] * clampedDelta;
+      }
+    }
+    pointsRef.current.geometry.attributes.position.needsUpdate = true;
+  });
+
+  useEffect(() => {
+    return () => {
+      if (pointsRef.current?.geometry) pointsRef.current.geometry.dispose();
+    };
+  }, []);
+
+  return (
+    <points ref={pointsRef}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
+      </bufferGeometry>
+      <pointsMaterial
+        size={0.055}
+        color="#C2F5FF"
+        transparent
+        opacity={0.55}
+        blending={THREE.AdditiveBlending}
+        depthWrite={false}
+      />
+    </points>
+  );
 }
 
 export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotion }) {
@@ -73,10 +165,10 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
   const rootRef = useRef();
   const pecLRef = useRef();
   const pecRRef = useRef();
+  const fishWorldPosRef = useRef(new THREE.Vector3(1.5, 0.35, 2.2));
 
   const isMobile = size.width < 768;
 
-  // Shared GPU uniforms updated inside useFrame without React re-renders
   const swimUniforms = useMemo(
     () => ({
       uSwimPhase: { value: 0 },
@@ -86,34 +178,37 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
     []
   );
 
-  // Clone model & upgrade materials with wet iridescent clearcoat + swim shader
+  const scaleBumpTex = useMemo(() => createScaleBumpTexture(), []);
+
   const { guppyGroup, clonedMaterials } = useMemo(() => {
     const clone = scene.clone(true);
     const mats = [];
 
     const bodyMat = new THREE.MeshPhysicalMaterial({
       vertexColors: true,
-      roughness: 0.24,
-      metalness: 0.10,
-      clearcoat: 0.9,
-      clearcoatRoughness: 0.08,
+      roughness: 0.22,
+      metalness: 0.12,
+      bumpMap: scaleBumpTex,
+      bumpScale: 0.008,
+      clearcoat: 0.95,
+      clearcoatRoughness: 0.06,
       emissive: new THREE.Color('#FF4B08'),
       emissiveIntensity: 0.22,
-      sheen: 0.4,
-      sheenColor: new THREE.Color('#FF9F4D'),
+      sheen: 0.45,
+      sheenColor: new THREE.Color('#FFA85C'),
     });
     attachSwimShader(bodyMat, swimUniforms, { isFin: false });
     mats.push(bodyMat);
 
     const finMat = new THREE.MeshPhysicalMaterial({
       vertexColors: true,
-      roughness: 0.30,
+      roughness: 0.28,
       metalness: 0.04,
       clearcoat: 0.45,
       emissive: new THREE.Color('#FF5A12'),
       emissiveIntensity: 0.26,
       transparent: true,
-      opacity: 0.86,
+      opacity: 0.84,
       side: THREE.DoubleSide,
       depthWrite: false,
     });
@@ -122,7 +217,7 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
 
     const pecMat = new THREE.MeshPhysicalMaterial({
       vertexColors: true,
-      roughness: 0.32,
+      roughness: 0.3,
       metalness: 0.04,
       emissive: new THREE.Color('#FF6D24'),
       emissiveIntensity: 0.18,
@@ -134,15 +229,15 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
     mats.push(pecMat);
 
     const irisMat = new THREE.MeshPhysicalMaterial({
-      color: '#D88C3A',
-      roughness: 0.20,
+      color: '#E09A48',
+      roughness: 0.2,
       metalness: 0.82,
       clearcoat: 1.0,
     });
     const pupilMat = new THREE.MeshPhysicalMaterial({
       color: '#040508',
       roughness: 0.03,
-      metalness: 0.30,
+      metalness: 0.3,
       clearcoat: 1.0,
     });
     attachSwimShader(irisMat, swimUniforms, { isFin: false });
@@ -174,20 +269,19 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
     });
 
     return { guppyGroup: clone, clonedMaterials: mats };
-  }, [scene, swimUniforms, isMobile]);
+  }, [scene, swimUniforms, scaleBumpTex, isMobile]);
 
-  // Grab pectoral fin references for independent fluttering
   useEffect(() => {
     pecLRef.current = guppyGroup.getObjectByName('GuppyPectoralL');
     pecRRef.current = guppyGroup.getObjectByName('GuppyPectoralR');
 
     return () => {
       clonedMaterials.forEach((m) => m.dispose());
+      scaleBumpTex.dispose();
     };
-  }, [guppyGroup, clonedMaterials]);
+  }, [guppyGroup, clonedMaterials, scaleBumpTex]);
 
-  // Smooth interpolation state vectors
-  const curPos = useRef(new THREE.Vector3(4.6, 0.3, 2.8)); // Starts off-right for graceful Hero entrance
+  const curPos = useRef(new THREE.Vector3(4.2, 0.4, 2.6));
   const curQuat = useRef(new THREE.Quaternion());
   const prevForward = useRef(new THREE.Vector3(-0.78, 0.05, -0.62).normalize());
   const tgtPos = useRef(new THREE.Vector3());
@@ -198,7 +292,7 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
   const bankEuler = useRef(new THREE.Euler(0, 0, 0, 'YXZ'));
   const upVec = useMemo(() => new THREE.Vector3(0, 1, 0), []);
   const originVec = useMemo(() => new THREE.Vector3(0, 0, 0), []);
-  const heroDirVec = useRef(new THREE.Vector3());
+  const swimDirVec = useRef(new THREE.Vector3());
   const blendedDirVec = useRef(new THREE.Vector3());
   const swimSpeedSmooth = useRef(1.0);
 
@@ -216,118 +310,126 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
     GUPPY_CURVE.getPointAt(p, tgtPos.current);
     GUPPY_CURVE.getTangentAt(p, tangent.current).normalize();
 
-    // Responsive framing adjustment:
-    // On desktop Hero, shift guppy gracefully right so left text is untouched;
-    // On mobile Hero, position guppy in upper sunlit water above hero text.
+    // Clean framing: full fish + flowing tail visible inside viewport
     const heroZoneFade = Math.max(0, 1 - p / 0.14);
     if (isMobile) {
-      tgtPos.current.x = tgtPos.current.x * 0.25 + heroZoneFade * 0.15;
+      tgtPos.current.x = tgtPos.current.x * 0.22 - heroZoneFade * 0.1;
       tgtPos.current.y += heroZoneFade * 1.45;
-      tgtPos.current.z -= 0.7;
+      tgtPos.current.z -= 0.8;
     } else {
-      tgtPos.current.x += heroZoneFade * 0.65;
+      tgtPos.current.x -= heroZoneFade * 0.15;
     }
 
-    // 2. Graceful initial Hero entrance (first ~2.6s) + serene figure-8 idle swim
-    const entryMix = prefersReducedMotion ? 1.0 : Math.min(1.0, t / 2.6);
+    // 2. Smooth entrance glide + wide, living figure-8 swimming patrol + scroll sweep
+    const entryMix = prefersReducedMotion ? 1.0 : Math.min(1.0, t / 2.4);
     const entryEase = 1 - Math.pow(1 - entryMix, 3);
-    const startOffsetX = (1 - entryEase) * 3.6;
-    const startOffsetY = (1 - entryEase) * -0.35;
+    const startOffsetX = (1 - entryEase) * 3.4;
+    const startOffsetY = (1 - entryEase) * -0.25;
+
+    // Velocity-responsive swim loop so page transitions feel genuinely fluid
+    let loopDx = 0;
+    let loopDy = 0;
+    let loopDz = 0;
 
     if (!prefersReducedMotion) {
-      // Gentle biological figure-8 patrol near the anchor waypoint
-      const idleScale = 1.0 - Math.min(1.0, scrollVel * 1.5) * 0.45;
-      const figX = Math.sin(t * 0.48) * 0.36 * idleScale;
-      const figY = Math.sin(t * 0.96) * 0.14 * idleScale;
-      const figZ = Math.cos(t * 0.48) * 0.28 * idleScale;
+      const patrolFreq = 0.55;
+      const radiusX = isMobile ? 0.45 : 0.68;
+      const radiusY = isMobile ? 0.16 : 0.22;
+      const radiusZ = 0.42;
 
-      tgtPos.current.x += startOffsetX + figX + pointer.x * (isMobile ? 0.12 : 0.28);
-      tgtPos.current.y += startOffsetY + figY + pointer.y * (isMobile ? 0.08 : 0.22);
-      tgtPos.current.z += figZ;
+      loopDx = Math.sin(t * patrolFreq) * radiusX + pointer.x * (isMobile ? 0.12 : 0.26);
+      loopDy = Math.sin(t * patrolFreq * 2.0) * radiusY + pointer.y * (isMobile ? 0.08 : 0.20);
+      loopDz = Math.cos(t * patrolFreq) * radiusZ;
+
+      tgtPos.current.x += startOffsetX + loopDx;
+      tgtPos.current.y += startOffsetY + loopDy;
+      tgtPos.current.z += loopDz;
     }
 
     // Smooth positional glide
-    const posLerp = prefersReducedMotion ? 0.18 : Math.min(clampedDelta * 2.6, 0.14);
+    const posLerp = prefersReducedMotion ? 0.18 : Math.min(clampedDelta * 2.8, 0.15);
     curPos.current.lerp(tgtPos.current, posLerp);
     rootRef.current.position.copy(curPos.current);
+    fishWorldPosRef.current.copy(curPos.current);
 
-    // 3. Compute orientation: showcase three-quarter side profile in Hero, then follow spline tangent
-    // Hero showcase tangent points left-forward (-0.82, 0.04, -0.57) so side profile + fan tail shine
-    heroDirVec.current
-      .set(
-        -0.84 + Math.cos(t * 0.48) * 0.14,
-        0.03 + Math.cos(t * 0.96) * 0.06,
-        -0.52 - Math.sin(t * 0.48) * 0.18
-      )
+    // 3. Natural swimming heading: blends figure-8 velocity vector with spline tangent on scroll
+    // Derivative of the figure-8 gives the exact swimming direction!
+    const velX = Math.cos(t * 0.55) * 0.68 * 0.55;
+    const velY = Math.cos(t * 1.1) * 0.22 * 1.1;
+    const velZ = -Math.sin(t * 0.55) * 0.42 * 0.55;
+
+    swimDirVec.current
+      .set(-0.68 + velX * 1.4, velY * 0.8, -0.42 + velZ * 1.4)
       .normalize();
 
-    const heroBlend = Math.max(0, Math.min(1, p / 0.10));
+    const scrollBias = Math.min(1, p / 0.12 + scrollVel * 0.65);
     const blendedDir = blendedDirVec.current
-      .copy(heroDirVec.current)
-      .lerp(tangent.current, heroBlend)
+      .copy(swimDirVec.current)
+      .lerp(tangent.current, scrollBias)
       .normalize();
 
-    // Pointer subtle heading curiosity
     if (!prefersReducedMotion) {
-      blendedDir.x += pointer.x * 0.09;
-      blendedDir.y += pointer.y * 0.07;
+      blendedDir.x += pointer.x * 0.08;
+      blendedDir.y += pointer.y * 0.06;
       blendedDir.normalize();
     }
 
-    // Look matrix (+Z is nose forward in our GLB!)
     lookMat.current.lookAt(blendedDir, originVec, upVec);
     tgtQuat.current.setFromRotationMatrix(lookMat.current);
 
-    // Turn banking & curvature bend
     const crossY = prevForward.current.x * blendedDir.z - prevForward.current.z * blendedDir.x;
     prevForward.current.lerp(blendedDir, 0.15).normalize();
 
-    const targetTurnBend = THREE.MathUtils.clamp(crossY * 6.5, -0.75, 0.75);
+    const targetTurnBend = THREE.MathUtils.clamp(crossY * 6.8, -0.8, 0.8);
     swimUniforms.uTurnBend.value = THREE.MathUtils.lerp(
       swimUniforms.uTurnBend.value,
       prefersReducedMotion ? 0 : targetTurnBend,
-      0.08
+      0.09
     );
 
-    // Bank into turn cleanly
     bankEuler.current.setFromQuaternion(tgtQuat.current, 'YXZ');
-    bankEuler.current.z += targetTurnBend * 0.25;
+    bankEuler.current.z += targetTurnBend * 0.28;
     heroQuat.current.setFromEuler(bankEuler.current);
 
-    const rotLerp = prefersReducedMotion ? 0.15 : Math.min(clampedDelta * 3.0, 0.14);
+    const rotLerp = prefersReducedMotion ? 0.15 : Math.min(clampedDelta * 3.2, 0.15);
     curQuat.current.slerp(heroQuat.current, rotLerp);
     rootRef.current.quaternion.copy(curQuat.current);
 
-    // 4. Advance swim tail-beat phase (faster during active scrolling, serene during reading)
-    const desiredRate = prefersReducedMotion ? 0 : 4.2 + Math.min(scrollVel * 9.0, 6.5);
+    // 4. Advance swim tail-beat phase (accelerates smoothly during page transitions)
+    const desiredRate = prefersReducedMotion ? 0 : 4.8 + Math.min(scrollVel * 10.5, 7.2);
     swimSpeedSmooth.current = THREE.MathUtils.lerp(swimSpeedSmooth.current, desiredRate, 0.08);
     swimUniforms.uSwimPhase.value += clampedDelta * swimSpeedSmooth.current;
     swimUniforms.uSwimAmp.value = THREE.MathUtils.lerp(
       swimUniforms.uSwimAmp.value,
-      prefersReducedMotion ? 0.15 : 0.92 + Math.min(scrollVel * 0.6, 0.45),
+      prefersReducedMotion ? 0.15 : 0.96 + Math.min(scrollVel * 0.65, 0.5),
       0.08
     );
 
-    // 5. Independent delicate pectoral fin fluttering
+    // 5. Delicate pectoral fin feathering
     if (!prefersReducedMotion && pecLRef.current && pecRRef.current) {
-      const pecWave = Math.sin(t * 5.8 + scrollVel * 2.0);
-      pecLRef.current.rotation.y = -0.25 + pecWave * 0.34;
-      pecLRef.current.rotation.z = -0.15 + Math.cos(t * 5.8) * 0.16;
+      const pecWave = Math.sin(t * 6.2 + scrollVel * 2.5);
+      pecLRef.current.rotation.y = -0.24 + pecWave * 0.36;
+      pecLRef.current.rotation.z = -0.14 + Math.cos(t * 6.2) * 0.18;
 
-      pecRRef.current.rotation.y = 0.25 - pecWave * 0.34;
-      pecRRef.current.rotation.z = 0.15 - Math.cos(t * 5.8) * 0.16;
+      pecRRef.current.rotation.y = 0.24 - pecWave * 0.36;
+      pecRRef.current.rotation.z = 0.14 - Math.cos(t * 6.2) * 0.18;
     }
   });
 
-  // Scale slightly smaller on mobile so it fits gracefully beside hero text
-  const guppyScale = isMobile ? 0.76 : 1.08;
+  const guppyScale = isMobile ? 0.64 : 0.88;
 
   return (
-    <group ref={rootRef} scale={guppyScale}>
-      {/* Soft warm rim light following the guppy so its tangerine scales glow cleanly */}
-      <pointLight position={[0.4, 0.9, 0.8]} intensity={1.8} color="#FFE8D1" distance={5.5} />
-      <primitive object={guppyGroup} />
-    </group>
+    <>
+      <group ref={rootRef} scale={guppyScale}>
+        <pointLight position={[0.4, 0.9, 0.8]} intensity={1.9} color="#FFE8D1" distance={5.5} />
+        <primitive object={guppyGroup} />
+      </group>
+      <WakeBubbles
+        fishPosRef={fishWorldPosRef}
+        scrollRef={scrollRef}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+    </>
   );
 }
 

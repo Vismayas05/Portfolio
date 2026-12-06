@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { projects } from '../../data/portfolioData';
 import { ExternalLink, Github, Layers, Info, CheckCircle2 } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
+import { pondAudio } from '../../utils/pondAudioEngine';
 
 export default function ProjectsSection() {
   const [selectedId, setSelectedId] = useState('stockmate');
@@ -48,7 +49,10 @@ export default function ProjectsSection() {
                 role="tab"
                 type="button"
                 aria-selected={isActive}
-                onClick={() => setSelectedId(p.id)}
+                onClick={() => {
+                  setSelectedId(p.id);
+                  pondAudio.playRippleChime();
+                }}
                 className={`px-5 py-3 rounded-xl text-xs font-mono tracking-wider transition-all duration-300 flex items-center space-x-3 border focus:outline-none focus-visible:ring-1 focus-visible:ring-aqua ${
                   isActive
                     ? 'border-guppy/80 bg-sapphire-base/80 text-softwhite-pure shadow-lg shadow-sapphire-abyss/60'

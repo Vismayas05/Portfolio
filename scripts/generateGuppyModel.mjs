@@ -411,25 +411,28 @@ async function main() {
   pecR.position.set(-0.14, -0.05, 0.26);
   root.add(pecR);
 
-  // Realistic Glossy Eyes (Flush lateral position with dark glossy cornea & subtle gold rim)
-  const pupilMat = new THREE.MeshStandardMaterial({ color: '#050507', roughness: 0.04, metalness: 0.35 });
-  const irisMat = new THREE.MeshStandardMaterial({ color: '#D48A3B', roughness: 0.22, metalness: 0.78 });
+  // Realistic Glossy Eyes (baked directly into head-space coordinates so shader deformation stays 100% locked to the head!)
+  const pupilMat = new THREE.MeshStandardMaterial({ color: '#050507', roughness: 0.03, metalness: 0.3 });
+  const irisMat = new THREE.MeshStandardMaterial({ color: '#E09A48', roughness: 0.22, metalness: 0.78 });
 
   [-1, 1].forEach((side) => {
     const sideLabel = side === 1 ? 'L' : 'R';
     const eyeGroup = new THREE.Group();
     eyeGroup.name = `GuppyEye${sideLabel}`;
-    eyeGroup.position.set(side * 0.098, 0.058, 0.57);
 
-    const iris = new THREE.Mesh(new THREE.SphereGeometry(0.044, 16, 16), irisMat);
+    // Bake geometry position directly in root space (z ≈ 0.56) so local position matches head surface
+    const irisGeom = new THREE.SphereGeometry(0.042, 20, 20);
+    irisGeom.scale(0.36, 1, 1);
+    irisGeom.translate(side * 0.118, 0.052, 0.56);
+    const iris = new THREE.Mesh(irisGeom, irisMat);
     iris.name = `GuppyIris${sideLabel}`;
-    iris.scale.set(0.42, 1, 1);
     eyeGroup.add(iris);
 
-    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.032, 16, 16), pupilMat);
+    const pupilGeom = new THREE.SphereGeometry(0.031, 20, 20);
+    pupilGeom.scale(0.42, 1, 1);
+    pupilGeom.translate(side * 0.126, 0.052, 0.563);
+    const pupil = new THREE.Mesh(pupilGeom, pupilMat);
     pupil.name = `GuppyPupil${sideLabel}`;
-    pupil.position.set(side * 0.008, 0, 0.004);
-    pupil.scale.set(0.45, 1, 1);
     eyeGroup.add(pupil);
 
     root.add(eyeGroup);
