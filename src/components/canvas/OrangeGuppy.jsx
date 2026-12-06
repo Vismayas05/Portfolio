@@ -300,6 +300,10 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
   const swimDirVec = useRef(new THREE.Vector3());
   const blendedDirVec = useRef(new THREE.Vector3());
   const swimSpeedSmooth = useRef(1.0);
+  const flipAngleRef = useRef(0);
+  const nextFlipTimeRef = useRef(5.2);
+  const activeFlipProgressRef = useRef(-1);
+  const prevScrollProgRef = useRef(0);
 
   useFrame((state, delta) => {
     if (!rootRef.current) return;
@@ -326,25 +330,55 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
       tgtPos.current.y += heroZoneFade * 0.05;
     }
 
-    // 2. Smooth entrance glide + wide, living figure-8 swimming patrol + scroll sweep
-    const entryMix = prefersReducedMotion ? 1.0 : Math.min(1.0, t / 2.4);
+    // 2. Smooth entrance glide + wide, engaging figure-8 swim + periodic graceful underwater flips
+    const entryMix = prefersReducedMotion ? 1.0 : Math.min(1.0, t / 2.2);
     const entryEase = 1 - Math.pow(1 - entryMix, 3);
     const startOffsetX = (1 - entryEase) * 3.4;
     const startOffsetY = (1 - entryEase) * -0.25;
 
-    // Velocity-responsive swim loop so page transitions feel genuinely fluid
+    // Trigger graceful 360-degree silk barrel flip periodically OR on active section scroll transitions
+    const scrollDelta = Math.abs(p - prevScrollProgRef.current);
+    prevScrollProgRef.current = p;
+
+    if (!prefersReducedMotion && activeFlipProgressRef.current < 0) {
+      if (t > nextFlipTimeRef.current || (scrollVel > 0.45 && scrollDelta > 0.008)) {
+        activeFlipProgressRef.current = 0;
+        nextFlipTimeRef.current = t + 7.2 + Math.random() * 2.5;
+      }
+    }
+
+    if (activeFlipProgressRef.current >= 0) {
+      activeFlipProgressRef.current += clampedDelta * 0.62; // ~1.6s smooth silk flip
+      if (activeFlipProgressRef.current >= 1) {
+        activeFlipProgressRef.current = -1;
+        flipAngleRef.current = 0;
+      } else {
+        const ft = activeFlipProgressRef.current;
+        const smoothFt = ft * ft * (3 - 2 * ft);
+        flipAngleRef.current = smoothFt * Math.PI * 2.0;
+      }
+    } else {
+      flipAngleRef.current = 0;
+    }
+
     let loopDx = 0;
     let loopDy = 0;
     let loopDz = 0;
 
     if (!prefersReducedMotion) {
-      const patrolFreq = 0.55;
-      const radiusX = isMobile ? 0.45 : 0.68;
-      const radiusY = isMobile ? 0.16 : 0.22;
-      const radiusZ = 0.42;
+      const patrolFreq = 0.62;
+      const radiusX = isMobile ? 0.55 : 0.85;
+      const radiusY = isMobile ? 0.22 : 0.34;
+      const radiusZ = 0.62;
 
-      loopDx = Math.sin(t * patrolFreq) * radiusX + pointer.x * (isMobile ? 0.12 : 0.26);
-      loopDy = Math.sin(t * patrolFreq * 2.0) * radiusY + pointer.y * (isMobile ? 0.08 : 0.20);
+      // Extra corkscrew arc lift during flips
+      const flipArcLift =
+        activeFlipProgressRef.current >= 0
+          ? Math.sin(activeFlipProgressRef.current * Math.PI) * 0.38
+          : 0;
+
+      loopDx = Math.sin(t * patrolFreq) * radiusX + pointer.x * (isMobile ? 0.14 : 0.30);
+      loopDy = Math.sin(t * patrolFreq * 2.0) * radiusY + flipArcLift + pointer.y * (isMobile ? 0.10 : 0.22);
       loopDz = Math.cos(t * patrolFreq) * radiusZ;
 
       tgtPos.current.x += startOffsetX + loopDx;
@@ -353,30 +387,29 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
     }
 
     // Smooth positional glide
-    const posLerp = prefersReducedMotion ? 0.18 : Math.min(clampedDelta * 2.8, 0.15);
+    const posLerp = prefersReducedMotion ? 0.18 : Math.min(clampedDelta * 3.0, 0.16);
     curPos.current.lerp(tgtPos.current, posLerp);
     rootRef.current.position.copy(curPos.current);
     fishWorldPosRef.current.copy(curPos.current);
 
-    // 3. Natural swimming heading: blends figure-8 velocity vector with spline tangent on scroll
-    // Derivative of the figure-8 gives the exact swimming direction!
-    const velX = Math.cos(t * 0.55) * 0.68 * 0.55;
-    const velY = Math.cos(t * 1.1) * 0.22 * 1.1;
-    const velZ = -Math.sin(t * 0.55) * 0.42 * 0.55;
+    // 3. Natural swimming heading: blends active figure-8 velocity with spline tangent on scroll
+    const velX = Math.cos(t * 0.62) * 0.85 * 0.62;
+    const velY = Math.cos(t * 1.24) * 0.34 * 1.24;
+    const velZ = -Math.sin(t * 0.62) * 0.62 * 0.62;
 
     swimDirVec.current
-      .set(-0.68 + velX * 1.4, velY * 0.8, -0.42 + velZ * 1.4)
+      .set(-0.62 + velX * 1.45, velY * 0.9, -0.38 + velZ * 1.45)
       .normalize();
 
-    const scrollBias = Math.min(1, p / 0.12 + scrollVel * 0.65);
+    const scrollBias = Math.min(1, p / 0.10 + scrollVel * 0.72);
     const blendedDir = blendedDirVec.current
       .copy(swimDirVec.current)
       .lerp(tangent.current, scrollBias)
       .normalize();
 
     if (!prefersReducedMotion) {
-      blendedDir.x += pointer.x * 0.08;
-      blendedDir.y += pointer.y * 0.06;
+      blendedDir.x += pointer.x * 0.09;
+      blendedDir.y += pointer.y * 0.07;
       blendedDir.normalize();
     }
 
@@ -386,7 +419,7 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
     const crossY = prevForward.current.x * blendedDir.z - prevForward.current.z * blendedDir.x;
     prevForward.current.lerp(blendedDir, 0.15).normalize();
 
-    const targetTurnBend = THREE.MathUtils.clamp(crossY * 6.8, -0.8, 0.8);
+    const targetTurnBend = THREE.MathUtils.clamp(crossY * 7.2, -0.85, 0.85);
     swimUniforms.uTurnBend.value = THREE.MathUtils.lerp(
       swimUniforms.uTurnBend.value,
       prefersReducedMotion ? 0 : targetTurnBend,
@@ -394,7 +427,12 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
     );
 
     bankEuler.current.setFromQuaternion(tgtQuat.current, 'YXZ');
-    bankEuler.current.z += targetTurnBend * 0.28;
+    // Combine natural turn bank + smooth 360-degree underwater barrel flip
+    bankEuler.current.z += targetTurnBend * 0.30 + flipAngleRef.current;
+    // Slight graceful pitch nod during flips
+    if (activeFlipProgressRef.current >= 0) {
+      bankEuler.current.x += Math.sin(activeFlipProgressRef.current * Math.PI * 2.0) * 0.24;
+    }
     heroQuat.current.setFromEuler(bankEuler.current);
 
     const rotLerp = prefersReducedMotion ? 0.15 : Math.min(clampedDelta * 3.2, 0.15);
