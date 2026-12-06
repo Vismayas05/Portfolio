@@ -80,10 +80,13 @@ function attachSwimShader(material, sharedUniforms, options = { isFin: false }) 
         `#include <begin_vertex>
         transformed.x += guppyWaveOffset(position);
         if (uIsFin > 0.5) {
-          float finDist = clamp((-0.45 - position.z) / 1.60, 0.0, 1.0);
-          float flutter = sin(uSwimPhase * 1.4 - position.y * 4.5 - finDist * 3.2) * 0.052 * finDist;
-          transformed.x += flutter;
-          transformed.y += cos(uSwimPhase * 0.95 + finDist * 2.5) * 0.018 * finDist;
+          float radial = length(vec2(position.y, min(0.0, position.z + 0.35)));
+          float finDist = clamp((radial - 0.15) / 1.45, 0.0, 1.0);
+          // Multi-layered flowing silk wave across tall dorsal, anal, ventral & halfmoon tail veils
+          float silkWave = sin(uSwimPhase * 1.25 - radial * 3.6 - position.y * 2.2) * 0.12 * finDist;
+          float tipFlutter = cos(uSwimPhase * 1.9 + position.y * 5.2 + radial * 4.4) * 0.045 * pow(finDist, 1.4);
+          transformed.x += silkWave + tipFlutter;
+          transformed.y += sin(uSwimPhase * 0.9 + radial * 2.5) * 0.032 * finDist;
         }
         `
       );
@@ -187,28 +190,28 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
     const bodyMat = new THREE.MeshPhysicalMaterial({
       vertexColors: true,
       roughness: 0.22,
-      metalness: 0.12,
+      metalness: 0.15,
       bumpMap: scaleBumpTex,
-      bumpScale: 0.008,
+      bumpScale: 0.014,
       clearcoat: 0.95,
-      clearcoatRoughness: 0.06,
-      emissive: new THREE.Color('#FF4B08'),
-      emissiveIntensity: 0.22,
-      sheen: 0.45,
-      sheenColor: new THREE.Color('#FFA85C'),
+      clearcoatRoughness: 0.07,
+      emissive: new THREE.Color('#D94B06'),
+      emissiveIntensity: 0.24,
+      sheen: 0.5,
+      sheenColor: new THREE.Color('#FFB25C'),
     });
     attachSwimShader(bodyMat, swimUniforms, { isFin: false });
     mats.push(bodyMat);
 
     const finMat = new THREE.MeshPhysicalMaterial({
       vertexColors: true,
-      roughness: 0.28,
-      metalness: 0.04,
-      clearcoat: 0.45,
-      emissive: new THREE.Color('#FF5A12'),
-      emissiveIntensity: 0.26,
+      roughness: 0.30,
+      metalness: 0.05,
+      clearcoat: 0.35,
+      emissive: new THREE.Color('#E85B0A'),
+      emissiveIntensity: 0.22,
       transparent: true,
-      opacity: 0.84,
+      opacity: 0.90,
       side: THREE.DoubleSide,
       depthWrite: false,
     });
@@ -254,7 +257,9 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
       } else if (
         obj.name === 'GuppyTailFin' ||
         obj.name === 'GuppyDorsalFin' ||
-        obj.name === 'GuppyAnalFin'
+        obj.name === 'GuppyAnalFin' ||
+        obj.name === 'GuppyVentralL' ||
+        obj.name === 'GuppyVentralR'
       ) {
         obj.material = finMat;
         obj.renderOrder = 2;
@@ -310,14 +315,15 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
     GUPPY_CURVE.getPointAt(p, tgtPos.current);
     GUPPY_CURVE.getTangentAt(p, tangent.current).normalize();
 
-    // Clean framing: full fish + flowing tail visible inside viewport
+    // Clean framing: full fish + billowing halfmoon veil visible inside viewport
     const heroZoneFade = Math.max(0, 1 - p / 0.14);
     if (isMobile) {
-      tgtPos.current.x = tgtPos.current.x * 0.22 - heroZoneFade * 0.1;
-      tgtPos.current.y += heroZoneFade * 1.45;
-      tgtPos.current.z -= 0.8;
+      tgtPos.current.x = tgtPos.current.x * 0.18 + heroZoneFade * 0.05;
+      tgtPos.current.y += heroZoneFade * 1.48;
+      tgtPos.current.z -= 0.75;
     } else {
-      tgtPos.current.x -= heroZoneFade * 0.15;
+      tgtPos.current.x -= heroZoneFade * 0.25;
+      tgtPos.current.y += heroZoneFade * 0.05;
     }
 
     // 2. Smooth entrance glide + wide, living figure-8 swimming patrol + scroll sweep
@@ -416,7 +422,7 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
     }
   });
 
-  const guppyScale = isMobile ? 0.64 : 0.88;
+  const guppyScale = isMobile ? 0.56 : 0.76;
 
   return (
     <>
