@@ -211,7 +211,7 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* Resume / CV Download & Preview */}
+            {/* Resume / CV Access */}
             <div className="contact-link pond-panel p-5 rounded-2xl space-y-3 border-l-2 border-l-guppy">
               <div className="text-[10px] font-mono uppercase tracking-wider text-guppy-light">
                 CURRICULUM VITAE // PDF
@@ -219,20 +219,20 @@ export default function ContactSection() {
               <div className="flex flex-wrap gap-3">
                 <a
                   href={personalProfile.cvUrl}
-                  download={personalProfile.cvFilename}
-                  className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl border border-guppy/70 bg-guppy/20 hover:bg-guppy/30 text-softwhite-pure text-xs font-mono tracking-wider transition-all active:scale-95"
-                >
-                  <Download className="w-3.5 h-3.5 text-guppy-light" />
-                  <span>DOWNLOAD CV</span>
-                </a>
-                <a
-                  href={personalProfile.cvUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl border border-aqua/30 hover:border-aqua/65 bg-sapphire-abyss/70 hover:bg-sapphire-base text-silver-light hover:text-softwhite-pure text-xs font-mono tracking-wider transition-all active:scale-95"
                 >
                   <FileText className="w-3.5 h-3.5 text-aqua-crystal" />
-                  <span>VIEW CV</span>
+                  <span>View My CV</span>
+                </a>
+                <a
+                  href={personalProfile.cvUrl}
+                  download={personalProfile.cvFilename}
+                  className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl border border-guppy/70 bg-guppy/20 hover:bg-guppy/30 text-softwhite-pure text-xs font-mono tracking-wider transition-all active:scale-95"
+                >
+                  <Download className="w-3.5 h-3.5 text-guppy-light" />
+                  <span>Download CV</span>
                 </a>
               </div>
             </div>

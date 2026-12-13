@@ -339,20 +339,20 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
       tgtPos.current.y += heroZoneFade * 0.05;
     }
 
-    // 2. Graceful initial entry + natural idle hover / figure-8 patrol
+    // 2. Graceful initial entry + autonomous multi-octave underwater exploration patrol
     const entryMix = prefersReducedMotion ? 1.0 : Math.min(1.0, t / 2.0);
     const entryEase = 1 - Math.pow(1 - entryMix, 3);
-    const startOffsetX = (1 - entryEase) * 3.2;
+    const startOffsetX = (1 - entryEase) * 3.0;
     const startOffsetY = (1 - entryEase) * -0.25;
 
-    // Trigger occasional graceful underwater barrel flip when hovering serenely or scrolling fast
+    // Trigger occasional graceful underwater barrel flip during calm cruising or scrolling transitions
     const scrollDelta = Math.abs(p - prevScrollProgRef.current);
     prevScrollProgRef.current = p;
 
     if (!prefersReducedMotion && activeFlipProgressRef.current < 0) {
       if (t > nextFlipTimeRef.current || (scrollVel > 0.55 && scrollDelta > 0.012)) {
         activeFlipProgressRef.current = 0;
-        nextFlipTimeRef.current = t + 8.5 + Math.random() * 3.0;
+        nextFlipTimeRef.current = t + 9.0 + Math.random() * 3.5;
       }
     }
 
@@ -371,39 +371,49 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
     }
 
     if (!prefersReducedMotion) {
-      const patrolFreq = 0.58;
-      const radiusX = isMobile ? 0.35 : 0.55;
-      const radiusY = isMobile ? 0.16 : 0.24;
-      const radiusZ = 0.42;
+      // Layered organic exploration waves so the Betta naturally swims and wanders even when cursor is stationary
+      const radX = isMobile ? 0.65 : 1.15;
+      const radY = isMobile ? 0.30 : 0.45;
+      const radZ = 0.75;
 
       const flipArcLift =
         activeFlipProgressRef.current >= 0
           ? Math.sin(activeFlipProgressRef.current * Math.PI) * 0.32
           : 0;
 
-      tgtPos.current.x += startOffsetX + Math.sin(t * patrolFreq) * radiusX;
-      tgtPos.current.y += startOffsetY + Math.sin(t * patrolFreq * 2.0) * radiusY + flipArcLift;
-      tgtPos.current.z += Math.cos(t * patrolFreq) * radiusZ;
+      const roamX =
+        Math.sin(t * 0.38) * radX +
+        Math.cos(t * 0.21 + 1.1) * (radX * 0.45);
+      const roamY =
+        Math.sin(t * 0.52) * radY +
+        Math.cos(t * 0.23) * (radY * 0.4) +
+        flipArcLift;
+      const roamZ =
+        Math.cos(t * 0.34) * radZ +
+        Math.sin(t * 0.17) * (radZ * 0.35);
+
+      tgtPos.current.x += startOffsetX + roamX;
+      tgtPos.current.y += startOffsetY + roamY;
+      tgtPos.current.z += roamZ;
     }
 
-    // 3. Unproject mouse/touch cursor into 3D pond world space & blend cursor swim target
+    // 3. Subtle curious cursor response (never locks or attaches mechanically to the cursor)
     const timeSinceMoveSec = (performance.now() - (pointer.lastMoveMs || 0)) / 1000;
-    // Stay engaged cleanly while hovering, and gently yield back to pond path during active scrolling or prolonged idle
     const cursorEngaged =
       !prefersReducedMotion &&
       pointer.active &&
       scrollVel < 0.25 &&
-      timeSinceMoveSec < 7.5;
+      timeSinceMoveSec < 3.6;
 
-    const targetCursorWeight = cursorEngaged ? 1.0 : 0.0;
+    // Max 42% attraction weight so the fish still retains autonomous wandering & pond character
+    const targetCursorWeight = cursorEngaged ? 0.42 : 0.0;
     cursorWeightSmooth.current = THREE.MathUtils.lerp(
       cursorWeightSmooth.current,
       targetCursorWeight,
-      cursorEngaged ? 0.08 : 0.035
+      cursorEngaged ? 0.05 : 0.025
     );
 
     if (cursorWeightSmooth.current > 0.01) {
-      // Unproject NDC (pointer.x, pointer.y) ray and intersect plane ~6 units ahead of camera
       cursorWorldVec.current.set(pointer.x, pointer.y, 0.5).unproject(camera);
       rayDirVec.current.subVectors(cursorWorldVec.current, camera.position).normalize();
       camera.getWorldDirection(camFwdVec.current);
@@ -414,17 +424,11 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
 
       cursorWorldVec.current.copy(camera.position).addScaledVector(rayDirVec.current, rayDist);
 
-      // Keep cursor swim point safely underwater (above seabed -3.8 and below surface +3.0)
       cursorWorldVec.current.y = THREE.MathUtils.clamp(
         cursorWorldVec.current.y,
-        tgtPos.current.y - 2.4,
-        Math.min(3.1, tgtPos.current.y + 2.4)
+        tgtPos.current.y - 2.2,
+        Math.min(3.0, tgtPos.current.y + 2.2)
       );
-
-      // Add subtle organic hover drift around stationary cursor so the fish feels alive!
-      cursorWorldVec.current.x += Math.sin(t * 0.72) * 0.24;
-      cursorWorldVec.current.y += Math.cos(t * 1.15) * 0.14;
-      cursorWorldVec.current.z += Math.sin(t * 0.52) * 0.22;
 
       tgtPos.current.lerp(cursorWorldVec.current, cursorWeightSmooth.current);
     }

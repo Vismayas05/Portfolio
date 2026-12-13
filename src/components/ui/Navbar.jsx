@@ -56,13 +56,13 @@ export default function Navbar({ musicPlaying = false, onToggleMusic }) {
         }`}
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          {/* Brand Monogram — Consistent Manrope Typography */}
-          <a href="#hero" className="flex items-center space-x-3 group" aria-label="Return to top">
+          {/* Brand Monogram — Website Identity */}
+          <a href="#hero" className="flex items-center space-x-3 group" aria-label="Vismaya Portfolio">
             <div className="flex items-center justify-center w-9 h-9 rounded-xl border border-aqua/25 bg-sapphire-deep/75 group-hover:border-guppy/70 transition-colors duration-300">
               <span className="font-sans font-bold text-xs tracking-wider text-softwhite">VS</span>
             </div>
             <span className="text-xs uppercase tracking-widest font-sans font-semibold text-softwhite group-hover:text-aqua-crystal transition-colors duration-300">
-              Vismaya S
+              Vismaya Portfolio
             </span>
           </a>
 
