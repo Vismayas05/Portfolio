@@ -93,20 +93,19 @@ export default function Navbar({ musicPlaying = false, onToggleMusic }) {
               <button
                 type="button"
                 onClick={onToggleMusic}
-                aria-label={musicPlaying ? 'Mute ambient pond music' : 'Play ambient pond music'}
+                aria-label={musicPlaying ? 'Mute ambient music' : 'Play ambient music'}
                 title={musicPlaying ? 'Mute ambient music' : 'Play ambient music'}
-                className={`inline-flex items-center space-x-2 px-3 py-1.5 rounded-lg border text-[10px] font-mono tracking-wider uppercase transition-all duration-200 ${
+                className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-all duration-200 ${
                   musicPlaying
-                    ? 'border-guppy/60 bg-guppy/15 text-softwhite-pure'
-                    : 'border-aqua/25 bg-sapphire-deep/65 text-silver hover:border-aqua/60 hover:text-softwhite'
+                    ? 'border-guppy/65 bg-guppy/15 text-guppy-light hover:bg-guppy/25'
+                    : 'border-aqua/20 bg-sapphire-deep/65 text-silver hover:border-aqua/60 hover:text-softwhite'
                 }`}
               >
                 {musicPlaying ? (
-                  <Volume2 className="w-3.5 h-3.5 text-guppy-light" />
+                  <Volume2 className="w-3.5 h-3.5" />
                 ) : (
-                  <VolumeX className="w-3.5 h-3.5 text-aqua" />
+                  <VolumeX className="w-3.5 h-3.5" />
                 )}
-                <span className="hidden sm:inline">{musicPlaying ? 'MUSIC ON' : 'SOUND'}</span>
               </button>
             )}
 

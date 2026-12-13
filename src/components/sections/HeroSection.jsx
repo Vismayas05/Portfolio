@@ -2,11 +2,11 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { personalProfile } from '../../data/portfolioData';
-import { ArrowDown, Volume2, VolumeX } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function HeroSection({ onExplore, musicPlaying = false, onToggleMusic }) {
+export default function HeroSection({ onExplore }) {
   const heroRef = useRef(null);
 
   useEffect(() => {
@@ -101,7 +101,7 @@ export default function HeroSection({ onExplore, musicPlaying = false, onToggleM
             {personalProfile.heroSubtitle}
           </p>
 
-          <div className="hero-action flex flex-wrap items-center gap-3.5">
+          <div className="hero-action">
             <button
               type="button"
               onClick={onExplore}
@@ -112,25 +112,6 @@ export default function HeroSection({ onExplore, musicPlaying = false, onToggleM
               </span>
               <ArrowDown className="w-4 h-4 text-guppy-light group-hover:translate-y-0.5 transition-transform duration-300" />
             </button>
-
-            {onToggleMusic && (
-              <button
-                type="button"
-                onClick={onToggleMusic}
-                className={`inline-flex items-center space-x-2.5 px-5 py-3.5 rounded-full border text-xs sm:text-sm font-mono tracking-wider transition-all duration-300 backdrop-blur-md active:scale-95 focus:outline-none focus-visible:ring-1 focus-visible:ring-aqua ${
-                  musicPlaying
-                    ? 'border-guppy/70 bg-guppy/20 text-softwhite-pure'
-                    : 'border-aqua/25 bg-sapphire-deep/45 hover:border-aqua/55 text-silver-light hover:text-softwhite-pure'
-                }`}
-              >
-                {musicPlaying ? (
-                  <Volume2 className="w-4 h-4 text-guppy-light" />
-                ) : (
-                  <VolumeX className="w-4 h-4 text-aqua" />
-                )}
-                <span>{musicPlaying ? 'Music Playing' : 'Play Music'}</span>
-              </button>
-            )}
           </div>
         </div>
       </div>

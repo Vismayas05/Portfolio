@@ -51,9 +51,27 @@ export default function App() {
     };
     decayRaf = requestAnimationFrame(decayVelocity);
 
+    // Auto-start serene music smoothly upon first user gesture anywhere (unless muted)
+    const handleFirstGesture = async (e) => {
+      // If user clicked directly on the sound toggle button, let handleToggleMusic manage it
+      if (e.target?.closest?.('button[aria-label*="music"]')) return;
+      const started = await pondAudio.start(true);
+      if (started) {
+        setMusicPlaying(true);
+        pondAudio.setDepth(scrollRef.current.progress);
+      }
+      window.removeEventListener('pointerdown', handleFirstGesture);
+      window.removeEventListener('keydown', handleFirstGesture);
+    };
+
+    window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+    window.addEventListener('keydown', handleFirstGesture, { passive: true });
+
     return () => {
       st.kill();
       if (decayRaf) cancelAnimationFrame(decayRaf);
+      window.removeEventListener('pointerdown', handleFirstGesture);
+      window.removeEventListener('keydown', handleFirstGesture);
       pondAudio.stop(false);
     };
   }, []);
@@ -101,11 +119,7 @@ export default function App() {
 
       {/* 4. Continuous Underwater Journey Sections */}
       <main ref={mainRef} className="relative z-10 w-full">
-        <MemoHeroSection
-          onExplore={handleExplore}
-          musicPlaying={musicPlaying}
-          onToggleMusic={handleToggleMusic}
-        />
+        <MemoHeroSection onExplore={handleExplore} />
         <MemoAboutSection />
 
         <Suspense fallback={<div className="min-h-screen" />}>
