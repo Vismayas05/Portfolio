@@ -168,6 +168,9 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
   const rootRef = useRef();
   const pecLRef = useRef();
   const pecRRef = useRef();
+  const ventralLRef = useRef();
+  const ventralRRef = useRef();
+  const dorsalRef = useRef();
   const fishWorldPosRef = useRef(new THREE.Vector3(1.5, 0.35, 2.2));
 
   const isMobile = size.width < 768;
@@ -279,6 +282,9 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
   useEffect(() => {
     pecLRef.current = guppyGroup.getObjectByName('GuppyPectoralL');
     pecRRef.current = guppyGroup.getObjectByName('GuppyPectoralR');
+    ventralLRef.current = guppyGroup.getObjectByName('GuppyVentralL');
+    ventralRRef.current = guppyGroup.getObjectByName('GuppyVentralR');
+    dorsalRef.current = guppyGroup.getObjectByName('GuppyDorsalFin');
 
     return () => {
       clonedMaterials.forEach((m) => m.dispose());
@@ -529,14 +535,29 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
       0.09
     );
 
-    // 7. Delicate pectoral fin feathering (faster while swimming/turning)
-    if (!prefersReducedMotion && pecLRef.current && pecRRef.current) {
-      const pecWave = Math.sin(t * (5.6 + currentSpeed * 1.4));
-      pecLRef.current.rotation.y = -0.24 + pecWave * 0.36;
-      pecLRef.current.rotation.z = -0.14 + Math.cos(t * 5.6) * 0.18;
+    // 7. Delicate independent pectoral, ventral ribbon & dorsal sail fluttering
+    if (!prefersReducedMotion) {
+      if (pecLRef.current && pecRRef.current) {
+        const pecWave = Math.sin(t * (5.6 + currentSpeed * 1.4));
+        pecLRef.current.rotation.y = -0.24 + pecWave * 0.36;
+        pecLRef.current.rotation.z = -0.14 + Math.cos(t * 5.6) * 0.18;
 
-      pecRRef.current.rotation.y = 0.24 - pecWave * 0.36;
-      pecRRef.current.rotation.z = 0.14 - Math.cos(t * 5.6) * 0.18;
+        pecRRef.current.rotation.y = 0.24 - pecWave * 0.36;
+        pecRRef.current.rotation.z = 0.14 - Math.cos(t * 5.6) * 0.18;
+      }
+
+      if (ventralLRef.current && ventralRRef.current) {
+        const venWave = Math.sin(t * 2.8 + currentSpeed * 0.8);
+        ventralLRef.current.rotation.z = 0.08 + venWave * 0.12;
+        ventralLRef.current.rotation.x = Math.cos(t * 2.1) * 0.08;
+
+        ventralRRef.current.rotation.z = -0.08 - venWave * 0.12;
+        ventralRRef.current.rotation.x = -Math.cos(t * 2.1) * 0.08;
+      }
+
+      if (dorsalRef.current) {
+        dorsalRef.current.rotation.z = Math.sin(t * 3.1 - 0.5) * 0.06;
+      }
     }
   });
 
