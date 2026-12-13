@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { personalProfile } from '../../data/portfolioData';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, Download, FileText } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -101,16 +101,39 @@ export default function HeroSection({ onExplore }) {
             {personalProfile.heroSubtitle}
           </p>
 
-          <div className="hero-action">
+          <div className="hero-action flex flex-wrap items-center gap-3.5">
+            <a
+              href={personalProfile.cvUrl}
+              download={personalProfile.cvFilename}
+              className="group inline-flex items-center space-x-2.5 px-7 py-3.5 rounded-full border border-guppy/75 bg-guppy/20 hover:bg-guppy/30 text-softwhite-pure transition-all duration-300 backdrop-blur-md shadow-xl shadow-sapphire-abyss/60 active:scale-95 focus:outline-none focus-visible:ring-1 focus-visible:ring-guppy"
+            >
+              <Download className="w-4 h-4 text-guppy-light group-hover:translate-y-0.5 transition-transform duration-300" />
+              <span className="text-xs sm:text-sm font-mono tracking-widest uppercase font-medium">
+                Download CV
+              </span>
+            </a>
+
+            <a
+              href={personalProfile.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center space-x-2.5 px-6 py-3.5 rounded-full border border-aqua/40 bg-sapphire-deep/55 hover:bg-sapphire-base/75 hover:border-aqua text-softwhite-pure transition-all duration-300 backdrop-blur-md shadow-xl shadow-sapphire-abyss/60 active:scale-95 focus:outline-none focus-visible:ring-1 focus-visible:ring-aqua"
+            >
+              <FileText className="w-4 h-4 text-aqua-crystal" />
+              <span className="text-xs sm:text-sm font-mono tracking-widest uppercase font-medium">
+                View CV
+              </span>
+            </a>
+
             <button
               type="button"
               onClick={onExplore}
-              className="group inline-flex items-center space-x-3 px-7 py-3.5 rounded-full border border-aqua/40 bg-sapphire-deep/55 hover:bg-sapphire-base/75 hover:border-guppy/80 text-softwhite-pure transition-all duration-300 backdrop-blur-md shadow-xl shadow-sapphire-abyss/60 active:scale-95 focus:outline-none focus-visible:ring-1 focus-visible:ring-aqua"
+              className="group inline-flex items-center space-x-2.5 px-6 py-3.5 rounded-full border border-aqua/25 bg-sapphire-abyss/45 hover:bg-sapphire-deep/75 hover:border-aqua/60 text-silver-light hover:text-softwhite-pure transition-all duration-300 backdrop-blur-md active:scale-95 focus:outline-none focus-visible:ring-1 focus-visible:ring-aqua"
             >
               <span className="text-xs sm:text-sm font-mono tracking-widest uppercase font-medium">
                 Explore
               </span>
-              <ArrowDown className="w-4 h-4 text-guppy-light group-hover:translate-y-0.5 transition-transform duration-300" />
+              <ArrowDown className="w-4 h-4 text-aqua group-hover:translate-y-0.5 transition-transform duration-300" />
             </button>
           </div>
         </div>

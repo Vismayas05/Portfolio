@@ -1,15 +1,15 @@
 import React from 'react';
 import { technicalSkills } from '../../data/portfolioData';
-import { Layout, Server, Database, GitBranch, Sparkles, BookOpen } from 'lucide-react';
+import { Code2, Layout, Server, Database, Sparkles, BookOpen, Users } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 
-const PRACTICAL_ICONS = [Layout, Server, Database, GitBranch];
+const PRACTICAL_ICONS = [Code2, Layout, Server, Database];
 
 export default function SkillsSection() {
   const headerRef = useScrollReveal({ y: 24, duration: 0.7 });
   const practicalRef = useScrollReveal({ selector: '.skill-panel', y: 24, stagger: 0.08, start: 'top 85%' });
   const exploringRef = useScrollReveal({ y: 22, duration: 0.75, start: 'top 85%' });
-  const cwRef = useScrollReveal({ y: 20, duration: 0.7, start: 'top 88%' });
+  const cwRef = useScrollReveal({ selector: '.extra-skill-panel', y: 20, stagger: 0.1, start: 'top 88%' });
 
   return (
     <section
@@ -27,15 +27,15 @@ export default function SkillsSection() {
           </div>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-sans font-light text-softwhite tracking-tight">
-              Technical <span className="font-semibold text-aqua-crystal">Capabilities</span>
+              Technical <span className="font-semibold text-aqua-crystal">Skills</span>
             </h2>
             <p className="text-xs font-mono text-silver-muted tracking-wider max-w-xs">
-              Core full-stack technologies, AI engineering frameworks, and computer science foundations.
+              Full-stack engineering, generative AI tooling, and core computer science coursework.
             </p>
           </div>
         </div>
 
-        {/* Core Practical Technologies */}
+        {/* Core Technical Categories */}
         <div ref={practicalRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
           {technicalSkills.practical.map((group, idx) => {
             const Icon = PRACTICAL_ICONS[idx % PRACTICAL_ICONS.length] || Layout;
@@ -73,7 +73,7 @@ export default function SkillsSection() {
           })}
         </div>
 
-        {/* AI Engineering & Emerging Explorations */}
+        {/* AI & Generative AI */}
         <div ref={exploringRef} className="pond-panel p-6 rounded-2xl mb-6 border-l-2 border-l-guppy">
           <div className="flex items-center space-x-2 text-xs font-mono text-guppy-light uppercase tracking-wider mb-3">
             <Sparkles className="w-4 h-4 flex-shrink-0" />
@@ -91,25 +91,46 @@ export default function SkillsSection() {
           </div>
         </div>
 
-        {/* Academic Computer Science Foundations */}
-        {technicalSkills.coursework && (
-          <div ref={cwRef} className="pond-panel p-6 rounded-2xl">
-            <div className="flex items-center space-x-2.5 mb-3 text-xs font-mono text-turquoise-glow uppercase tracking-wider">
-              <BookOpen className="w-4 h-4 flex-shrink-0" />
-              <span>{technicalSkills.coursework.group}</span>
+        {/* Relevant Coursework + Core Competencies */}
+        <div ref={cwRef} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {technicalSkills.coursework && (
+            <div className="extra-skill-panel pond-panel p-6 rounded-2xl">
+              <div className="flex items-center space-x-2.5 mb-3 text-xs font-mono text-turquoise-glow uppercase tracking-wider">
+                <BookOpen className="w-4 h-4 flex-shrink-0" />
+                <span>{technicalSkills.coursework.group}</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {technicalSkills.coursework.items.map((subject) => (
+                  <span
+                    key={subject}
+                    className="px-3 py-1.5 rounded-lg border border-aqua/15 bg-sapphire-abyss/60 text-xs font-mono text-silver-light"
+                  >
+                    {subject}
+                  </span>
+                ))}
+              </div>
             </div>
-            <div className="flex flex-wrap gap-2.5">
-              {technicalSkills.coursework.items.map((subject) => (
-                <span
-                  key={subject}
-                  className="px-3 py-1.5 rounded-lg border border-aqua/15 bg-sapphire-abyss/60 text-xs font-mono text-silver-light"
-                >
-                  {subject}
-                </span>
-              ))}
+          )}
+
+          {technicalSkills.softSkills && (
+            <div className="extra-skill-panel pond-panel p-6 rounded-2xl">
+              <div className="flex items-center space-x-2.5 mb-3 text-xs font-mono text-aqua-crystal uppercase tracking-wider">
+                <Users className="w-4 h-4 flex-shrink-0" />
+                <span>{technicalSkills.softSkills.group}</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {technicalSkills.softSkills.items.map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-3 py-1.5 rounded-lg border border-aqua/15 bg-sapphire-abyss/60 text-xs font-mono text-silver-light"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </section>
   );
