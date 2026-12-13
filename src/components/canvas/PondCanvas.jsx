@@ -113,7 +113,11 @@ function MasterPondController({
     }
     if (sunLightRef.current) {
       sunLightRef.current.intensity = sunStrength * 1.85;
-      sunLightRef.current.position.z = curPos.current.z - 2.0;
+      sunLightRef.current.position.set(4, 14, curPos.current.z - 2.0);
+      if (sunLightRef.current.target) {
+        sunLightRef.current.target.position.set(0, -4.5, curPos.current.z - 5.5);
+        sunLightRef.current.target.updateMatrixWorld();
+      }
     }
   });
 
@@ -125,6 +129,16 @@ function MasterPondController({
         position={[4, 14, 4]}
         intensity={2.6}
         color="#FFF9F0"
+        castShadow={!isMobile}
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
+        shadow-camera-near={1}
+        shadow-camera-far={38}
+        shadow-camera-left={-12}
+        shadow-camera-right={12}
+        shadow-camera-top={12}
+        shadow-camera-bottom={-12}
+        shadow-bias={-0.0005}
       />
       <directionalLight position={[-6, -4, 4]} intensity={0.9} color="#9BE6FF" />
       <hemisphereLight args={['#8BE8FF', '#092B4F', 1.1]} />
@@ -160,6 +174,17 @@ function PondScene({ scrollRef, pointerRef, prefersReducedMotion }) {
           fogColorRef={fogColorRef}
           isMobile={isMobile}
         />
+        {/* Soft Shadow Catcher over Pond Floor for Realistic Depth */}
+        {!isMobile && (
+          <mesh
+            position={[0, -4.92, -42]}
+            rotation={[-Math.PI / 2, 0, 0]}
+            receiveShadow
+          >
+            <planeGeometry args={[150, 230]} />
+            <shadowMaterial transparent opacity={0.30} color="#020D1C" />
+          </mesh>
+        )}
         <SunShafts isMobile={isMobile} />
         <PondParticles
           isMobile={isMobile}
@@ -178,7 +203,7 @@ function PondScene({ scrollRef, pointerRef, prefersReducedMotion }) {
 export default function PondCanvas({ scrollRef }) {
   const [webglOk, setWebglOk] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const pointerRef = useRef({ x: 0, y: 0 });
+  const pointerRef = useRef({ x: 0, y: 0, active: false, lastMoveMs: 0 });
 
   useEffect(() => {
     setWebglOk(isWebGLSupported());
@@ -192,12 +217,33 @@ export default function PondCanvas({ scrollRef }) {
 
   useEffect(() => {
     if (prefersReducedMotion) return;
-    const onMove = (e) => {
-      pointerRef.current.x = (e.clientX / window.innerWidth) * 2 - 1;
-      pointerRef.current.y = -(e.clientY / window.innerHeight) * 2 + 1;
+
+    const updatePointer = (clientX, clientY) => {
+      pointerRef.current.x = (clientX / window.innerWidth) * 2 - 1;
+      pointerRef.current.y = -(clientY / window.innerHeight) * 2 + 1;
+      pointerRef.current.active = true;
+      pointerRef.current.lastMoveMs = performance.now();
     };
-    window.addEventListener('mousemove', onMove, { passive: true });
-    return () => window.removeEventListener('mousemove', onMove);
+
+    const onMouseMove = (e) => {
+      updatePointer(e.clientX, e.clientY);
+    };
+
+    const onTouch = (e) => {
+      if (e.touches && e.touches.length > 0) {
+        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    };
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('touchstart', onTouch, { passive: true });
+    window.addEventListener('touchmove', onTouch, { passive: true });
+
+    return () => {
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('touchstart', onTouch);
+      window.removeEventListener('touchmove', onTouch);
+    };
   }, [prefersReducedMotion]);
 
   if (!webglOk) {
@@ -211,6 +257,7 @@ export default function PondCanvas({ scrollRef }) {
         aria-hidden="true"
       >
         <Canvas
+          shadows="soft"
           camera={{ position: [0, 0.65, 8.2], fov: 48, near: 0.1, far: 150 }}
           dpr={[1, Math.min(window.devicePixelRatio || 1, 1.6)]}
           gl={{
