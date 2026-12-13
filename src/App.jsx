@@ -11,6 +11,7 @@ import { pondAudio } from './utils/pondAudioEngine';
 const SkillsSection = lazy(() => import('./components/sections/SkillsSection'));
 const ProjectsSection = lazy(() => import('./components/sections/ProjectsSection'));
 const ExperienceSection = lazy(() => import('./components/sections/ExperienceSection'));
+const CredentialsSection = lazy(() => import('./components/sections/CredentialsSection'));
 const ContactSection = lazy(() => import('./components/sections/ContactSection'));
 
 gsap.registerPlugin(ScrollTrigger);
@@ -126,6 +127,7 @@ export default function App() {
           <SkillsSection />
           <ProjectsSection />
           <ExperienceSection />
+          <CredentialsSection />
           <ContactSection />
         </Suspense>
       </main>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { personalProfile } from '../../data/portfolioData';
-import { Mail, Linkedin, Github, Copy, Check, Send, ArrowUp, Terminal, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Mail, Linkedin, Github, Copy, Check, Send, ArrowUp, Terminal, AlertCircle, CheckCircle2, Download, FileText } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 
 export default function ContactSection() {
@@ -112,7 +112,7 @@ export default function ContactSection() {
           <div className="inline-flex items-center space-x-2.5 px-3 py-1.5 rounded-full border border-aqua/25 bg-sapphire-deep/55 backdrop-blur-md mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-guppy" />
             <span className="text-[11px] font-mono tracking-widest text-aqua-crystal uppercase">
-              06 // CONTACT
+              09 // CONTACT
             </span>
           </div>
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-sans font-light text-softwhite tracking-tight mb-3">
@@ -207,7 +207,33 @@ export default function ContactSection() {
               </div>
               <div className="flex items-center justify-between text-silver-muted">
                 <span>STATUS</span>
-                <span className="text-aqua-crystal">3RD YEAR CS UNDERGRADUATE</span>
+                <span className="text-aqua-crystal">B.TECH CSE (2024–2028) · CGPA 9.17</span>
+              </div>
+            </div>
+
+            {/* Resume / CV Download & Preview */}
+            <div className="contact-link pond-panel p-5 rounded-2xl space-y-3 border-l-2 border-l-guppy">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-guppy-light">
+                CURRICULUM VITAE // PDF
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={personalProfile.cvUrl}
+                  download={personalProfile.cvFilename}
+                  className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl border border-guppy/70 bg-guppy/20 hover:bg-guppy/30 text-softwhite-pure text-xs font-mono tracking-wider transition-all active:scale-95"
+                >
+                  <Download className="w-3.5 h-3.5 text-guppy-light" />
+                  <span>DOWNLOAD CV</span>
+                </a>
+                <a
+                  href={personalProfile.cvUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl border border-aqua/30 hover:border-aqua/65 bg-sapphire-abyss/70 hover:bg-sapphire-base text-silver-light hover:text-softwhite-pure text-xs font-mono tracking-wider transition-all active:scale-95"
+                >
+                  <FileText className="w-3.5 h-3.5 text-aqua-crystal" />
+                  <span>VIEW CV</span>
+                </a>
               </div>
             </div>
           </div>
