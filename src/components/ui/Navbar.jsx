@@ -24,9 +24,13 @@ export default function Navbar({ musicPlaying = false, onToggleMusic }) {
       const scrollPos = window.scrollY + window.innerHeight * 0.35;
       for (const { id } of NAV_LINKS) {
         const el = document.getElementById(id);
-        if (el && scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.offsetHeight) {
-          setActive(id);
-          break;
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          const top = rect.top + window.scrollY;
+          if (scrollPos >= top && scrollPos < top + rect.height) {
+            setActive(id);
+            break;
+          }
         }
       }
     };
