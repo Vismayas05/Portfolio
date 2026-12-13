@@ -164,7 +164,7 @@ function WakeBubbles({ fishPosRef, scrollRef, prefersReducedMotion }) {
 
 export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotion }) {
   const { scene } = useGLTF(MODEL_URL);
-  const { size } = useThree();
+  const { size, camera } = useThree();
   const rootRef = useRef();
   const pecLRef = useRef();
   const pecRRef = useRef();
@@ -287,6 +287,7 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
   }, [guppyGroup, clonedMaterials, scaleBumpTex]);
 
   const curPos = useRef(new THREE.Vector3(4.2, 0.4, 2.6));
+  const curVel = useRef(new THREE.Vector3(0, 0, 0));
   const curQuat = useRef(new THREE.Quaternion());
   const prevForward = useRef(new THREE.Vector3(-0.78, 0.05, -0.62).normalize());
   const tgtPos = useRef(new THREE.Vector3());
@@ -299,9 +300,17 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
   const originVec = useMemo(() => new THREE.Vector3(0, 0, 0), []);
   const swimDirVec = useRef(new THREE.Vector3());
   const blendedDirVec = useRef(new THREE.Vector3());
+  const cursorWorldVec = useRef(new THREE.Vector3());
+  const rayDirVec = useRef(new THREE.Vector3());
+  const camFwdVec = useRef(new THREE.Vector3());
+  const toTargetVec = useRef(new THREE.Vector3());
+  const desiredVelVec = useRef(new THREE.Vector3());
+  const steerAccelVec = useRef(new THREE.Vector3());
+  const velDirVec = useRef(new THREE.Vector3());
   const swimSpeedSmooth = useRef(1.0);
+  const cursorWeightSmooth = useRef(0.0);
   const flipAngleRef = useRef(0);
-  const nextFlipTimeRef = useRef(5.2);
+  const nextFlipTimeRef = useRef(6.0);
   const activeFlipProgressRef = useRef(-1);
   const prevScrollProgRef = useRef(0);
 
@@ -312,14 +321,14 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
 
     const scrollProg = scrollRef.current ? scrollRef.current.progress : 0;
     const scrollVel = scrollRef.current ? Math.abs(scrollRef.current.velocity) : 0;
-    const pointer = pointerRef.current || { x: 0, y: 0 };
+    const pointer = pointerRef.current || { x: 0, y: 0, active: false, lastMoveMs: 0 };
 
     // 1. Sample pond path at scroll progress
     const p = Math.max(0, Math.min(1, scrollProg));
     GUPPY_CURVE.getPointAt(p, tgtPos.current);
     GUPPY_CURVE.getTangentAt(p, tangent.current).normalize();
 
-    // Clean framing: full fish + billowing halfmoon veil visible inside viewport
+    // Responsive initial Hero staging (desktop right sunlit water, mobile upper sunlit water)
     const heroZoneFade = Math.max(0, 1 - p / 0.14);
     if (isMobile) {
       tgtPos.current.x = tgtPos.current.x * 0.18 + heroZoneFade * 0.05;
@@ -330,25 +339,25 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
       tgtPos.current.y += heroZoneFade * 0.05;
     }
 
-    // 2. Smooth entrance glide + wide, engaging figure-8 swim + periodic graceful underwater flips
-    const entryMix = prefersReducedMotion ? 1.0 : Math.min(1.0, t / 2.2);
+    // 2. Graceful initial entry + natural idle hover / figure-8 patrol
+    const entryMix = prefersReducedMotion ? 1.0 : Math.min(1.0, t / 2.0);
     const entryEase = 1 - Math.pow(1 - entryMix, 3);
-    const startOffsetX = (1 - entryEase) * 3.4;
+    const startOffsetX = (1 - entryEase) * 3.2;
     const startOffsetY = (1 - entryEase) * -0.25;
 
-    // Trigger graceful 360-degree silk barrel flip periodically OR on active section scroll transitions
+    // Trigger occasional graceful underwater barrel flip when hovering serenely or scrolling fast
     const scrollDelta = Math.abs(p - prevScrollProgRef.current);
     prevScrollProgRef.current = p;
 
     if (!prefersReducedMotion && activeFlipProgressRef.current < 0) {
-      if (t > nextFlipTimeRef.current || (scrollVel > 0.45 && scrollDelta > 0.008)) {
+      if (t > nextFlipTimeRef.current || (scrollVel > 0.55 && scrollDelta > 0.012)) {
         activeFlipProgressRef.current = 0;
-        nextFlipTimeRef.current = t + 7.2 + Math.random() * 2.5;
+        nextFlipTimeRef.current = t + 8.5 + Math.random() * 3.0;
       }
     }
 
     if (activeFlipProgressRef.current >= 0) {
-      activeFlipProgressRef.current += clampedDelta * 0.62; // ~1.6s smooth silk flip
+      activeFlipProgressRef.current += clampedDelta * 0.62;
       if (activeFlipProgressRef.current >= 1) {
         activeFlipProgressRef.current = -1;
         flipAngleRef.current = 0;
@@ -361,102 +370,169 @@ export default function OrangeGuppy({ scrollRef, pointerRef, prefersReducedMotio
       flipAngleRef.current = 0;
     }
 
-    let loopDx = 0;
-    let loopDy = 0;
-    let loopDz = 0;
-
     if (!prefersReducedMotion) {
-      const patrolFreq = 0.62;
-      const radiusX = isMobile ? 0.55 : 0.85;
-      const radiusY = isMobile ? 0.22 : 0.34;
-      const radiusZ = 0.62;
+      const patrolFreq = 0.58;
+      const radiusX = isMobile ? 0.35 : 0.55;
+      const radiusY = isMobile ? 0.16 : 0.24;
+      const radiusZ = 0.42;
 
-      // Extra corkscrew arc lift during flips
       const flipArcLift =
         activeFlipProgressRef.current >= 0
-          ? Math.sin(activeFlipProgressRef.current * Math.PI) * 0.38
+          ? Math.sin(activeFlipProgressRef.current * Math.PI) * 0.32
           : 0;
 
-      loopDx = Math.sin(t * patrolFreq) * radiusX + pointer.x * (isMobile ? 0.14 : 0.30);
-      loopDy = Math.sin(t * patrolFreq * 2.0) * radiusY + flipArcLift + pointer.y * (isMobile ? 0.10 : 0.22);
-      loopDz = Math.cos(t * patrolFreq) * radiusZ;
-
-      tgtPos.current.x += startOffsetX + loopDx;
-      tgtPos.current.y += startOffsetY + loopDy;
-      tgtPos.current.z += loopDz;
+      tgtPos.current.x += startOffsetX + Math.sin(t * patrolFreq) * radiusX;
+      tgtPos.current.y += startOffsetY + Math.sin(t * patrolFreq * 2.0) * radiusY + flipArcLift;
+      tgtPos.current.z += Math.cos(t * patrolFreq) * radiusZ;
     }
 
-    // Smooth positional glide
-    const posLerp = prefersReducedMotion ? 0.18 : Math.min(clampedDelta * 3.0, 0.16);
-    curPos.current.lerp(tgtPos.current, posLerp);
+    // 3. Unproject mouse/touch cursor into 3D pond world space & blend cursor swim target
+    const timeSinceMoveSec = (performance.now() - (pointer.lastMoveMs || 0)) / 1000;
+    // Stay engaged cleanly while hovering, and gently yield back to pond path during active scrolling or prolonged idle
+    const cursorEngaged =
+      !prefersReducedMotion &&
+      pointer.active &&
+      scrollVel < 0.25 &&
+      timeSinceMoveSec < 7.5;
+
+    const targetCursorWeight = cursorEngaged ? 1.0 : 0.0;
+    cursorWeightSmooth.current = THREE.MathUtils.lerp(
+      cursorWeightSmooth.current,
+      targetCursorWeight,
+      cursorEngaged ? 0.08 : 0.035
+    );
+
+    if (cursorWeightSmooth.current > 0.01) {
+      // Unproject NDC (pointer.x, pointer.y) ray and intersect plane ~6 units ahead of camera
+      cursorWorldVec.current.set(pointer.x, pointer.y, 0.5).unproject(camera);
+      rayDirVec.current.subVectors(cursorWorldVec.current, camera.position).normalize();
+      camera.getWorldDirection(camFwdVec.current);
+
+      const desiredDepth = isMobile ? 6.8 : 5.8;
+      const denom = Math.max(0.25, rayDirVec.current.dot(camFwdVec.current));
+      const rayDist = desiredDepth / denom;
+
+      cursorWorldVec.current.copy(camera.position).addScaledVector(rayDirVec.current, rayDist);
+
+      // Keep cursor swim point safely underwater (above seabed -3.8 and below surface +3.0)
+      cursorWorldVec.current.y = THREE.MathUtils.clamp(
+        cursorWorldVec.current.y,
+        tgtPos.current.y - 2.4,
+        Math.min(3.1, tgtPos.current.y + 2.4)
+      );
+
+      // Add subtle organic hover drift around stationary cursor so the fish feels alive!
+      cursorWorldVec.current.x += Math.sin(t * 0.72) * 0.24;
+      cursorWorldVec.current.y += Math.cos(t * 1.15) * 0.14;
+      cursorWorldVec.current.z += Math.sin(t * 0.52) * 0.22;
+
+      tgtPos.current.lerp(cursorWorldVec.current, cursorWeightSmooth.current);
+    }
+
+    // 4. 2nd-Order Biological Swimming Physics (Smooth Acceleration, Arrival Deceleration & Drag)
+    if (prefersReducedMotion) {
+      curPos.current.lerp(tgtPos.current, 0.16);
+      curVel.current.set(0, 0, 0);
+    } else {
+      toTargetVec.current.subVectors(tgtPos.current, curPos.current);
+      const dist = toTargetVec.current.length();
+      const maxSwimSpeed = (isMobile ? 3.8 : 4.8) + scrollVel * 3.0;
+      const slowRadius = 1.45; // Decelerates naturally as it reaches the cursor/target
+
+      const desiredSpeed =
+        dist > 0.04 ? maxSwimSpeed * Math.min(1.0, dist / slowRadius) : 0;
+
+      if (dist > 0.0001) {
+        desiredVelVec.current
+          .copy(toTargetVec.current)
+          .divideScalar(dist)
+          .multiplyScalar(desiredSpeed);
+      } else {
+        desiredVelVec.current.set(0, 0, 0);
+      }
+
+      // Smooth acceleration + hydrodynamic steering drag
+      steerAccelVec.current.subVectors(desiredVelVec.current, curVel.current).multiplyScalar(3.4);
+      curVel.current.addScaledVector(steerAccelVec.current, clampedDelta);
+
+      const speedNow = curVel.current.length();
+      if (speedNow > maxSwimSpeed) {
+        curVel.current.multiplyScalar(maxSwimSpeed / speedNow);
+      }
+
+      curPos.current.addScaledVector(curVel.current, clampedDelta);
+    }
+
     rootRef.current.position.copy(curPos.current);
     fishWorldPosRef.current.copy(curPos.current);
 
-    // 3. Natural swimming heading: blends active figure-8 velocity with spline tangent on scroll
-    const velX = Math.cos(t * 0.62) * 0.85 * 0.62;
-    const velY = Math.cos(t * 1.24) * 0.34 * 1.24;
-    const velZ = -Math.sin(t * 0.62) * 0.62 * 0.62;
+    // 5. Realistic Head Orientation: Turn head smoothly toward velocity vector when swimming,
+    // or rest into a graceful three-quarter pose when hovering near a stationary cursor!
+    const currentSpeed = curVel.current.length();
+    const velX = Math.cos(t * 0.58) * 0.32;
+    const velY = Math.cos(t * 1.16) * 0.16;
+    const velZ = -Math.sin(t * 0.58) * 0.24;
 
     swimDirVec.current
-      .set(-0.62 + velX * 1.45, velY * 0.9, -0.38 + velZ * 1.45)
+      .set(-0.68 + velX, velY * 0.8, -0.45 + velZ)
       .normalize();
 
-    const scrollBias = Math.min(1, p / 0.10 + scrollVel * 0.72);
-    const blendedDir = blendedDirVec.current
-      .copy(swimDirVec.current)
-      .lerp(tangent.current, scrollBias)
-      .normalize();
+    const scrollBias = Math.min(1, p / 0.10 + scrollVel * 0.65);
+    blendedDirVec.current.copy(swimDirVec.current).lerp(tangent.current, scrollBias).normalize();
 
-    if (!prefersReducedMotion) {
-      blendedDir.x += pointer.x * 0.09;
-      blendedDir.y += pointer.y * 0.07;
-      blendedDir.normalize();
+    if (!prefersReducedMotion && currentSpeed > 0.18) {
+      velDirVec.current.copy(curVel.current).divideScalar(currentSpeed);
+      const speedHeadingBlend = THREE.MathUtils.clamp((currentSpeed - 0.18) / 1.1, 0, 1);
+      blendedDirVec.current.lerp(velDirVec.current, speedHeadingBlend).normalize();
     }
 
-    lookMat.current.lookAt(blendedDir, originVec, upVec);
+    lookMat.current.lookAt(blendedDirVec.current, originVec, upVec);
     tgtQuat.current.setFromRotationMatrix(lookMat.current);
 
-    const crossY = prevForward.current.x * blendedDir.z - prevForward.current.z * blendedDir.x;
-    prevForward.current.lerp(blendedDir, 0.15).normalize();
+    // Calculate turn rate -> drives realistic lateral body curve & turn banking
+    const crossY =
+      prevForward.current.x * blendedDirVec.current.z -
+      prevForward.current.z * blendedDirVec.current.x;
+    prevForward.current.lerp(blendedDirVec.current, 0.18).normalize();
 
-    const targetTurnBend = THREE.MathUtils.clamp(crossY * 7.2, -0.85, 0.85);
+    const targetTurnBend = THREE.MathUtils.clamp(crossY * 8.5, -0.95, 0.95);
     swimUniforms.uTurnBend.value = THREE.MathUtils.lerp(
       swimUniforms.uTurnBend.value,
       prefersReducedMotion ? 0 : targetTurnBend,
-      0.09
+      0.10
     );
 
     bankEuler.current.setFromQuaternion(tgtQuat.current, 'YXZ');
-    // Combine natural turn bank + smooth 360-degree underwater barrel flip
-    bankEuler.current.z += targetTurnBend * 0.30 + flipAngleRef.current;
-    // Slight graceful pitch nod during flips
+    bankEuler.current.z += targetTurnBend * 0.34 + flipAngleRef.current;
     if (activeFlipProgressRef.current >= 0) {
       bankEuler.current.x += Math.sin(activeFlipProgressRef.current * Math.PI * 2.0) * 0.24;
     }
     heroQuat.current.setFromEuler(bankEuler.current);
 
-    const rotLerp = prefersReducedMotion ? 0.15 : Math.min(clampedDelta * 3.2, 0.15);
+    const rotLerp = prefersReducedMotion ? 0.16 : Math.min(clampedDelta * 4.2, 0.20);
     curQuat.current.slerp(heroQuat.current, rotLerp);
     rootRef.current.quaternion.copy(curQuat.current);
 
-    // 4. Advance swim tail-beat phase (accelerates smoothly during page transitions)
-    const desiredRate = prefersReducedMotion ? 0 : 4.8 + Math.min(scrollVel * 10.5, 7.2);
-    swimSpeedSmooth.current = THREE.MathUtils.lerp(swimSpeedSmooth.current, desiredRate, 0.08);
+    // 6. Tail beat cadence scales dynamically with swim velocity & scroll momentum!
+    const desiredRate = prefersReducedMotion
+      ? 0
+      : 4.4 + Math.min(currentSpeed * 2.1 + scrollVel * 6.5, 8.5);
+    swimSpeedSmooth.current = THREE.MathUtils.lerp(swimSpeedSmooth.current, desiredRate, 0.10);
     swimUniforms.uSwimPhase.value += clampedDelta * swimSpeedSmooth.current;
     swimUniforms.uSwimAmp.value = THREE.MathUtils.lerp(
       swimUniforms.uSwimAmp.value,
-      prefersReducedMotion ? 0.15 : 0.96 + Math.min(scrollVel * 0.65, 0.5),
-      0.08
+      prefersReducedMotion ? 0.15 : 0.90 + Math.min(currentSpeed * 0.18 + scrollVel * 0.35, 0.58),
+      0.09
     );
 
-    // 5. Delicate pectoral fin feathering
+    // 7. Delicate pectoral fin feathering (faster while swimming/turning)
     if (!prefersReducedMotion && pecLRef.current && pecRRef.current) {
-      const pecWave = Math.sin(t * 6.2 + scrollVel * 2.5);
+      const pecWave = Math.sin(t * (5.6 + currentSpeed * 1.4));
       pecLRef.current.rotation.y = -0.24 + pecWave * 0.36;
-      pecLRef.current.rotation.z = -0.14 + Math.cos(t * 6.2) * 0.18;
+      pecLRef.current.rotation.z = -0.14 + Math.cos(t * 5.6) * 0.18;
 
       pecRRef.current.rotation.y = 0.24 - pecWave * 0.36;
-      pecRRef.current.rotation.z = 0.14 - Math.cos(t * 6.2) * 0.18;
+      pecRRef.current.rotation.z = 0.14 - Math.cos(t * 5.6) * 0.18;
     }
   });
 
