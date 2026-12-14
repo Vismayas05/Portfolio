@@ -1,35 +1,187 @@
-# Vismaya Orbit // Immersive Continuous 3D Developer Portfolio
+# Vismaya S —  Portfolio
 
-A handcrafted, scroll-driven continuous 3D cosmic portfolio for **Vismaya S** (Computer Science & Engineering Student, 3rd Year at Travancore Engineering College • Full Stack Development • AI Engineering).
+An immersive, interactive 3D portfolio showcasing my projects, technical skills, experience, and journey as a Computer Science and Engineering student.
 
-## Architectural Vision
-Unlike conventional websites with isolated 3D widgets dropped between text sections, **Vismaya Orbit** is built as **ONE coherent, persistent 3D cosmic universe**. As the visitor scrolls, the camera physically travels along a spline trajectory through space, seamlessly transforming the environment across 5 core sections.
+**Live Website:** https://portfolio-three-inky-37.vercel.app
 
-## Color Palette
-| Color | Hex | Role |
-| :--- | :--- | :--- |
-| **Warm Ivory** | `#F4EBDD` | Primary editorial typography & stellar accents |
-| **Espresso Brown** | `#34251F` / `#0D0807` | Deep warm cosmic space backdrop |
-| **Champagne Gold** | `#C4A477` | Planetary orbits, interactive paths & highlights |
-| **Muted Bronze** | `#9B7560` | Ecliptic trajectories & atmospheric rim glow |
+---
 
-## Structure (5 Core Sections)
-1. **HOME:** 3D cosmic introduction, name headline (*VISMAYA S*), professional identity, and explore interaction.
-2. **ABOUT:** Authentic personal introduction, 3rd-year CS education at Travancore Engineering College, and core technical interests.
-3. **PROJECTS:**
-   - **StockMate 2.0:** Full-stack inventory SaaS with working [Live Demo](https://stokemate-2-0.vercel.app) and [GitHub Repository](https://github.com/Vismayas05/stokemate-2.0).
-   - **Ordo:** Smart task planner respecting user autonomy with working [Live Demo](https://ordo-sooty.vercel.app) and [GitHub Repository](https://github.com/Vismayas05/Ordo).
-   - **AKO:** AI-powered study assistant (two-person college project, frontend engineering contribution).
-4. **BEYOND CODE:**
-   - **Technical Skills:** Meaningfully categorized without fake ratings (Languages, Frontend, Backend, Databases, AI/ML, Tools, Core CS).
-   - **Internship:** ICT Academy of Kerala (MERN Full Stack at Technopark, Grade A).
-   - **Learning Programs:** ReTechnox (AI/Data Science), Acmegrade (Machine Learning), Techmaghi (Python with IIT Hyderabad).
-   - **Leadership & Activities:** NSS Unit 704 (Rudhirasena Regional Coordinator), Mathrubhumi *Speak for India* (Block Winner & Zonal Qualifier), Elythra Student Coordinator, Hacktura Cyber Community.
-5. **CONTACT:** Direct links to verified [LinkedIn](https://linkedin.com/in/vismaya-s-493454331), [GitHub](https://github.com/Vismayas05), and electronic mail (`mayarajsand05@gmail.com`).
+## ✨ Overview
 
-## Running the Application
+This portfolio explores a distinctive 3D aquatic environment featuring clear blue water and an orange guppy fish.
+
+Built to move beyond conventional portfolio layouts, it combines immersive 3D visuals, smooth transitions, and minimal design to create an engaging browsing experience.
+
+### Design Highlights
+
+- Immersive 3D aquatic environment
+- Clear blue water-inspired visuals
+- Orange guppy fish as the central visual element
+- Smooth scrolling and transitions
+- Elegant typography and minimal layouts
+- Responsive user interface
+
+---
+
+## 👩‍💻 About Me
+
+I'm Vismaya S, a Computer Science and Engineering student at Travancore Engineering College.
+
+I'm interested in building practical software solutions through Full Stack Development and AI Engineering.
+
+My areas of interest include:
+
+- Full Stack Web Development
+- Artificial Intelligence and Machine Learning
+- Retrieval-Augmented Generation (RAG)
+- Backend Development
+- Database Systems
+
+
+---
+
+## 🚀 Featured Projects
+
+### StockMate 2.0
+
+A full-stack inventory management application designed to simplify inventory operations through an intuitive interface.
+
+- **Live Demo:** https://stokemate-2-0.vercel.app
+- **GitHub:** https://github.com/Vismayas05/stokemate-2.0
+
+### Ordo
+
+A smart task planner and activity management application focused on helping users organize tasks and manage their schedules.
+
+- **Live Demo:** https://ordo-sooty.vercel.app
+- **GitHub:** https://github.com/Vismayas05/Ordo
+
+### AKO
+
+An AI-powered study assistant that transforms learning materials into summaries, flashcards, quizzes, and AI-powered explanations.
+
+A collaborative college project where I contribute to frontend development.
+
+---
+
+## 🛠️ Technical Skills
+
+| Category | Technologies |
+|---|---|
+| Languages | C, Python, Java, JavaScript |
+| Frontend | HTML, CSS, JavaScript, React |
+| Backend | Node.js, Spring Boot |
+| Databases | MySQL, MongoDB, PostgreSQL |
+| AI / ML | Machine Learning, RAG, LangChain, LLM Applications |
+| Tools | Git, GitHub, VS Code, Postman |
+| Core CS | Data Structures, OOP, DBMS, Operating Systems |
+
+---
+
+## 🏅 Experience & Activities
+
+- **ICT Academy of Kerala** — MERN Full Stack Development Internship (Grade A).
+- **ReTechnox** — AI and Data Science Learning Program.
+- **Acmegrade** — Machine Learning Program.
+- **Techmaghi** — Data Science with Python Workshop.
+- **NSS Unit 704** — Rudhirasena Regional Coordinator.
+- **Mathrubhumi Speak for India** — Block Winner and Zonal Qualifier.
+- **Elythra** — Student Coordinator.
+- **Hacktura Cyber Kerala** — Community Activities.
+
+---
+
+## 📬 Contact
+
+I'm open to connecting with developers, collaborating on projects, and exploring opportunities in Full Stack Development and AI Engineering.
+
+- **LinkedIn:** https://linkedin.com/in/vismaya-s-493454331
+- **GitHub:** https://github.com/Vismayas05
+- **Email:** mayarajsand05@gmail.com
+
+---
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone git clone https://github.com/Vismayas05/Portfolio.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd portfolio
+```
+
+Install dependencies:
+
 ```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
-Open `http://localhost:3000` in your browser.
+
+Open the local URL displayed in your terminal.
+
+### Production Build
+
+```bash
+npm run build
+```
+
+---
+
+## 🔐 Environment Variables
+
+The contact form uses **Web3Forms** to deliver submitted messages to the configured email inbox.
+
+Create a `.env` file in the project root:
+
+```env
+VITE_WEB3FORMS_ACCESS_KEY=c199f09a-2b0f-4fd7-b8da-0d231399483e
+```
+
+Replace the placeholder with your Web3Forms access key.
+
+### Vercel Configuration
+
+For production deployment:
+
+1. Open your project in Vercel.
+2. Navigate to **Settings → Environment Variables**.
+3. Add `VITE_WEB3FORMS_ACCESS_KEY`.
+4. Enter your Web3Forms access key as its value.
+5. Select the Production environment.
+6. Save and redeploy the project.
+
+**Security Note:** Never commit your actual `.env` file or access key to GitHub.
+
+---
+
+## 🌐 Deployment
+
+The portfolio is deployed on **Vercel**.
+
+**Live URL:** https://portfolio-three-inky-37.vercel.app
+
+---
+
+<p align="center">
+  Designed & Developed by <strong>Vismaya S</strong>
+  <br/>
+  Building experiences through code, creativity, and curiosity.
+</p>

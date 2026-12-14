@@ -72,7 +72,7 @@ export default function HeroSection({ onExplore }) {
       <div className="relative z-10 w-full max-w-7xl mx-auto flex items-center justify-between border-b border-aqua/15 pb-4">
         <div className="inline-flex items-center space-x-2.5 text-[11px] font-mono tracking-widest text-aqua-crystal/90 uppercase">
           <span className="w-2 h-2 rounded-full bg-guppy animate-pulse" />
-          <span>01 // SURFACE WATER</span>
+          
         </div>
         <div className="hidden sm:block text-xs font-mono text-silver-muted tracking-wider">
           {personalProfile.coordinates}
@@ -83,7 +83,7 @@ export default function HeroSection({ onExplore }) {
       <div className="hero-content relative z-10 w-full max-w-7xl mx-auto mt-auto mb-8 md:my-auto py-8 md:py-12">
         <div className="max-w-xl lg:max-w-2xl">
           <div className="hero-eyebrow text-xs font-mono tracking-widest text-turquoise-glow uppercase mb-4">
-            PORTFOLIO // 2026
+            
           </div>
 
           <h1
