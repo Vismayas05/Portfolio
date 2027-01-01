@@ -452,7 +452,7 @@ export const achievementsAndLeadership = [
     ],
 
     details:
-      "Secured first place at the block level and advanced to the zonal round in the state-wide collegiate debate competition.",
+      "Selected as the Block-Level Winner and subsequently participated in the Zonal Round of the state-wide collegiate debate competition.",
   },
 
   {
@@ -465,7 +465,7 @@ export const achievementsAndLeadership = [
     ],
 
     details:
-      "Participated in NSS volunteering and community initiatives, including blood donation awareness, social service activities, and regional coordination through Rudhirasena.",
+      "Actively participated in NSS volunteering and community initiatives, including blood donation awareness and social service activities. Served as the Rudhirasena Regional Coordinator for the Kollam–Pathanamthitta region, coordinating regional-level activities and initiatives.",
   },
 
   {
