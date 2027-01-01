@@ -27,7 +27,7 @@ export default function PondLoader({ onLoaded }) {
     // Safety ceiling so visitors are never trapped on a blank/loading screen
     const safetyTimer = setTimeout(() => {
       if (mounted) setForceReady(true);
-    }, 3200);
+    }, 2300);
 
     return () => {
       mounted = false;
