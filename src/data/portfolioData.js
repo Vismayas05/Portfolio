@@ -121,9 +121,7 @@ export const technicalSkills = {
       "Google Gemini API",
       "FastAPI",
       "LLM Applications",
-      "Cybersecurity",
-      "Cloud Security",
-      "DevSecOps",
+      ,
     ],
   },
 
