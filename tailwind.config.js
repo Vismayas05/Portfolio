@@ -7,47 +7,44 @@ export default {
   theme: {
     extend: {
       colors: {
-        sapphire: {
-          abyss: '#031022',
-          void: '#051730',
-          deep: '#072242',
-          base: '#0A2B52',
-          surface: '#0E3663',
-          card: '#092446',
-          border: '#1D4D7C',
+        pond: {
+          abyss: '#04140E',
+          void: '#061C14',
+          deep: '#08261B',
+          forest: '#0C3526',
+          emerald: '#124835',
+          moss: '#1A5C44',
+          sage: '#5E8C76',
+          border: '#1E4D3B',
         },
-        aqua: {
-          DEFAULT: '#38BDF8',
-          crystal: '#7CE8FF',
-          shimmer: '#B5F3FF',
-          deep: '#0EA5E9',
+        gold: {
+          DEFAULT: '#D4A853',
+          light: '#E7C882',
+          muted: '#A6833F',
+          warm: '#DF9B4A',
         },
-        turquoise: {
-          DEFAULT: '#2DD4BF',
-          deep: '#14B8A6',
-          glow: '#5EEAD4',
-        },
-        guppy: {
-          DEFAULT: '#FF6B1A',
-          light: '#FF9248',
-          amber: '#FFB878',
-          deep: '#E04E08',
+        koi: {
+          DEFAULT: '#D95B26',
+          light: '#EE7A44',
+          amber: '#E89B54',
+          deep: '#A83F16',
         },
         softwhite: {
-          DEFAULT: '#F4F8FC',
+          DEFAULT: '#F2F5F3',
           pure: '#FFFFFF',
-          dim: '#DFECF8',
-          muted: '#9FB8D1',
-          subtle: '#6A88A6',
+          dim: '#D6E2DC',
+          muted: '#9AB3A7',
+          subtle: '#6A8578',
         },
-        silver: {
-          DEFAULT: '#C4D4E4',
-          light: '#E3EDF7',
-          muted: '#8FA8C2',
-          dark: '#3D5B78',
+        sage: {
+          DEFAULT: '#B9CCC2',
+          light: '#DFECE5',
+          muted: '#89A396',
+          dark: '#3B594B',
         },
       },
       fontFamily: {
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         sans: ['"Manrope"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },

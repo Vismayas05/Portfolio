@@ -1,71 +1,40 @@
 import * as THREE from 'three';
 
 /**
- * Shared 3D underwater pond journey curves.
- * Synchronizes the camera and the orange veil fish across all 6 portfolio sections
- * so the fish visibly weaves and passes smoothly through each section's clear water:
- *   0.00 — Hero (Bright sunlit crystal-clear aqua)
- *   0.20 — About Me (Open turquoise-sapphire clearing)
- *   0.40 — Skills (Calm mid-water sapphire currents)
- *   0.60 — Projects (Deep sapphire basin)
- *   0.80 — Experience & Education (Mid-water ascent)
- *   1.00 — Contact (Bright sunlit water surface finale)
+ * Shared 3D Living Koi Pond curves.
+ * Camera looks downward into the emerald pond (~48-55 deg pitch) and glides
+ * smoothly across different clearings of the pond as the user scrolls through
+ * the 6 portfolio sections:
+ *   0.00 — Home (Sunlit lily-pad clearing)
+ *   0.20 — About Me (Lotus blossom alcove)
+ *   0.40 — Skills (Emerald caustic drift)
+ *   0.60 — Projects (Deep forest pool)
+ *   0.80 — Experience (Swaying pondweed & river stones)
+ *   1.00 — Contact (Golden-lit tranquil pond edge)
  */
-
-export const GUPPY_CURVE = new THREE.CatmullRomCurve3(
-  [
-    // 0.00 Hero: Right sunlit clear water
-    new THREE.Vector3(1.65, 0.35, 2.35),
-    // Transition Hero -> About: sweeps dramatically across center-left
-    new THREE.Vector3(-1.35, 0.85, -5.8),
-    // 0.20 About Me: glides cleanly in upper-center open water clearing
-    new THREE.Vector3(0.25, 1.35, -15.2),
-    // Transition About -> Skills: sweeps across to right
-    new THREE.Vector3(2.05, -0.15, -25.0),
-    // 0.40 Skills: passes diagonally across mid-water
-    new THREE.Vector3(-1.65, -0.45, -34.8),
-    // Transition Skills -> Projects: dives smoothly across center
-    new THREE.Vector3(1.75, -1.25, -45.0),
-    // 0.60 Projects: passes across deep sapphire basin clearing
-    new THREE.Vector3(-1.25, -1.35, -55.0),
-    // Transition Projects -> Experience: ascends diagonally right
-    new THREE.Vector3(1.95, -0.55, -64.5),
-    // 0.80 Experience & Education: glides across upper mid-water
-    new THREE.Vector3(-1.15, 0.35, -73.8),
-    // Transition Experience -> Contact: rises toward sunlit surface
-    new THREE.Vector3(1.45, 1.15, -82.5),
-    // 1.00 Contact: graceful glide near bright sunlit water surface
-    new THREE.Vector3(0.75, 1.75, -90.2),
-  ],
-  false,
-  'catmullrom',
-  0.5
-);
 
 export const CAMERA_CURVE = new THREE.CatmullRomCurve3(
   [
-    // 0.00 Hero
-    new THREE.Vector3(0.0, 0.65, 8.2),
-    // Mid Hero -> About
-    new THREE.Vector3(-0.20, 0.45, -0.5),
-    // 0.20 About
-    new THREE.Vector3(0.05, 0.35, -9.8),
-    // Mid About -> Skills
-    new THREE.Vector3(0.25, -0.25, -19.8),
+    // 0.00 Home
+    new THREE.Vector3(0.0, 6.7, 5.2),
+    // Transition Home -> About
+    new THREE.Vector3(-0.35, 6.5, -4.5),
+    // 0.20 About Me
+    new THREE.Vector3(0.25, 6.4, -14.0),
+    // Transition About -> Skills
+    new THREE.Vector3(0.55, 6.8, -23.5),
     // 0.40 Skills
-    new THREE.Vector3(-0.20, -0.60, -29.2),
-    // Mid Skills -> Projects
-    new THREE.Vector3(0.20, -1.20, -39.2),
+    new THREE.Vector3(-0.25, 7.1, -33.0),
+    // Transition Skills -> Projects
+    new THREE.Vector3(0.30, 7.3, -42.5),
     // 0.60 Projects
-    new THREE.Vector3(-0.15, -1.55, -49.2),
-    // Mid Projects -> Experience
-    new THREE.Vector3(0.20, -0.95, -58.8),
+    new THREE.Vector3(-0.20, 7.0, -52.0),
+    // Transition Projects -> Experience
+    new THREE.Vector3(0.35, 6.7, -61.5),
     // 0.80 Experience
-    new THREE.Vector3(-0.15, -0.20, -68.2),
-    // Mid Experience -> Contact
-    new THREE.Vector3(0.15, 0.50, -77.0),
+    new THREE.Vector3(-0.15, 6.5, -71.0),
     // 1.00 Contact
-    new THREE.Vector3(0.0, 0.90, -84.2),
+    new THREE.Vector3(0.0, 6.6, -80.0),
   ],
   false,
   'catmullrom',
@@ -74,17 +43,16 @@ export const CAMERA_CURVE = new THREE.CatmullRomCurve3(
 
 export const CAMERA_LOOK_CURVE = new THREE.CatmullRomCurve3(
   [
-    new THREE.Vector3(0.35, 0.35, -1.0),
-    new THREE.Vector3(-0.35, 0.45, -10.5),
-    new THREE.Vector3(0.10, 0.65, -19.5),
-    new THREE.Vector3(0.45, -0.45, -30.0),
-    new THREE.Vector3(-0.35, -0.75, -40.0),
-    new THREE.Vector3(0.35, -1.45, -50.5),
-    new THREE.Vector3(-0.30, -1.65, -60.0),
-    new THREE.Vector3(0.35, -0.75, -69.5),
-    new THREE.Vector3(-0.25, 0.15, -78.5),
-    new THREE.Vector3(0.30, 0.95, -86.5),
-    new THREE.Vector3(0.25, 1.85, -94.0),
+    new THREE.Vector3(0.15, -0.5, -1.6),
+    new THREE.Vector3(-0.20, -0.5, -11.3),
+    new THREE.Vector3(0.15, -0.6, -20.8),
+    new THREE.Vector3(0.35, -0.7, -30.5),
+    new THREE.Vector3(-0.15, -0.8, -40.0),
+    new THREE.Vector3(0.20, -0.9, -49.5),
+    new THREE.Vector3(-0.10, -0.8, -59.0),
+    new THREE.Vector3(0.20, -0.6, -68.5),
+    new THREE.Vector3(-0.10, -0.5, -78.0),
+    new THREE.Vector3(0.05, -0.4, -87.0),
   ],
   false,
   'catmullrom',
@@ -92,14 +60,35 @@ export const CAMERA_LOOK_CURVE = new THREE.CatmullRomCurve3(
 );
 
 /**
- * Depth palette keyframes interpolated by scroll progress [0..1]
+ * Primary hero koi curve weaving visibly across every section's pond clearing
+ */
+export const KOI_PRIMARY_CURVE = new THREE.CatmullRomCurve3(
+  [
+    new THREE.Vector3(1.15, -0.95, -0.5),
+    new THREE.Vector3(-1.35, -1.05, -8.8),
+    new THREE.Vector3(1.25, -0.90, -18.5),
+    new THREE.Vector3(-1.45, -1.15, -28.0),
+    new THREE.Vector3(1.30, -1.25, -37.8),
+    new THREE.Vector3(-1.20, -1.30, -47.5),
+    new THREE.Vector3(1.35, -1.15, -57.0),
+    new THREE.Vector3(-1.25, -1.00, -66.8),
+    new THREE.Vector3(1.10, -0.92, -76.5),
+    new THREE.Vector3(0.45, -0.88, -85.8),
+  ],
+  false,
+  'catmullrom',
+  0.5
+);
+
+/**
+ * Depth atmosphere keyframes interpolated by scroll progress [0..1]
  */
 export const POND_DEPTH_COLORS = [
-  { t: 0.0, bg: new THREE.Color('#09325A'), fog: new THREE.Color('#0B3D6B'), sun: 1.50 },
-  { t: 0.25, bg: new THREE.Color('#072B50'), fog: new THREE.Color('#093561'), sun: 1.25 },
-  { t: 0.55, bg: new THREE.Color('#051E3D'), fog: new THREE.Color('#07264A'), sun: 0.92 },
-  { t: 0.80, bg: new THREE.Color('#082C52'), fog: new THREE.Color('#0A3663'), sun: 1.22 },
-  { t: 1.0, bg: new THREE.Color('#0C4170'), fog: new THREE.Color('#115085'), sun: 1.68 },
+  { t: 0.0, bg: new THREE.Color('#061E16'), fog: new THREE.Color('#07231A'), sun: 1.25 },
+  { t: 0.25, bg: new THREE.Color('#051A13'), fog: new THREE.Color('#062017'), sun: 1.15 },
+  { t: 0.55, bg: new THREE.Color('#04150F'), fog: new THREE.Color('#051A13'), sun: 0.98 },
+  { t: 0.80, bg: new THREE.Color('#051B14'), fog: new THREE.Color('#062118'), sun: 1.12 },
+  { t: 1.0, bg: new THREE.Color('#072219'), fog: new THREE.Color('#08271D'), sun: 1.28 },
 ];
 
 export function sampleDepthAtmosphere(progress, outBg, outFog) {
@@ -119,4 +108,13 @@ export function sampleDepthAtmosphere(progress, outBg, outFog) {
   outBg.copy(last.bg);
   outFog.copy(last.fog);
   return last.sun;
+}
+
+/**
+ * Shared JS wave height helper so floating lily pads bob in sync with water swells.
+ */
+export function sampleWaterWaveHeight(worldX, worldZ, time, waveIntensity = 1.0) {
+  const w1 = Math.sin(worldX * 0.45 + time * 0.85) * Math.cos(worldZ * 0.38 + time * 0.65) * 0.022;
+  const w2 = Math.sin(worldX * 0.82 - worldZ * 0.64 + time * 1.15) * 0.011;
+  return (w1 + w2) * waveIntensity;
 }
