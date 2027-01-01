@@ -1,22 +1,23 @@
-# Vismaya S —  Portfolio
+
+# Vismaya S — Personal Portfolio
 
 An immersive, interactive 3D portfolio showcasing my projects, technical skills, experience, and journey as a Computer Science and Engineering student.
 
-**Live Website:** https://portfolio-three-inky-37.vercel.app
+**Live Portfolio:** [Visit Website](https://portfolio-three-inky-37.vercel.app)
 
 ---
 
 ## ✨ Overview
 
-This portfolio explores a distinctive 3D aquatic environment featuring clear blue water and an orange guppy fish.
+This portfolio brings together interactive 3D visuals and a minimal interface through an immersive aquatic environment.
 
-Built to move beyond conventional portfolio layouts, it combines immersive 3D visuals, smooth transitions, and minimal design to create an engaging browsing experience.
+Inspired by underwater landscapes, it features clear blue water, an animated orange guppy fish, and smooth transitions to create a distinctive browsing experience.
 
 ### Design Highlights
 
 - Immersive 3D aquatic environment
-- Clear blue water-inspired visuals
-- Orange guppy fish as the central visual element
+- Animated orange guppy fish
+- Interactive water-inspired visuals and effects
 - Smooth scrolling and transitions
 - Elegant typography and minimal layouts
 - Responsive user interface
@@ -25,18 +26,18 @@ Built to move beyond conventional portfolio layouts, it combines immersive 3D vi
 
 ## 👩‍💻 About Me
 
-I'm Vismaya S, a Computer Science and Engineering student at Travancore Engineering College.
+I'm **Vismaya S**, a Computer Science and Engineering student at Travancore Engineering College.
 
-I'm interested in building practical software solutions through Full Stack Development and AI Engineering.
+I'm interested in building practical software solutions through **Full Stack Development and AI Engineering**, with a focus on modern web applications and intelligent systems.
 
-My areas of interest include:
+### Areas of Interest
 
 - Full Stack Web Development
 - Artificial Intelligence and Machine Learning
 - Retrieval-Augmented Generation (RAG)
-- Backend Development
+- Backend Development and API Design
 - Database Systems
-
+- Cloud and Modern Software Technologies
 
 ---
 
@@ -44,23 +45,31 @@ My areas of interest include:
 
 ### StockMate 2.0
 
-A full-stack inventory management application designed to simplify inventory operations through an intuitive interface.
+A full-stack inventory management application designed to simplify inventory operations through an intuitive interface and streamlined workflows.
 
-- **Live Demo:** https://stokemate-2-0.vercel.app
-- **GitHub:** https://github.com/Vismayas05/stokemate-2.0
+- **Live Demo:** [StockMate 2.0](https://stokemate-2-0.vercel.app)
+- **GitHub:** [Source Code](https://github.com/Vismayas05/stokemate-2.0)
 
-### Ordo
-
-A smart task planner and activity management application focused on helping users organize tasks and manage their schedules.
-
-- **Live Demo:** https://ordo-sooty.vercel.app
-- **GitHub:** https://github.com/Vismayas05/Ordo
-
-### AKO
+### AKO — AI Study Companion
 
 An AI-powered study assistant that transforms learning materials into summaries, flashcards, quizzes, and AI-powered explanations.
 
 A collaborative college project where I contribute to frontend development.
+
+- **GitHub:** [Source Code](https://github.com/mebishp/Ako)
+
+### Ordo
+
+A task planning and activity management application designed to help users organize tasks and manage their daily schedules.
+
+- **Live Demo:** [Ordo](https://ordo-sooty.vercel.app)
+- **GitHub:** [Source Code](https://github.com/Vismayas05/Ordo)
+
+### Weather Dashboard
+
+A weather application that presents weather information through a simple interface using weather API integration.
+
+- **GitHub:** [Source Code](https://github.com/Vismayas05/Weather-dashboard)
 
 ---
 
@@ -68,40 +77,45 @@ A collaborative college project where I contribute to frontend development.
 
 | Category | Technologies |
 |---|---|
-| Languages | C, Python, Java, JavaScript |
-| Frontend | HTML, CSS, JavaScript, React |
-| Backend | Node.js, Spring Boot |
+| Programming Languages | C, Python, Java, JavaScript |
+| Frontend Development | HTML, CSS, React, Vite |
+| Backend Development | Node.js, Spring Boot, REST APIs |
 | Databases | MySQL, MongoDB, PostgreSQL |
-| AI / ML | Machine Learning, RAG, LangChain, LLM Applications |
-| Tools | Git, GitHub, VS Code, Postman |
-| Core CS | Data Structures, OOP, DBMS, Operating Systems |
+| AI & Machine Learning | Machine Learning, RAG, LangChain, LLM Applications |
+| Tools & Platforms | Git, GitHub, VS Code, Postman |
+| Core Computer Science | Data Structures, OOP, DBMS, Operating Systems |
 
 ---
 
-## 🏅 Experience & Activities
+## 💼 Experience & Learning
 
-- **ICT Academy of Kerala** — MERN Full Stack Development Internship (Grade A).
+- **ICT Academy of Kerala** — MERN Full Stack Development Internship, Grade A.
 - **ReTechnox** — AI and Data Science Learning Program.
 - **Acmegrade** — Machine Learning Program.
 - **Techmaghi** — Data Science with Python Workshop.
-- **NSS Unit 704** — Rudhirasena Regional Coordinator.
-- **Mathrubhumi Speak for India** — Block Winner and Zonal Qualifier.
-- **Elythra** — Student Coordinator.
-- **Hacktura Cyber Kerala** — Community Activities.
 
 ---
 
-## 📬 Contact
+## 🏅 Leadership & Activities
 
-I'm open to connecting with developers, collaborating on projects, and exploring opportunities in Full Stack Development and AI Engineering.
-
-- **LinkedIn:** https://linkedin.com/in/vismaya-s-493454331
-- **GitHub:** https://github.com/Vismayas05
-- **Email:** mayarajsand05@gmail.com
+- **NSS Unit 704:** Participated in volunteering and community initiatives, including blood donation awareness and social service activities. Served as Rudhirasena Regional Coordinator for the Kollam–Pathanamthitta region.
+- **Mathrubhumi Speak for India:** Selected as the Block-Level Winner and participated in the Zonal Round of the state-wide collegiate debate competition.
+- **Elythra:** Student Coordinator.
+- **Hacktura Cyber Kerala:** Participated in technical community activities and peer learning.
 
 ---
 
-## ⚙️ Getting Started
+## 📬 Connect With Me
+
+I'm interested in connecting with developers, collaborating on meaningful projects, and exploring opportunities in Full Stack Development and AI Engineering.
+
+- **LinkedIn:** [Vismaya S](https://linkedin.com/in/vismaya-s-493454331)
+- **GitHub:** [Vismayas05](https://github.com/Vismayas05)
+- **Email:** [mayarajsand05@gmail.com](mailto:mayarajsand05@gmail.com)
+
+---
+
+## ⚙️ Run Locally
 
 ### Prerequisites
 
@@ -114,13 +128,13 @@ I'm open to connecting with developers, collaborating on projects, and exploring
 Clone the repository:
 
 ```bash
-git clone git clone https://github.com/Vismayas05/Portfolio.git
+git clone https://github.com/Vismayas05/Portfolio.git
 ```
 
 Navigate to the project directory:
 
 ```bash
-cd portfolio
+cd Portfolio
 ```
 
 Install dependencies:
@@ -145,26 +159,24 @@ npm run build
 
 ---
 
-## 🔐 Environment Variables
+## 🔐 Environment Configuration
 
-The contact form uses **Web3Forms** to deliver submitted messages to the configured email inbox.
+The contact form uses **Web3Forms** for message delivery.
 
 Create a `.env` file in the project root:
 
 ```env
-VITE_WEB3FORMS_ACCESS_KEY=c199f09a-2b0f-4fd7-b8da-0d231399483e
+VITE_WEB3FORMS_ACCESS_KEY=YOUR_WEB3FORMS_ACCESS_KEY
 ```
 
 Replace the placeholder with your Web3Forms access key.
 
 ### Vercel Configuration
 
-For production deployment:
-
 1. Open your project in Vercel.
 2. Navigate to **Settings → Environment Variables**.
 3. Add `VITE_WEB3FORMS_ACCESS_KEY`.
-4. Enter your Web3Forms access key as its value.
+4. Enter your Web3Forms access key.
 5. Select the Production environment.
 6. Save and redeploy the project.
 
@@ -174,14 +186,14 @@ For production deployment:
 
 ## 🌐 Deployment
 
-The portfolio is deployed on **Vercel**.
+The portfolio is deployed using **Vercel**.
 
-**Live URL:** https://portfolio-three-inky-37.vercel.app
+**Live Website:** https://portfolio-three-inky-37.vercel.app
 
 ---
 
 <p align="center">
-  Designed & Developed by <strong>Vismaya S</strong>
+  <strong>Designed & Developed by Vismaya S</strong>
   <br/>
   Building experiences through code, creativity, and curiosity.
 </p>
