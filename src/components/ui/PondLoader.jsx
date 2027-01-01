@@ -1,188 +1,137 @@
 import React, { useEffect, useState } from 'react';
-import { useGLTF } from '@react-three/drei';
+import { useGLTF, useProgress } from '@react-three/drei';
+import { KOI_MODEL_URL } from '../canvas/KoiFishSchool';
 
 export default function PondLoader({ onLoaded }) {
+  const { active, progress, errors } = useProgress();
   const [fading, setFading] = useState(false);
+  const [fontsReady, setFontsReady] = useState(false);
+  const [forceReady, setForceReady] = useState(false);
 
   useEffect(() => {
-    let active = true;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    useGLTF.preload(KOI_MODEL_URL);
 
-    useGLTF.preload('/models/orange-guppy.glb');
-
-    // Allow visitors to briefly appreciate the circular swimming pond preloader (~1.45s)
-    const minDelay = prefersReduced ? 150 : 1450;
-    const start = performance.now();
-
-    const finish = () => {
-      if (!active) return;
-      const elapsed = performance.now() - start;
-      const remaining = Math.max(0, minDelay - elapsed);
-      setTimeout(() => {
-        if (!active) return;
-        setFading(true);
-        setTimeout(() => {
-          if (active && onLoaded) onLoaded();
-        }, 520);
-      }, remaining);
-    };
-
+    let mounted = true;
     if (document.fonts?.ready) {
-      document.fonts.ready.then(finish).catch(finish);
+      document.fonts.ready
+        .then(() => {
+          if (mounted) setFontsReady(true);
+        })
+        .catch(() => {
+          if (mounted) setFontsReady(true);
+        });
     } else {
-      finish();
+      setFontsReady(true);
     }
 
-    const fallbackTimer = setTimeout(finish, 2600);
+    // Safety ceiling so visitors are never trapped on a blank/loading screen
+    const safetyTimer = setTimeout(() => {
+      if (mounted) setForceReady(true);
+    }, 3200);
 
     return () => {
-      active = false;
-      clearTimeout(fallbackTimer);
+      mounted = false;
+      clearTimeout(safetyTimer);
     };
-  }, [onLoaded]);
+  }, []);
+
+  useEffect(() => {
+    const assetsReady = (!active && progress >= 100) || (errors && errors.length > 0);
+    if ((assetsReady && fontsReady) || forceReady) {
+      const fadeTimer = setTimeout(() => {
+        setFading(true);
+        const doneTimer = setTimeout(() => {
+          if (onLoaded) onLoaded();
+        }, 420);
+        return () => clearTimeout(doneTimer);
+      }, 160);
+      return () => clearTimeout(fadeTimer);
+    }
+  }, [active, progress, errors, fontsReady, forceReady, onLoaded]);
+
+  const displayProgress = forceReady ? 100 : Math.min(100, Math.round(progress));
 
   return (
     <div
       role="status"
       aria-live="polite"
-      aria-label="Loading 3D Blue Pond portfolio"
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-[#07264A] via-[#051B36] to-[#031022] text-softwhite transition-opacity duration-500 select-none ${
+      aria-label="Loading 3D Koi Pond portfolio"
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-[#072118] via-[#051811] to-[#030F0A] text-softwhite transition-opacity duration-500 select-none ${
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
       <style>{`
-        @keyframes swimOrbit {
-          from { transform: rotate(0deg); }
-          to   { transform: rotate(-360deg); }
+        @keyframes pondRippleExpand {
+          0%   { transform: scale(0.7); opacity: 0.55; }
+          100% { transform: scale(1.35); opacity: 0; }
         }
-        @keyframes tailFlutter {
-          0%, 100% { transform: rotate(-7deg) scaleY(1); }
-          50%      { transform: rotate(8deg) scaleY(0.94); }
+        .loader-ripple-1 {
+          animation: pondRippleExpand 2.4s ease-out infinite;
+          transform-origin: center;
         }
-        @keyframes rippleExpand {
-          0%   { transform: scale(0.75); opacity: 0.55; }
-          100% { transform: scale(1.25); opacity: 0; }
-        }
-        .pond-loader-orbit {
-          animation: swimOrbit 2.6s linear infinite;
-          transform-origin: 100px 100px;
-        }
-        .pond-loader-tail {
-          animation: tailFlutter 0.55s ease-in-out infinite;
-          transform-origin: 105px 30px;
-        }
-        .pond-loader-ripple {
-          animation: rippleExpand 2.2s ease-out infinite;
-          transform-origin: 100px 100px;
+        .loader-ripple-2 {
+          animation: pondRippleExpand 2.4s ease-out 1.1s infinite;
+          transform-origin: center;
         }
         @media (prefers-reduced-motion: reduce) {
-          .pond-loader-orbit, .pond-loader-tail, .pond-loader-ripple {
-            animation: none;
-          }
+          .loader-ripple-1, .loader-ripple-2 { animation: none; }
         }
       `}</style>
 
-      <div className="relative flex flex-col items-center space-y-6">
-        {/* Circular Pond Water Orbit with Swimming Orange Halfmoon Fish */}
-        <svg
-          width="200"
-          height="200"
-          viewBox="0 0 200 200"
-          className="overflow-visible drop-shadow-[0_0_24px_rgba(56,189,248,0.22)]"
-        >
-          <defs>
-            <linearGradient id="fishBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#FFA947" />
-              <stop offset="55%" stopColor="#FF6B1A" />
-              <stop offset="100%" stopColor="#C44406" />
-            </linearGradient>
-            <linearGradient id="veilGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-              <stop offset="0%" stopColor="#C43800" stopOpacity="0.95" />
-              <stop offset="65%" stopColor="#FF791A" stopOpacity="0.90" />
-              <stop offset="100%" stopColor="#FFE2A8" stopOpacity="0.82" />
-            </linearGradient>
-            <linearGradient id="trackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#7CE8FF" stopOpacity="0.55" />
-              <stop offset="50%" stopColor="#38BDF8" stopOpacity="0.15" />
-              <stop offset="100%" stopColor="#FF8F47" stopOpacity="0.45" />
-            </linearGradient>
-          </defs>
+      <div className="relative flex flex-col items-center space-y-6 px-6 text-center">
+        <div className="relative w-28 h-28 flex items-center justify-center">
+          <svg
+            width="112"
+            height="112"
+            viewBox="0 0 112 112"
+            className="overflow-visible"
+            aria-hidden="true"
+          >
+            <circle
+              cx="56"
+              cy="56"
+              r="36"
+              fill="none"
+              stroke="#D4A853"
+              strokeOpacity="0.45"
+              strokeWidth="1"
+              className="loader-ripple-1"
+            />
+            <circle
+              cx="56"
+              cy="56"
+              r="36"
+              fill="none"
+              stroke="#5E8C76"
+              strokeOpacity="0.4"
+              strokeWidth="1"
+              className="loader-ripple-2"
+            />
+            <circle
+              cx="56"
+              cy="56"
+              r="28"
+              fill="rgba(8, 38, 27, 0.7)"
+              stroke="rgba(212, 168, 83, 0.35)"
+              strokeWidth="1"
+            />
+          </svg>
+          <span className="absolute font-serif italic text-xl text-gold-light tracking-wide">
+            VS
+          </span>
+        </div>
 
-          {/* Expanding subtle water ripple */}
-          <circle
-            cx="100"
-            cy="100"
-            r="68"
-            fill="none"
-            stroke="#5CE1FF"
-            strokeWidth="1"
-            className="pond-loader-ripple"
-          />
-
-          {/* Calm inner circular pond guide */}
-          <circle
-            cx="100"
-            cy="100"
-            r="70"
-            fill="none"
-            stroke="url(#trackGrad)"
-            strokeWidth="1.5"
-            strokeDasharray="6 6"
-          />
-          <circle
-            cx="100"
-            cy="100"
-            r="46"
-            fill="none"
-            stroke="#38BDF8"
-            strokeOpacity="0.14"
-            strokeWidth="1"
-          />
-
-          {/* Orbiting Orange Halfmoon Fish swimming counter-clockwise around the circle */}
-          <g className="pond-loader-orbit">
-            {/* Curved along top tangent (nose pointing left at (74, 30), tail trailing right) */}
-            <g transform="translate(0, 0)">
-              {/* Wake water trail arc behind fish */}
-              <path
-                d="M 122 33 Q 146 43 160 66"
-                fill="none"
-                stroke="#7CE8FF"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeOpacity="0.45"
-              />
-
-              {/* Flowing Halfmoon Tail & Veils */}
-              <g className="pond-loader-tail">
-                <path
-                  d="M 104 30 C 118 14, 134 15, 138 25 C 141 31, 139 39, 132 45 C 122 49, 111 40, 104 30 Z"
-                  fill="url(#veilGrad)"
-                />
-                {/* Delicate fin ray accents */}
-                <path
-                  d="M 105 30 L 134 22 M 105 30 L 136 30 M 105 30 L 131 39"
-                  stroke="#FFE2A8"
-                  strokeWidth="0.6"
-                  strokeOpacity="0.6"
-                />
-              </g>
-
-              {/* Torso */}
-              <path
-                d="M 74 30 C 80 23, 94 24, 105 29 C 105 31, 94 36, 80 35 C 76 34, 74 32, 74 30 Z"
-                fill="url(#fishBodyGrad)"
-              />
-
-              {/* Eye glint */}
-              <circle cx="80" cy="29" r="1.4" fill="#050507" />
-              <circle cx="79.5" cy="28.6" r="0.45" fill="#FFFFFF" />
-            </g>
-          </g>
-        </svg>
-
-        <div className="text-[11px] font-mono tracking-widest text-aqua-crystal/90 uppercase">
-          ENTERING BLUE POND
+        <div className="space-y-2.5 w-52">
+          <div className="flex items-center justify-between text-[11px] font-mono tracking-widest text-sage-muted uppercase">
+            <span>Entering Pond</span>
+            <span className="text-gold-light">{displayProgress}%</span>
+          </div>
+          <div className="w-full h-[1.5px] bg-pond-forest/70 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-pond-sage via-gold to-gold-light transition-all duration-300"
+              style={{ width: `${displayProgress}%` }}
+            />
+          </div>
         </div>
       </div>
     </div>

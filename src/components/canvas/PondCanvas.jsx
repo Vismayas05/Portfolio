@@ -1,13 +1,9 @@
 import React, { useRef, useState, useEffect, Suspense, Component } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import OrangeGuppy from './OrangeGuppy';
-import {
-  WaterSurface,
-  PondFloor,
-  SunShafts,
-  PondParticles,
-} from './PondWaterShader';
+import KoiFishSchool from './KoiFishSchool';
+import { WaterSurface, PondFloor, PondParticles } from './PondWaterShader';
+import { FloatingPondFlora, UnderwaterFlora } from './PondEnvironment';
 import {
   CAMERA_CURVE,
   CAMERA_LOOK_CURVE,
@@ -45,11 +41,11 @@ class CanvasErrorBoundary extends Component {
 function PondFallbackBackdrop() {
   return (
     <div
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-gradient-to-b from-[#07294A] via-[#051B36] to-[#030F21]"
+      className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-gradient-to-b from-[#082419] via-[#051811] to-[#030F0A]"
       aria-hidden="true"
     >
-      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-[#38BDF8]/15 blur-[130px]" />
-      <div className="absolute bottom-0 right-1/4 w-[650px] h-[450px] rounded-full bg-[#14B8A6]/10 blur-[140px]" />
+      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[820px] h-[460px] rounded-full bg-[#1C5E42]/20 blur-[140px]" />
+      <div className="absolute bottom-0 right-1/4 w-[620px] h-[420px] rounded-full bg-[#D4A853]/10 blur-[150px]" />
     </div>
   );
 }
@@ -63,12 +59,12 @@ function MasterPondController({
   const { camera, scene, size } = useThree();
   const sunLightRef = useRef();
 
-  const curPos = useRef(new THREE.Vector3(0, 0.65, 8.2));
-  const curLook = useRef(new THREE.Vector3(0.35, 0.35, -1.0));
+  const curPos = useRef(new THREE.Vector3(0.0, 6.7, 5.2));
+  const curLook = useRef(new THREE.Vector3(0.15, -0.5, -1.6));
   const tgtPos = useRef(new THREE.Vector3());
   const tgtLook = useRef(new THREE.Vector3());
-  const bgCol = useRef(new THREE.Color('#09325A'));
-  const fogCol = useRef(new THREE.Color('#0B3D6B'));
+  const bgCol = useRef(new THREE.Color('#061E16'));
+  const fogCol = useRef(new THREE.Color('#07231A'));
   const isMobile = size.width < 768;
 
   useFrame((state, delta) => {
@@ -77,30 +73,31 @@ function MasterPondController({
     const prog = scrollRef.current ? Math.max(0, Math.min(1, scrollRef.current.progress)) : 0;
     const pointer = pointerRef.current || { x: 0, y: 0 };
 
-    // 1. Sample continuous spline for camera position & gaze
+    // 1. Sample smooth overhead pond camera spline
     CAMERA_CURVE.getPointAt(prog, tgtPos.current);
     CAMERA_LOOK_CURVE.getPointAt(prog, tgtLook.current);
 
     if (isMobile) {
-      tgtPos.current.z += 1.8;
-      tgtPos.current.x *= 0.45;
-      tgtLook.current.x *= 0.45;
+      tgtPos.current.y += 1.1;
+      tgtPos.current.z += 0.9;
+      tgtPos.current.x *= 0.4;
+      tgtLook.current.x *= 0.4;
     }
 
-    // Gentle buoyant water sway & cursor parallax
+    // Subtle organic breathing & cursor parallax
     if (!prefersReducedMotion) {
-      tgtPos.current.x += Math.sin(t * 0.35) * 0.08 + pointer.x * (isMobile ? 0.14 : 0.28);
-      tgtPos.current.y += Math.cos(t * 0.42) * 0.06 + pointer.y * (isMobile ? 0.10 : 0.20);
+      tgtPos.current.x += Math.sin(t * 0.25) * 0.09 + pointer.x * (isMobile ? 0.14 : 0.34);
+      tgtPos.current.y += Math.cos(t * 0.32) * 0.05 + pointer.y * (isMobile ? 0.08 : 0.18);
     }
 
-    const lerpF = prefersReducedMotion ? 0.16 : Math.min(clampedDelta * 3.0, 0.16);
+    const lerpF = prefersReducedMotion ? 0.14 : Math.min(clampedDelta * 3.0, 0.14);
     curPos.current.lerp(tgtPos.current, lerpF);
     curLook.current.lerp(tgtLook.current, lerpF);
 
     camera.position.copy(curPos.current);
     camera.lookAt(curLook.current);
 
-    // 2. Smoothly evolve underwater sapphire-aqua atmosphere & sun intensity with depth
+    // 2. Smoothly evolve emerald-forest atmosphere & warm sun intensity
     const sunStrength = sampleDepthAtmosphere(prog, bgCol.current, fogCol.current);
     if (scene.background && scene.background.isColor) {
       scene.background.lerp(bgCol.current, 0.08);
@@ -112,10 +109,10 @@ function MasterPondController({
       fogColorRef.current.copy(fogCol.current);
     }
     if (sunLightRef.current) {
-      sunLightRef.current.intensity = sunStrength * 1.85;
-      sunLightRef.current.position.set(4, 14, curPos.current.z - 2.0);
+      sunLightRef.current.intensity = sunStrength * 2.1;
+      sunLightRef.current.position.set(4.5, 11.5, curPos.current.z - 2.0);
       if (sunLightRef.current.target) {
-        sunLightRef.current.target.position.set(0, -4.5, curPos.current.z - 5.5);
+        sunLightRef.current.target.position.set(0, -3.5, curPos.current.z - 6.5);
         sunLightRef.current.target.updateMatrixWorld();
       }
     }
@@ -123,38 +120,40 @@ function MasterPondController({
 
   return (
     <>
-      <ambientLight intensity={0.95} color="#7AC6F5" />
+      <ambientLight intensity={0.75} color="#7CB395" />
       <directionalLight
         ref={sunLightRef}
-        position={[4, 14, 4]}
-        intensity={2.6}
-        color="#FFF9F0"
+        position={[4.5, 11.5, 3.0]}
+        intensity={2.4}
+        color="#FFF3DB"
         castShadow={!isMobile}
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
         shadow-camera-near={1}
-        shadow-camera-far={38}
-        shadow-camera-left={-12}
-        shadow-camera-right={12}
-        shadow-camera-top={12}
-        shadow-camera-bottom={-12}
-        shadow-bias={-0.0005}
+        shadow-camera-far={34}
+        shadow-camera-left={-11}
+        shadow-camera-right={11}
+        shadow-camera-top={11}
+        shadow-camera-bottom={-11}
+        shadow-bias={-0.0006}
       />
-      <directionalLight position={[-6, -4, 4]} intensity={0.9} color="#9BE6FF" />
-      <hemisphereLight args={['#8BE8FF', '#092B4F', 1.1]} />
+      <directionalLight position={[-5, 5, 4]} intensity={0.65} color="#A6D9BC" />
+      <hemisphereLight args={['#B8DFC6', '#051A12', 0.95]} />
     </>
   );
 }
 
-function PondScene({ scrollRef, pointerRef, prefersReducedMotion }) {
+function PondScene({ scrollRef, pointerRef, prefersReducedMotion, onModelError }) {
   const { size } = useThree();
   const isMobile = size.width < 768;
-  const fogColorRef = useRef(new THREE.Color('#0B3D6B'));
+  const fogColorRef = useRef(new THREE.Color('#07231A'));
+  const floatingGroupRef = useRef();
+  const rippleQueueRef = useRef([]);
 
   return (
     <>
-      <color attach="background" args={['#09325A']} />
-      <fogExp2 attach="fog" args={['#0B3D6B', 0.017]} />
+      <color attach="background" args={['#061E16']} />
+      <fogExp2 attach="fog" args={['#07231A', 0.022]} />
 
       <MasterPondController
         scrollRef={scrollRef}
@@ -163,47 +162,92 @@ function PondScene({ scrollRef, pointerRef, prefersReducedMotion }) {
         fogColorRef={fogColorRef}
       />
 
-      <Suspense fallback={null}>
-        <WaterSurface
-          scrollRef={scrollRef}
-          pointerRef={pointerRef}
-          isMobile={isMobile}
-        />
-        <PondFloor
-          scrollRef={scrollRef}
-          fogColorRef={fogColorRef}
-          isMobile={isMobile}
-        />
-        {/* Soft Shadow Catcher over Pond Floor for Realistic Depth */}
-        {!isMobile && (
-          <mesh
-            position={[0, -4.92, -42]}
-            rotation={[-Math.PI / 2, 0, 0]}
-            receiveShadow
-          >
-            <planeGeometry args={[150, 230]} />
-            <shadowMaterial transparent opacity={0.30} color="#020D1C" />
-          </mesh>
-        )}
-        <SunShafts isMobile={isMobile} />
-        <PondParticles
-          isMobile={isMobile}
-          prefersReducedMotion={prefersReducedMotion}
-        />
-        <OrangeGuppy
-          scrollRef={scrollRef}
-          pointerRef={pointerRef}
-          prefersReducedMotion={prefersReducedMotion}
-        />
-      </Suspense>
+      <PondFloor
+        scrollRef={scrollRef}
+        fogColorRef={fogColorRef}
+        isMobile={isMobile}
+      />
+
+      {/* Soft Shadow Catcher over Pond Bed for Lily Pad & Koi Depth Shadows */}
+      {!isMobile && (
+        <mesh
+          position={[0, -3.52, -40]}
+          rotation={[-Math.PI / 2, 0, 0]}
+          receiveShadow
+        >
+          <planeGeometry args={[125, 165]} />
+          <shadowMaterial transparent opacity={0.34} color="#020B07" />
+        </mesh>
+      )}
+
+      <UnderwaterFlora
+        isMobile={isMobile}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      <PondParticles
+        isMobile={isMobile}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      <ModelErrorBoundary onError={onModelError}>
+        <Suspense fallback={null}>
+          <KoiFishSchool
+            scrollRef={scrollRef}
+            pointerRef={pointerRef}
+            rippleQueueRef={rippleQueueRef}
+            isMobile={isMobile}
+            prefersReducedMotion={prefersReducedMotion}
+          />
+        </Suspense>
+      </ModelErrorBoundary>
+
+      <WaterSurface
+        scrollRef={scrollRef}
+        pointerRef={pointerRef}
+        rippleQueueRef={rippleQueueRef}
+        floatingGroupRef={floatingGroupRef}
+        isMobile={isMobile}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      <FloatingPondFlora
+        floatingGroupRef={floatingGroupRef}
+        isMobile={isMobile}
+        prefersReducedMotion={prefersReducedMotion}
+      />
     </>
   );
 }
 
-export default function PondCanvas({ scrollRef }) {
+class ModelErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { failed: false };
+  }
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(err) {
+    if (this.props.onError) this.props.onError(err);
+  }
+  render() {
+    if (this.state.failed) return null;
+    return this.props.children;
+  }
+}
+
+export default function PondCanvas({ scrollRef, onModelError }) {
   const [webglOk, setWebglOk] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const pointerRef = useRef({ x: 0, y: 0, active: false, lastMoveMs: 0 });
+  const pointerRef = useRef({
+    x: 0,
+    y: 0,
+    active: false,
+    justMoved: false,
+    clickPending: false,
+    lastMoveMs: 0,
+  });
 
   useEffect(() => {
     setWebglOk(isWebGLSupported());
@@ -218,31 +262,38 @@ export default function PondCanvas({ scrollRef }) {
   useEffect(() => {
     if (prefersReducedMotion) return;
 
-    const updatePointer = (clientX, clientY) => {
+    const updatePointer = (clientX, clientY, isClick = false) => {
       pointerRef.current.x = (clientX / window.innerWidth) * 2 - 1;
       pointerRef.current.y = -(clientY / window.innerHeight) * 2 + 1;
       pointerRef.current.active = true;
+      pointerRef.current.justMoved = true;
+      if (isClick) pointerRef.current.clickPending = true;
       pointerRef.current.lastMoveMs = performance.now();
     };
 
-    const onMouseMove = (e) => {
-      updatePointer(e.clientX, e.clientY);
-    };
-
-    const onTouch = (e) => {
+    const onPointerMove = (e) => updatePointer(e.clientX, e.clientY, false);
+    const onPointerDown = (e) => updatePointer(e.clientX, e.clientY, true);
+    const onTouchStart = (e) => {
       if (e.touches && e.touches.length > 0) {
-        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+        updatePointer(e.touches[0].clientX, e.touches[0].clientY, true);
+      }
+    };
+    const onTouchMove = (e) => {
+      if (e.touches && e.touches.length > 0) {
+        updatePointer(e.touches[0].clientX, e.touches[0].clientY, false);
       }
     };
 
-    window.addEventListener('mousemove', onMouseMove, { passive: true });
-    window.addEventListener('touchstart', onTouch, { passive: true });
-    window.addEventListener('touchmove', onTouch, { passive: true });
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
 
     return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('touchstart', onTouch);
-      window.removeEventListener('touchmove', onTouch);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
     };
   }, [prefersReducedMotion]);
 
@@ -258,7 +309,7 @@ export default function PondCanvas({ scrollRef }) {
       >
         <Canvas
           shadows="soft"
-          camera={{ position: [0, 0.65, 8.2], fov: 48, near: 0.1, far: 150 }}
+          camera={{ position: [0, 6.7, 5.2], fov: 44, near: 0.2, far: 135 }}
           dpr={[1, Math.min(window.devicePixelRatio || 1, 1.6)]}
           gl={{
             antialias: true,
@@ -269,13 +320,14 @@ export default function PondCanvas({ scrollRef }) {
           }}
           onCreated={({ gl }) => {
             gl.toneMapping = THREE.ACESFilmicToneMapping;
-            gl.toneMappingExposure = 1.12;
+            gl.toneMappingExposure = 1.08;
           }}
         >
           <PondScene
             scrollRef={scrollRef}
             pointerRef={pointerRef}
             prefersReducedMotion={prefersReducedMotion}
+            onModelError={onModelError}
           />
         </Canvas>
       </div>
