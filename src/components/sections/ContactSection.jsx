@@ -434,9 +434,9 @@ export default function ContactSection() {
         <div className="flex items-center space-x-3 flex-wrap gap-y-1">
           <span className="text-softwhite-pure font-medium">Vismaya S</span>
           <span className="text-gold/50">•</span>
-          <span>Full Stack &amp; AI Engineering</span>
+           <span>© {new Date().getFullYear()} All rights reserved.</span>
         </div>
-
+          
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
