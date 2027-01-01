@@ -11,7 +11,6 @@ import { pondAudio } from './utils/pondAudioEngine';
 const SkillsSection = lazy(() => import('./components/sections/SkillsSection'));
 const ProjectsSection = lazy(() => import('./components/sections/ProjectsSection'));
 const ExperienceSection = lazy(() => import('./components/sections/ExperienceSection'));
-const CredentialsSection = lazy(() => import('./components/sections/CredentialsSection'));
 const ContactSection = lazy(() => import('./components/sections/ContactSection'));
 
 gsap.registerPlugin(ScrollTrigger);
@@ -23,9 +22,10 @@ const MemoAboutSection = memo(AboutSection);
 export default function App() {
   const [loaded, setLoaded] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
+  const [modelError, setModelError] = useState(false);
   const mainRef = useRef(null);
 
-  // Shared mutable scroll state read at 60fps inside Three.js useFrame (0 React re-renders on scroll)
+  // Shared mutable scroll state read at 60fps inside Three.js useFrame
   const scrollRef = useRef({ progress: 0, velocity: 0 });
 
   useEffect(() => {
@@ -45,17 +45,14 @@ export default function App() {
       },
     });
 
-    // Smoothly decay velocity back to calm glide when scrolling stops
     const decayVelocity = () => {
       scrollRef.current.velocity *= 0.92;
       decayRaf = requestAnimationFrame(decayVelocity);
     };
     decayRaf = requestAnimationFrame(decayVelocity);
 
-    // Auto-start serene music smoothly upon first user gesture anywhere (unless muted)
     const handleFirstGesture = async (e) => {
-      // If user clicked directly on the sound toggle button, let handleToggleMusic manage it
-      if (e.target?.closest?.('button[aria-label*="music"]')) return;
+      if (e.target?.closest?.('button[aria-label*="music"], button[aria-label*="audio"]')) return;
       const started = await pondAudio.start(true);
       if (started) {
         setMusicPlaying(true);
@@ -91,7 +88,6 @@ export default function App() {
     if (aboutEl) {
       aboutEl.scrollIntoView({ behavior: 'smooth' });
     }
-    // Start serene ambient score on user's Explore click (unless explicitly muted)
     const started = await pondAudio.start(true);
     if (started) {
       setMusicPlaying(true);
@@ -101,33 +97,49 @@ export default function App() {
 
   const handleLoaded = useCallback(() => {
     setLoaded(true);
-    // Refresh ScrollTrigger measurements once lazy sections mount
     setTimeout(() => ScrollTrigger.refresh(), 250);
   }, []);
 
+  const handleModelError = useCallback(() => {
+    setModelError(true);
+  }, []);
+
   return (
-    <div className="relative w-full min-h-screen bg-sapphire-abyss text-softwhite selection:bg-aqua/30 selection:text-softwhite-pure overflow-x-hidden">
+    <div className="relative w-full min-h-screen bg-pond-abyss text-softwhite selection:bg-gold/30 selection:text-softwhite-pure overflow-x-hidden">
       {!loaded && <PondLoader onLoaded={handleLoaded} />}
 
-      {/* 1. Continuous 3D Crystal-Clear Blue Pond & Orange Guppy */}
-      <PondCanvas scrollRef={scrollRef} />
+      {/* 1. Continuous 3D Living Emerald Koi Pond */}
+      <PondCanvas scrollRef={scrollRef} onModelError={handleModelError} />
 
-      {/* 2. Subtle Aquatic Perimeter Vignette */}
+      {/* 2. Subtle Emerald Perimeter Vignette */}
       <div className="fixed inset-0 pointer-events-none z-0 pond-vignette" aria-hidden="true" />
+
+      {/* Non-intrusive notice only if 3D koi model failed to load */}
+      {modelError && (
+        <div
+          role="status"
+          className="fixed bottom-4 right-4 z-40 px-4 py-2 rounded-xl border border-gold/35 bg-pond-abyss/85 backdrop-blur-md text-[11px] font-mono text-sage-light"
+        >
+          3D Koi model unavailable — showing pond environment.
+        </div>
+      )}
 
       {/* 3. Minimal Fixed Navigation */}
       <MemoNavbar musicPlaying={musicPlaying} onToggleMusic={handleToggleMusic} />
 
-      {/* 4. Continuous Underwater Journey Sections */}
+      {/* 4. 6 Core Portfolio Sections over the Living Pond */}
       <main ref={mainRef} className="relative z-10 w-full">
-        <MemoHeroSection onExplore={handleExplore} />
+        <MemoHeroSection
+          onExplore={handleExplore}
+          musicPlaying={musicPlaying}
+          onToggleMusic={handleToggleMusic}
+        />
         <MemoAboutSection />
 
         <Suspense fallback={<div className="min-h-screen" />}>
           <SkillsSection />
           <ProjectsSection />
           <ExperienceSection />
-          <CredentialsSection />
           <ContactSection />
         </Suspense>
       </main>

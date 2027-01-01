@@ -19,17 +19,17 @@ export default function SkillsSection() {
       <div className="max-w-6xl w-full mx-auto">
         {/* Section Header */}
         <div ref={headerRef}>
-          <div className="inline-flex items-center space-x-2.5 px-3 py-1.5 rounded-full border border-aqua/25 bg-sapphire-deep/55 backdrop-blur-md mb-5">
-            <span className="w-1.5 h-1.5 rounded-full bg-guppy" />
-            <span className="text-[11px] font-mono tracking-widest text-aqua-crystal uppercase">
-              03 // TECHNICAL SKILLS
+          <div className="inline-flex items-center space-x-2.5 px-3 py-1.5 rounded-full border border-sage/20 bg-pond-deep/65 backdrop-blur-md mb-5">
+            <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+            <span className="text-[11px] font-mono tracking-widest text-gold-light uppercase">
+              03 // SKILLS
             </span>
           </div>
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-sans font-light text-softwhite tracking-tight">
-              Technical <span className="font-semibold text-aqua-crystal">Skills</span>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 border-b border-sage/15 pb-6">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-serif font-medium text-softwhite tracking-tight">
+              Technical <span className="italic text-gold-light">Skills</span>
             </h2>
-            <p className="text-xs font-mono text-silver-muted tracking-wider max-w-xs">
+            <p className="text-xs font-mono text-sage-muted tracking-wider max-w-xs">
               Full-stack engineering, generative AI tooling, and core computer science coursework.
             </p>
           </div>
@@ -45,23 +45,23 @@ export default function SkillsSection() {
                 className="skill-panel pond-panel pond-panel-hover p-5 rounded-2xl flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4 pb-3 border-b border-aqua/15">
+                  <div className="flex items-center justify-between mb-4 pb-3 border-b border-sage/15">
                     <div className="flex items-center space-x-2.5">
-                      <div className="w-7 h-7 rounded-lg bg-sapphire-abyss/70 border border-aqua/20 flex items-center justify-center text-aqua-crystal">
+                      <div className="w-7 h-7 rounded-lg bg-pond-abyss/75 border border-sage/20 flex items-center justify-center text-gold-light">
                         <Icon className="w-3.5 h-3.5" />
                       </div>
                       <h3 className="text-xs font-mono uppercase tracking-wider text-softwhite-pure font-medium">
                         {group.group}
                       </h3>
                     </div>
-                    <span className="text-[10px] font-mono text-silver-muted/60">0{idx + 1}</span>
+                    <span className="text-[10px] font-mono text-sage-muted/60">0{idx + 1}</span>
                   </div>
 
                   <div className="flex flex-wrap gap-2">
                     {group.items.map((skill) => (
                       <span
                         key={skill}
-                        className="px-2.5 py-1 rounded-md border border-aqua/15 bg-sapphire-abyss/55 hover:border-guppy/60 hover:text-softwhite-pure text-xs font-mono text-silver-light transition-colors duration-200 cursor-default"
+                        className="px-2.5 py-1 rounded-md border border-sage/15 bg-pond-abyss/60 hover:border-gold/55 hover:text-softwhite-pure text-xs font-mono text-sage-light transition-colors duration-200 cursor-default"
                       >
                         {skill}
                       </span>
@@ -74,8 +74,8 @@ export default function SkillsSection() {
         </div>
 
         {/* AI & Generative AI */}
-        <div ref={exploringRef} className="pond-panel p-6 rounded-2xl mb-6 border-l-2 border-l-guppy">
-          <div className="flex items-center space-x-2 text-xs font-mono text-guppy-light uppercase tracking-wider mb-3">
+        <div ref={exploringRef} className="pond-panel p-6 rounded-2xl mb-6 border-l-2 border-l-gold">
+          <div className="flex items-center space-x-2 text-xs font-mono text-gold-light uppercase tracking-wider mb-3">
             <Sparkles className="w-4 h-4 flex-shrink-0" />
             <span>{technicalSkills.exploring.group}</span>
           </div>
@@ -83,7 +83,7 @@ export default function SkillsSection() {
             {technicalSkills.exploring.items.map((item) => (
               <span
                 key={item}
-                className="px-3 py-1.5 rounded-lg border border-guppy/30 bg-sapphire-abyss/65 hover:border-guppy/70 text-xs font-mono text-softwhite transition-colors"
+                className="px-3 py-1.5 rounded-lg border border-gold/30 bg-pond-abyss/70 hover:border-gold/70 text-xs font-mono text-softwhite transition-colors"
               >
                 {item}
               </span>
@@ -95,15 +95,15 @@ export default function SkillsSection() {
         <div ref={cwRef} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {technicalSkills.coursework && (
             <div className="extra-skill-panel pond-panel p-6 rounded-2xl">
-              <div className="flex items-center space-x-2.5 mb-3 text-xs font-mono text-turquoise-glow uppercase tracking-wider">
-                <BookOpen className="w-4 h-4 flex-shrink-0" />
+              <div className="flex items-center space-x-2.5 mb-3 text-xs font-mono text-sage-light uppercase tracking-wider">
+                <BookOpen className="w-4 h-4 flex-shrink-0 text-gold-light" />
                 <span>{technicalSkills.coursework.group}</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {technicalSkills.coursework.items.map((subject) => (
                   <span
                     key={subject}
-                    className="px-3 py-1.5 rounded-lg border border-aqua/15 bg-sapphire-abyss/60 text-xs font-mono text-silver-light"
+                    className="px-3 py-1.5 rounded-lg border border-sage/15 bg-pond-abyss/65 text-xs font-mono text-sage-light"
                   >
                     {subject}
                   </span>
@@ -114,15 +114,15 @@ export default function SkillsSection() {
 
           {technicalSkills.softSkills && (
             <div className="extra-skill-panel pond-panel p-6 rounded-2xl">
-              <div className="flex items-center space-x-2.5 mb-3 text-xs font-mono text-aqua-crystal uppercase tracking-wider">
-                <Users className="w-4 h-4 flex-shrink-0" />
+              <div className="flex items-center space-x-2.5 mb-3 text-xs font-mono text-sage-light uppercase tracking-wider">
+                <Users className="w-4 h-4 flex-shrink-0 text-gold-light" />
                 <span>{technicalSkills.softSkills.group}</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {technicalSkills.softSkills.items.map((skill) => (
                   <span
                     key={skill}
-                    className="px-3 py-1.5 rounded-lg border border-aqua/15 bg-sapphire-abyss/60 text-xs font-mono text-silver-light"
+                    className="px-3 py-1.5 rounded-lg border border-sage/15 bg-pond-abyss/65 text-xs font-mono text-sage-light"
                   >
                     {skill}
                   </span>
